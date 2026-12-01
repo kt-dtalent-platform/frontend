@@ -177,6 +177,18 @@ export function usePublishRequest() {
   })
 }
 
+// POST /requests/{id}/targets/sync: 공개 뒤 등록했거나 재학으로 바뀐 장학생을 대상에 더한다(백엔드 #134).
+// 빼지는 않고, 여러 번 눌러도 같은 사람이 두 번 들어가지 않는다. 진행 중 요청만(아니면 409 REQUEST_NOT_IN_PROGRESS)
+export function useSyncTargets(requestId: number) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: () => api<{ id: number; addedCount: number; targetCount: number }>(`/requests/${requestId}/targets/sync`, { method: 'POST' }),
+    onSuccess: (r) => {
+      if (r.addedCount > 0) void queryClient.invalidateQueries({ queryKey: ['manager'] })
+    },
+  })
+}
+
 // POST /requests/{id}/close: 담당자가 요청을 마감한다(백엔드 #131). 미제출이 남아도 된다.
 // 마감 뒤에는 새 제출만 막히고, 검토와 보완 재제출은 계속된다
 export function useCloseRequest(requestId: number) {

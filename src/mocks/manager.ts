@@ -185,6 +185,21 @@ export function createRequest(body: CreateRequestBody) {
 }
 
 // 담당자가 직접 마감(백엔드 #131). 이미 마감이면 그대로
+// 대상 다시 맞추기(백엔드 #134). 목업은 처음 부른 때의 재학생 수를 기준으로, 그 뒤 늘어난 만큼 더한다
+const SYNC_KEY = 'kt-dtalent:mock-target-sync'
+export function syncTargets(id: number) {
+  const row = rows().find((r) => r.id === id)
+  if (!row) return { error: 'NOT_FOUND' as const }
+  if (row.status !== 'IN_PROGRESS') return { error: 'NOT_IN_PROGRESS' as const }
+  const now = row.cohortName ? enrolledCount(cohorts.find((c) => c.name === row.cohortName)?.id ?? -1) : cohorts.reduce((n, c) => n + enrolledCount(c.id), 0)
+  const base: Record<number, number> = JSON.parse(sessionStorage.getItem(SYNC_KEY) ?? '{}')
+  const addedCount = Math.max(0, now - (base[id] ?? now))
+  sessionStorage.setItem(SYNC_KEY, JSON.stringify({ ...base, [id]: now }))
+  const targetCount = row.targetCount + addedCount
+  if (addedCount > 0) patch(id, { row: { targetCount } })
+  return { id, addedCount, targetCount }
+}
+
 export function closeRequest(id: number) {
   const row = rows().find((r) => r.id === id)
   if (!row || row.status === 'DRAFT') return { error: 'NOT_FOUND' as const }
