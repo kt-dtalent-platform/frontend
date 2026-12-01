@@ -14,12 +14,27 @@ import { PageTitle } from '../../components/ui/PageTitle'
 import { useToast } from '../../components/ui/useToast'
 import { cn } from '../../lib/cn'
 import { appUrl } from '../../lib/env'
+import { saveBlob } from '../../lib/writeXlsx'
 import { KEYS, MAX_ROWS, parseScholarSheet, type ImportRow, type Key, type RowIssue } from '../../lib/scholarImport'
 import { usePageTitle } from '../../lib/usePageTitle'
 import { errorText } from '../../api/errorText'
 import { phoneDigits } from '../../lib/phone'
 
 const TEMPLATE = appUrl('/templates/scholar-import.xlsx')
+
+// 양식은 파일을 받아 와 화면에서 내려받기로 넘긴다. Edge는 xlsx 링크를 누르면 내려받지 않고
+// Office 웹 뷰어로 여는 기본 기능이 있어서, 내보내기처럼 blob으로 저장해야 같은 동작이 된다
+async function downloadTemplate() {
+  try {
+    const res = await fetch(TEMPLATE)
+    if (!res.ok) throw new Error(String(res.status))
+    const blob = new Blob([await res.arrayBuffer()], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })
+    saveBlob(blob, '장학생-일괄등록-양식.xlsx')
+  } catch {
+    // 받아 오지 못하면 예전처럼 파일 주소로 연다
+    window.location.assign(TEMPLATE)
+  }
+}
 const FILE_INPUT = 'scholar-import-file'
 
 // 미리보기 표의 열. 폭은 내용 길이에 맞춘 비율(이메일, 학교가 가장 길다). 줄 번호 열만 고정 폭
@@ -167,10 +182,10 @@ export function ScholarImportPage() {
             <label htmlFor={FILE_INPUT} className="text-label text-ink">
               명단 파일
             </label>
-            <a href={TEMPLATE} download="장학생-일괄등록-양식.xlsx" className={buttonClass({ variant: 'ghost', size: 'compact' })}>
+            <Button variant="ghost" size="compact" onClick={() => void downloadTemplate()}>
               <Download size={16} strokeWidth={2} aria-hidden />
               양식 받기
-            </a>
+            </Button>
           </div>
           <input
             ref={fileRef}
