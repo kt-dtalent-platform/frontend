@@ -144,14 +144,25 @@ export function RequestSubmissionsPage() {
   const [extending, setExtending] = useState<{ scholarId: number; name: string } | null>(null)
   // 확인창을 연 요청을 기억한다. 뒤로 가기로 다른 요청이 보이면 그 요청을 마감하지 않게
   const [closingId, setClosingId] = useState<number | null>(null)
-  // 대상 다시 맞추기는 빼는 사람이 없고 여러 번 해도 같아서 확인창 없이 바로 하고 결과를 토스트로 알린다
+  // 대상 다시 맞추기는 빼는 사람이 없고 여러 번 해도 같아서 확인창 없이 바로 한다.
+  // 결과는 토스트, 실패는 배너(앱 규칙). 처리 중에 다시 누르거나 다른 요청으로 넘어간 뒤에는 결과를 알리지 않는다
   const toast = useToast()
   const sync = useSyncTargets(requestId)
-  const syncTargets = () =>
+  const shownId = useRef(requestId)
+  useEffect(() => {
+    shownId.current = requestId
+  }, [requestId])
+  const [syncError, setSyncError] = useState<{ id: number; error: unknown } | null>(null)
+  const syncTargets = () => {
+    if (sync.isPending) return
+    setSyncError(null)
     sync.mutate(undefined, {
-      onSuccess: (r) => toast(r.addedCount > 0 ? `${r.addedCount}명을 대상에 더했어요` : '더할 장학생이 없어요'),
-      onError: (e) => toast(errorText(e)),
+      onSuccess: (r) => {
+        if (r.id === shownId.current) toast(r.addedCount > 0 ? `${r.addedCount}명을 대상에 더했어요` : '더할 장학생이 없어요')
+      },
+      onError: (error) => setSyncError({ id: requestId, error }),
     })
+  }
   // 다른 요청으로 넘어가는 동안 이전 요청의 상태로 버튼을 보이지 않게, 이 요청의 응답일 때만 본다
   const canExtend = data?.request.id === requestId && data.request.status === 'IN_PROGRESS'
 
@@ -167,7 +178,7 @@ export function RequestSubmissionsPage() {
       {query.isError && <ErrorState error={query.error} onRetry={() => query.refetch()} />}
       {data && (
         <>
-          {/* 상태는 제목 위에. 진행 중이면 상태를 누르면 마감할 수 있다(Google Forms의 응답 받기, SurveyMonkey 수집기 상태처럼 상태와 그 상태를 바꾸는 행동을 한자리에) */}
+          {/* 상태는 제목 위에. 진행 중이면 상태를 눌러 대상을 다시 맞추거나 마감할 수 있다(Google Forms의 응답 받기, SurveyMonkey 수집기 상태처럼 상태와 그 상태를 바꾸는 행동을 한자리에) */}
           <div className="flex flex-col gap-3">
             {canExtend ? (
               <div className="self-start">
@@ -178,7 +189,11 @@ export function RequestSubmissionsPage() {
                   size="compact"
                   align="start"
                   items={[
-                    { label: '대상 다시 맞추기', description: '공개 뒤 늘어난 재학생을 대상에 더해요', onSelect: syncTargets },
+                    {
+                      label: sync.isPending ? '대상 맞추는 중' : '대상 다시 맞추기',
+                      description: '공개 뒤 늘어난 재학생을 대상에 더해요',
+                      onSelect: syncTargets,
+                    },
                     { label: '요청 마감', description: '새 제출을 받지 않아요', onSelect: () => setClosingId(requestId) },
                   ]}
                 />
@@ -194,6 +209,11 @@ export function RequestSubmissionsPage() {
           </div>
           {closingId === requestId && data.request.id === requestId && (
             <CloseDialog requestId={requestId} summary={data.summary} onClose={() => setClosingId(null)} />
+          )}
+          {syncError?.id === requestId && (
+            <Banner tone="danger" title="대상을 더하지 못했어요">
+              {errorText(syncError.error)}
+            </Banner>
           )}
           {exportError != null && (
             <Banner tone="danger" title="파일을 만들지 못했어요">

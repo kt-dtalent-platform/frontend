@@ -184,22 +184,40 @@ export function createRequest(body: CreateRequestBody) {
   return { id, status: row.status, fields: templates.find((t) => t.id === body.templateId)?.fields ?? [] }
 }
 
-// 담당자가 직접 마감(백엔드 #131). 이미 마감이면 그대로
-// 대상 다시 맞추기(백엔드 #134). 목업은 처음 부른 때의 재학생 수를 기준으로, 그 뒤 늘어난 만큼 더한다
+// 대상 다시 맞추기(백엔드 #134). 목업은 대상이 된 재학생 수를 기준값으로 두고, 그 뒤 늘어난 만큼 더한다.
+// 기준값은 공개 때 저장하고 줄이지 않는다(서버도 이미 대상인 사람은 다시 넣지 않는다)
 const SYNC_KEY = 'kt-dtalent:mock-target-sync'
+function syncBase(): Record<number, number> {
+  try {
+    return JSON.parse(sessionStorage.getItem(SYNC_KEY) ?? '{}') as Record<number, number>
+  } catch {
+    return {}
+  }
+}
+function saveSyncBase(id: number, count: number) {
+  try {
+    sessionStorage.setItem(SYNC_KEY, JSON.stringify({ ...syncBase(), [id]: count }))
+  } catch {
+    // 저장하지 못해도 이번 결과는 돌려준다
+  }
+}
+const enrolledFor = (cohortName: string | null) =>
+  cohortName ? enrolledCount(cohorts.find((c) => c.name === cohortName)?.id ?? -1) : cohorts.reduce((n, c) => n + enrolledCount(c.id), 0)
+
 export function syncTargets(id: number) {
   const row = rows().find((r) => r.id === id)
   if (!row) return { error: 'NOT_FOUND' as const }
   if (row.status !== 'IN_PROGRESS') return { error: 'NOT_IN_PROGRESS' as const }
-  const now = row.cohortName ? enrolledCount(cohorts.find((c) => c.name === row.cohortName)?.id ?? -1) : cohorts.reduce((n, c) => n + enrolledCount(c.id), 0)
-  const base: Record<number, number> = JSON.parse(sessionStorage.getItem(SYNC_KEY) ?? '{}')
-  const addedCount = Math.max(0, now - (base[id] ?? now))
-  sessionStorage.setItem(SYNC_KEY, JSON.stringify({ ...base, [id]: now }))
+  const now = enrolledFor(row.cohortName)
+  const base = syncBase()[id] ?? Math.min(row.targetCount, now)
+  const addedCount = Math.max(0, now - base)
+  saveSyncBase(id, Math.max(base, now))
   const targetCount = row.targetCount + addedCount
   if (addedCount > 0) patch(id, { row: { targetCount } })
   return { id, addedCount, targetCount }
 }
 
+// 담당자가 직접 마감(백엔드 #131). 이미 마감이면 그대로
 export function closeRequest(id: number) {
   const row = rows().find((r) => r.id === id)
   if (!row || row.status === 'DRAFT') return { error: 'NOT_FOUND' as const }
@@ -212,10 +230,9 @@ export function publishRequest(id: number) {
   if (!row) return { error: 'NOT_FOUND' as const }
   if (row.status !== 'DRAFT') return { error: 'INVALID_STATE_TRANSITION' as const }
   // 서버처럼 재학생만 대상
-  const targetCount = row.cohortName
-    ? enrolledCount(cohorts.find((c) => c.name === row.cohortName)?.id ?? -1)
-    : cohorts.reduce((n, c) => n + enrolledCount(c.id), 0)
+  const targetCount = enrolledFor(row.cohortName)
   if (targetCount === 0) return { error: 'NO_TARGETS' as const }
+  saveSyncBase(id, targetCount)
   const publishedAt = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z')
   patch(id, { row: { status: 'IN_PROGRESS', targetCount, publishedAt } })
   return { status: 'IN_PROGRESS' as const, targetCount, publishedAt }

@@ -170,6 +170,8 @@ export function MenuButton({
                   onClick={() => {
                     setOpen(false)
                     setClosing(false)
+                    // 동작 뒤 초점이 사라지지 않게 버튼으로 돌려준다(대화상자를 여는 동작이면 대화상자가 가져간다)
+                    button.current?.focus()
                     item.onSelect?.()
                   }}
                   className={cls}

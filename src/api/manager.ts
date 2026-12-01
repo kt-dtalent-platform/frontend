@@ -1,5 +1,6 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { sortParam, type Sort } from '../lib/sort'
+import { errorCode } from './errorText'
 import { api } from './client'
 
 // 담당자 화면 API: 대시보드, 요청 목록, 요청 만들기와 고치기, 공개. 11/18 백엔드 main과 모양을 맞췄다.
@@ -185,6 +186,10 @@ export function useSyncTargets(requestId: number) {
     mutationFn: () => api<{ id: number; addedCount: number; targetCount: number }>(`/requests/${requestId}/targets/sync`, { method: 'POST' }),
     onSuccess: (r) => {
       if (r.addedCount > 0) void queryClient.invalidateQueries({ queryKey: ['manager'] })
+    },
+    // 다른 곳에서 마감됐으면 상태를 다시 불러와 메뉴를 거둔다
+    onError: (e) => {
+      if (errorCode(e) === 'REQUEST_NOT_IN_PROGRESS') void queryClient.invalidateQueries({ queryKey: ['manager'] })
     },
   })
 }
