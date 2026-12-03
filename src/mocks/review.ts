@@ -228,16 +228,24 @@ function sample(code: string, i: number) {
       contentType: i % 3 === 0 ? 'image/png' : 'application/pdf',
       sizeBytes: (i % 3 === 0 ? 1_400_000 : 320_000) + i * 1000,
     })
+    // 다른 학기 성적증명서: 서버는 서류를 읽었지만 요청 학기가 없으면 학기 항목을 '다름' + 읽은 값 없음으로 준다(백엔드 AnswerComparator)
+    const otherSemester = i % 11 === 5
     comparisons.push(
       {
         field: 'gpa',
         label: '평점',
         entered: gpa,
-        extracted: i % 7 === 2 ? null : read,
-        result: i % 7 === 2 ? 'UNREADABLE' : read === gpa ? 'MATCH' : 'MISMATCH',
+        extracted: otherSemester || i % 7 === 2 ? null : read,
+        result: otherSemester ? 'MISMATCH' : i % 7 === 2 ? 'UNREADABLE' : read === gpa ? 'MATCH' : 'MISMATCH',
       },
       { field: 'gpa_scale', label: '만점 기준', entered: '4.5', extracted: '4.5', result: 'MATCH' },
-      { field: 'credits', label: '취득 학점', entered: String(15 + (i % 7)), extracted: String(15 + (i % 7)), result: 'MATCH' },
+      {
+        field: 'credits',
+        label: '취득 학점',
+        entered: String(15 + (i % 7)),
+        extracted: otherSemester ? null : String(15 + (i % 7)),
+        result: otherSemester ? 'MISMATCH' : 'MATCH',
+      },
     )
   }
   return { answers, files, comparisons }

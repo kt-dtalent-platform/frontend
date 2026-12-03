@@ -250,9 +250,14 @@ function CompareCard({ d }: { d: SubmissionDetail }) {
   const compared = new Set(d.analysis?.comparisons.map((c) => c.field))
   // 비교하지 않은 입력(전달할 내용 등). 파일은 왼쪽 원본으로 본다
   const others = d.fields.filter((f) => f.fieldType !== 'FILE' && !compared.has(f.fieldKey) && !isEmpty(d.answers[f.fieldKey]))
+  // 서버는 서류를 읽었는데 요청 학기가 없으면 '다름'에 읽은 값을 비워 보낸다(AnswerComparator). 이유가 안 보이면 담당자가 왜 다른지 모른다(QA KTQA-24)
+  const otherSemester = (c: Comparison) => c.result === 'MISMATCH' && c.extracted == null
+  const semesterMissing = !!d.analysis?.comparisons.some(otherSemester)
   const verdict = !d.analysis
     ? null
-    : d.analysis.overallResult === 'MATCH'
+    : semesterMissing
+      ? { tone: 'text-danger-text', text: '서류에서 요청한 학기를 찾지 못했어요. 다른 학기 성적증명서인지 원본을 확인하세요.' }
+      : d.analysis.overallResult === 'MATCH'
       ? { tone: 'text-success-text', text: '모든 값이 서류와 같아요' }
       : d.analysis.overallResult === 'UNREADABLE'
         ? { tone: 'text-danger-text', text: '서류에서 읽지 못한 값이 있어요' }
@@ -305,8 +310,8 @@ function CompareCard({ d }: { d: SubmissionDetail }) {
                   <td className="bg-surface-sunken px-3 text-right text-title-2 tabular-nums">{c.entered}</td>
                   <td className={cn('pr-6 pl-3 text-right tabular-nums', off && 'font-bold text-danger-text')}>
                     <span className="inline-flex flex-col items-end gap-1">
-                      {c.extracted ?? '–'}
-                      {off && <Tag tone="danger">{result[c.result]}</Tag>}
+                      {c.extracted ?? (otherSemester(c) ? '학기 없음' : '–')}
+                      {off && <Tag tone="danger">{otherSemester(c) ? '다른 학기' : result[c.result]}</Tag>}
                     </span>
                   </td>
                 </tr>
