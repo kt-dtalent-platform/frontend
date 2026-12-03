@@ -3,7 +3,18 @@ import type { CreateRequestBody } from '../api/manager'
 import { scholarStatuses, type ScholarBulkCreate, type ScholarCreate, type ScholarUpdate, type StatusChange } from '../api/scholars'
 import type { Answers } from '../api/submissions'
 import { addFile, canChangeFile, fieldOf, fileOwner, getForm, now, removeFile, requestOfSubmission, saveDraft, submissionHistory, submit, taskList } from './db'
-import { cohorts, createCohort, createRequest, closeRequest, publishRequest, requestDetail, requestList, templates, updateRequest } from './manager'
+import {
+  cohorts,
+  createCohort,
+  createRequest,
+  closeRequest,
+  publishRequest,
+  syncTargets,
+  requestDetail,
+  requestList,
+  templates,
+  updateRequest,
+} from './manager'
 import { fail, ok } from './respond'
 import { changeScholarStatus, createScholar, createScholarsBulk, enrolledCount, exportScholarsCsv, scholarDetail, scholarList, updateScholar } from './scholars'
 import { searchSchools } from './schools'
@@ -640,6 +651,22 @@ export const handlers = [
         : fail(path, 422, 'INVALID_STATE_TRANSITION', '작성 중인 요청만 고칠 수 있습니다')
     }
     return ok(path, r)
+  }),
+
+  http.post(`${BASE}/requests/:requestId/targets/sync`, async ({ params, request }) => {
+    const id = Number(params.requestId)
+    const path = `/v1/requests/${id}/targets/sync`
+    const role = roleOf(request)
+    if (!role) return unauthorized(path)
+    if (role !== 'MANAGER') return fail(path, 403, 'FORBIDDEN', '담당자 권한이 필요합니다')
+    await delay(300)
+    const result = syncTargets(id)
+    if ('error' in result) {
+      return result.error === 'NOT_FOUND'
+        ? fail(path, 404, 'REQUEST_NOT_FOUND', '요청을 찾을 수 없습니다')
+        : fail(path, 409, 'REQUEST_NOT_IN_PROGRESS', '진행 중인 요청에만 대상 장학생을 추가할 수 있습니다.')
+    }
+    return ok(path, result)
   }),
 
   http.post(`${BASE}/requests/:requestId/close`, async ({ params, request }) => {

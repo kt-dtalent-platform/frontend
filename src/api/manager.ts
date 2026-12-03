@@ -1,5 +1,6 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { sortParam, type Sort } from '../lib/sort'
+import { errorCode } from './errorText'
 import { api } from './client'
 
 // 담당자 화면 API: 대시보드, 요청 목록, 요청 만들기와 고치기, 공개. 11/18 백엔드 main과 모양을 맞췄다.
@@ -173,6 +174,22 @@ export function usePublishRequest() {
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['manager', 'requests'] })
       void queryClient.invalidateQueries({ queryKey: ['manager', 'dashboard'] })
+    },
+  })
+}
+
+// POST /requests/{id}/targets/sync: 공개 뒤 등록했거나 재학으로 바뀐 장학생을 대상에 더한다(백엔드 #134).
+// 빼지는 않고, 여러 번 눌러도 같은 사람이 두 번 들어가지 않는다. 진행 중 요청만(아니면 409 REQUEST_NOT_IN_PROGRESS)
+export function useSyncTargets(requestId: number) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: () => api<{ id: number; addedCount: number; targetCount: number }>(`/requests/${requestId}/targets/sync`, { method: 'POST' }),
+    onSuccess: (r) => {
+      if (r.addedCount > 0) void queryClient.invalidateQueries({ queryKey: ['manager'] })
+    },
+    // 다른 곳에서 마감됐으면 상태를 다시 불러와 메뉴를 거둔다
+    onError: (e) => {
+      if (errorCode(e) === 'REQUEST_NOT_IN_PROGRESS') void queryClient.invalidateQueries({ queryKey: ['manager'] })
     },
   })
 }
