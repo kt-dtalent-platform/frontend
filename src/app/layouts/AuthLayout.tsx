@@ -27,7 +27,7 @@ export function AuthLayout({ children, intro }: { children: ReactNode; intro?: R
         <div className="relative animate-[card-in_.7s_cubic-bezier(.2,.7,.2,1)_.55s_backwards]">
           <div className="rounded-xl bg-surface/90 shadow-float px-6 py-10 backdrop-blur-lg lg:px-12 lg:py-14">{children}</div>
           {/* 카드 위 테두리에 손이 걸치도록 2px 겹친다. 카드보다 뒤에 두어야 카드 위에 그려진다 */}
-          <Dinjae pose="peek" delay={1.15} className="absolute right-8 bottom-[calc(100%-2px)] w-dinjae-peek" />
+          <Dinjae pose="peek" delay={1.15} className="absolute right-8 bottom-[calc(100%-2px)] w-dinjae-peek-sm md:w-dinjae-peek" />
         </div>
       </div>
 
