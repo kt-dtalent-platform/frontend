@@ -41,12 +41,16 @@ export function MyTasksPage() {
 
   return (
     <div className="flex flex-col gap-8">
-      {/* 제목은 남은 일의 수만 짧게(12/4). 숫자만 새싹 초록으로 */}
+      {/* 제목은 화면 이름, 그 아래 남은 일의 수(12/4). 남은 일이 없으면 수 대신 아래 빈 화면이 알린다 */}
       <div className="flex flex-col items-center gap-6">
-        <h1 className="m-0 text-title-1">
-          남은 할 일{counts.TODO !== undefined && ' '}
-          {counts.TODO !== undefined && <span className="ml-1 text-sprout-text tabular-nums">{counts.TODO}</span>}
-        </h1>
+        <div className="flex flex-col items-center gap-2">
+          <h1 className="m-0 text-title-1">내 할 일</h1>
+          {!!counts.TODO && (
+            <p className="m-0 text-ink-2">
+              남은 할 일 <span className="font-semibold text-sprout-text tabular-nums">{counts.TODO}개</span>
+            </p>
+          )}
+        </div>
         <FilterChips
           label="할 일 나누기"
           items={views.map((v) => ({ value: v.key, label: v.label }))}

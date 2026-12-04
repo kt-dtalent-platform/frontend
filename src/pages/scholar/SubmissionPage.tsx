@@ -340,8 +340,8 @@ function SubmissionEditor({ requestId, form, onReload }: EditorProps) {
         </Banner>
       )}
 
-      {/* 폼 카드: 칸은 모두 전체 폭 한 줄에 하나, 칸 사이 24(12/4). 안내와 버튼도 카드 안 끝에 */}
-      <section aria-labelledby="form-title" className="flex flex-col gap-6 rounded-lg border border-line bg-surface px-6 py-8 md:px-10 md:py-10">
+      {/* 폼 카드: 칸은 모두 전체 폭 한 줄에 하나, 칸 사이 32(12/4). 안내와 버튼도 카드 안 끝에 */}
+      <section aria-labelledby="form-title" className="flex flex-col gap-8 rounded-lg border border-line bg-surface px-6 py-8 md:px-10 md:py-10">
         <h2 id="form-title" className="sr-only">
           제출 내용
         </h2>
