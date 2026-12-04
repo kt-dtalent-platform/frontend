@@ -39,6 +39,7 @@ import { useChangeKey } from '../../lib/useChangeKey'
 import { dDayText, formatDue } from '../../lib/format'
 import { usePageTitle } from '../../lib/usePageTitle'
 import { MetaList } from '../../components/ui/MetaList'
+import { schoolColumnWidth } from '../../lib/columns'
 import { errorText } from '../../api/errorText'
 
 const filters: { value: StatusFilter | null; label: string; empty: string }[] = [
@@ -283,9 +284,9 @@ export function RequestSubmissionsPage() {
                     U4: 학교 열은 이 쪽에서 가장 긴 학교 이름만큼(--school-w). 남는 폭은 비고 열이 갖는다 */}
                 <div
                   className="overflow-clip rounded-lg border border-line bg-surface"
-                  style={{ '--school-w': `${schoolWidth(data.items)}em` } as CSSProperties}
+                  style={{ '--school-w': schoolColumnWidth(data.items.map((r) => r.university)) } as CSSProperties}
                 >
-                  <div className="sticky top-header-h z-(--z-sticky) hidden h-control-default items-center gap-4 rounded-t-lg border-b border-line bg-surface px-6 text-caption text-ink-3 md:flex">
+                  <div className="sticky top-header-h z-(--z-sticky) hidden h-control-default items-center gap-4 border-b border-line bg-surface px-6 text-caption text-ink-3 md:flex">
                     {/* 열 순서: 누구 → 상태 → 소속 → 숫자 → 비고. 비고는 늘 맨 끝. 상태, 평점처럼 값 길이가 정해진 열은 가장 긴 값만큼만 둔다
                         정렬: 글자와 배지 열은 왼쪽, 숫자와 날짜 열은 오른쪽. 열 제목은 그 열의 값과 같은 쪽에 맞춘다 */}
                     <SortHeader
@@ -593,9 +594,4 @@ function ExtendDialog({ requestId, target, onClose }: { requestId: number; targe
       </div>
     </FormDialog>
   )
-}
-
-// U4: 학교 열 폭. 이 쪽에서 가장 긴 학교 이름의 글자 수(한글 한 글자 = 1em). 열 이름(학교 + 정렬 표시)보다 좁아지지 않게
-function schoolWidth(items: SubmissionRow[]) {
-  return Math.max(4, ...items.map((r) => (r.university ?? '').length)) + 1
 }
