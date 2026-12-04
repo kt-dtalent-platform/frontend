@@ -3,6 +3,22 @@
 @import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 @import 'wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.css';
 
+/* KT 서체(재단 제공, 상단 바 글자만). 파일은 레포에 없고(.gitignore) 배포 서버에만 둔다.
+   파일이 없으면(목업 미리보기, 파일을 받지 않은 개발 환경) 같은 굵기의 Pretendard로 보인다.
+   KT Thin은 Pretendard ExtraLight(200)와 굵기를 맞추려고 200으로 둔다 */
+@font-face {
+  font-family: 'KT';
+  src: url('/fonts/kt/KTfont-Thin.woff2') format('woff2');
+  font-weight: 200;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'KT';
+  src: url('/fonts/kt/KTfont-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-display: swap;
+}
+
 @layer base {
   html {
     font-family: var(--font-sans);
@@ -243,11 +259,5 @@
 @media (min-width: 48rem) {
   .toast-host {
     bottom: calc(var(--spacing) * 6);
-  }
-}
-/* 담당자 화면은 왼쪽 메뉴를 뺀 본문 가운데. 다른 화면은 변수가 없으니 0 */
-@media (min-width: 64rem) {
-  .toast-host {
-    left: var(--content-left, 0px);
   }
 }
