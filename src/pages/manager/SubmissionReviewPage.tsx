@@ -32,7 +32,7 @@ import { Checkbox } from '../../components/form/Checkbox'
 import { useToast } from '../../components/ui/useToast'
 import { errorCode, errorText } from '../../api/errorText'
 
-// A02 개별 검토: 왼쪽 서류 원본 + 오른쪽 입력값과 서류 비교 → 확인 완료 또는 보완 요청. 끝나면 같은 요청의 다음 검토 대기로
+// A02 개별 검토(12/4 작업 공간): 위 막대(뒤로, 검토 순서, 처리) + 왼쪽 판단(비교, 이력) + 오른쪽 서류 원본 → 확인 완료 또는 보완 요청. 끝나면 같은 요청의 다음 검토 대기로
 export function SubmissionReviewPage() {
   const submissionId = Number(useParams().submissionId)
   const query = useSubmissionDetail(submissionId)
@@ -40,7 +40,7 @@ export function SubmissionReviewPage() {
   usePageTitle(d ? `${d.scholar.name} 검토` : '검토')
 
   return (
-    <div className="mx-auto flex w-full max-w-page-form flex-col gap-6 lg:max-w-page-wide">
+    <div className="mx-auto flex w-full max-w-page-form flex-col gap-6 lg:max-w-none">
       {query.isPending && <LoadingCards count={2} />}
       {query.isError && <ErrorState error={query.error} onRetry={() => query.refetch()} />}
       {/* key: 다음 제출로 넘어가면 대화상자·안내 상태를 새로 시작한다 */}
@@ -115,78 +115,93 @@ function Review({ d }: { d: SubmissionDetail }) {
   // 연결이 끊긴 실패(ApiError 아님)도 보여 준다
   const actionError = confirm.error ?? revision.error
 
+  const openRevision = () => (setRevisionRound((n) => n + 1), setDueError(null), setRevising(true))
+
   return (
     <>
-      <Link to={`/manager/requests/${d.requestId}`} className="inline-flex items-center gap-1 self-start text-label text-ink-3 no-underline hover:text-ink">
-        <ChevronLeft size={16} strokeWidth={2} aria-hidden />
-        {d.requestTitle}
-      </Link>
-
-      <div className="flex flex-col gap-3">
-        <div className="flex flex-wrap items-center gap-2">
-          {/* 확인 완료나 보완 요청으로 상태가 바뀌면 배지가 살짝 커지며 바뀐다. 처음 열 때는 그대로 */}
-          <StatusBadge key={d.status} status={d.status} className={d.status !== openedStatus ? 'animate-status-pop' : undefined} />
-          {d.late && <Tag tone="neutral">마감 후</Tag>}
-        </div>
-        <PageTitle
-          description={
-            (d.scholar.cohortName || d.submittedAt) && <MetaList items={[d.scholar.cohortName, d.submittedAt && `${formatDue(d.submittedAt)} 제출`]} />
-          }
+      {/* 위 막대(12/4 작업 공간): 뒤로, 검토 순서, 처리 버튼을 한 줄에. 스크롤해도 상단 바 아래에 붙어 있다.
+          좁은 화면은 처리 버튼을 비교 아래에 둔다(막대가 두 줄이 되지 않게) */}
+      <div className="sticky top-header-h z-(--z-sticky) -mx-5 flex min-h-review-bar-h items-center gap-4 border-b border-line bg-canvas/90 px-5 backdrop-blur-lg md:-mx-8 md:px-8">
+        <Link
+          to={`/manager/requests/${d.requestId}`}
+          className="inline-flex min-w-0 items-center gap-1 text-label text-ink-3 no-underline hover:text-ink"
+          title={d.requestTitle}
         >
-          {d.scholar.name}
-        </PageTitle>
-      </div>
-
-      {/* PC: 왼쪽 원본(7칸), 오른쪽 비교와 처리 버튼(5칸, 스크롤을 따라옴). 휴대폰: 원본 → 비교·버튼 → 처리 이력 */}
-      {/* 휴대폰은 원본보다 먼저 보이게. PC는 오른쪽 비교 위(한쪽은 늘 숨겨져 한 번만 읽힌다) */}
-      {revisionNotice && <div className="lg:hidden">{revisionNotice}</div>}
-      <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
-        <div className="min-w-0 lg:col-span-7">
-          <DocumentViewer d={d} />
-        </div>
-        <aside
-          aria-label="입력값 확인과 처리"
-          className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-header-h lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1"
-        >
-          {revisionNotice && <div className="hidden lg:block">{revisionNotice}</div>}
-          <CompareCard d={d} />
-          {actionError && (
-            <Banner tone="danger" title={errorCode(actionError) === 'VERSION_CONFLICT' ? '그사이 제출 내용이 바뀌었어요' : '처리하지 못했어요'}>
-              {['VERSION_CONFLICT', 'INVALID_STATE_TRANSITION', 'SUBMISSION_NOT_REVIEWABLE'].includes(errorCode(actionError))
-                ? '최신 내용을 다시 불러왔어요. 내용을 확인한 뒤 다시 처리하세요.'
-                : errorText(actionError)}
-            </Banner>
-          )}
-          {waiting && (
-            <div className="grid grid-cols-2 gap-3">
-              <Button disabled={confirm.isPending || revision.isPending} onClick={() => (setRevisionRound((n) => n + 1), setDueError(null), setRevising(true))}>
+          <ChevronLeft size={16} strokeWidth={2} className="shrink-0" aria-hidden />
+          <span className="truncate">{d.requestTitle}</span>
+        </Link>
+        {/* 처리하면 다음 검토 대기로 넘어간다. 건너뛸 때만 쓰는 이동 */}
+        {waiting && ids.length > 0 && pos >= 0 && (
+          <nav aria-label="검토 순서" className="ml-auto flex shrink-0 items-center gap-1 text-caption text-ink-3 tabular-nums">
+            <Button size="compact" variant="ghost" aria-label="이전 제출" disabled={!prev} onClick={() => prev && navigate(`/manager/submissions/${prev}`)}>
+              <ChevronLeft size={16} strokeWidth={2} aria-hidden />
+            </Button>
+            <span className="whitespace-nowrap">
+              검토 대기 {pos + 1} / {ids.length}
+            </span>
+            <Button size="compact" variant="ghost" aria-label="다음 제출" disabled={!next} onClick={() => next && navigate(`/manager/submissions/${next}`)}>
+              <ChevronRight size={16} strokeWidth={2} aria-hidden />
+            </Button>
+          </nav>
+        )}
+        {waiting && (
+          <>
+            <span aria-hidden className={cn('hidden h-5 w-px shrink-0 bg-line lg:block', !(ids.length > 0 && pos >= 0) && 'ml-auto')} />
+            <div className="hidden shrink-0 gap-2 lg:flex">
+              <Button disabled={confirm.isPending || revision.isPending} onClick={openRevision}>
                 보완 요청
               </Button>
               <Button busy={confirm.isPending} variant="primary" disabled={confirm.isPending || revision.isPending} onClick={() => setConfirming(true)}>
                 {confirm.isPending ? '처리하는 중' : '확인 완료'}
               </Button>
             </div>
-          )}
-          {/* 처리하면 다음 검토 대기로 넘어간다. 건너뛸 때만 쓰는 이동이라 처리 버튼 바로 아래에 둔다 */}
-          {waiting && ids.length > 0 && pos >= 0 && (
-            <nav aria-label="검토 순서" className="flex items-center justify-between text-caption text-ink-3 tabular-nums">
-              <Button size="compact" variant="ghost" disabled={!prev} onClick={() => prev && navigate(`/manager/submissions/${prev}`)}>
-                <ChevronLeft size={16} strokeWidth={2} aria-hidden />
-                이전<span className="sr-only"> 제출</span>
-              </Button>
-              <span>
-                검토 대기 {pos + 1} / {ids.length}
-              </span>
-              <Button size="compact" variant="ghost" disabled={!next} onClick={() => next && navigate(`/manager/submissions/${next}`)}>
-                다음<span className="sr-only"> 제출</span>
-                <ChevronRight size={16} strokeWidth={2} aria-hidden />
-              </Button>
-            </nav>
-          )}
-          {d.status === 'CONFIRMED' && <p className="m-0 text-caption text-ink-3">확인 완료한 제출이라 더 처리할 일이 없어요.</p>}
-        </aside>
-        <div className="min-w-0 lg:col-span-7">
-          <section aria-labelledby="history" className="flex flex-col gap-3 rounded-lg bg-surface px-6 py-6 md:px-8">
+          </>
+        )}
+      </div>
+
+      {/* 넓은 화면: 왼쪽은 판단할 내용(5칸), 오른쪽은 서류(7칸, 화면 높이 가득, 따라 내려옴). 좁은 화면: 누구인지 → 서류 → 판단 → 이력 */}
+      <div className="grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-x-8">
+        <div className="flex min-w-0 flex-col gap-3 lg:col-span-5">
+          <div className="flex flex-wrap items-center gap-2">
+            {/* 확인 완료나 보완 요청으로 상태가 바뀌면 배지가 살짝 커지며 바뀐다. 처음 열 때는 그대로 */}
+            <StatusBadge key={d.status} status={d.status} className={d.status !== openedStatus ? 'animate-status-pop' : undefined} />
+            {d.late && <Tag tone="neutral">마감 후</Tag>}
+          </div>
+          <PageTitle
+            description={
+              (d.scholar.cohortName || d.submittedAt) && <MetaList items={[d.scholar.cohortName, d.submittedAt && `${formatDue(d.submittedAt)} 제출`]} />
+            }
+          >
+            {d.scholar.name}
+          </PageTitle>
+        </div>
+        <div className="min-w-0 lg:sticky lg:top-review-sticky-top lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
+          <DocumentViewer d={d} />
+        </div>
+        <div className="flex min-w-0 flex-col gap-6 lg:col-span-5 lg:row-start-2">
+          <section aria-label="입력값 확인과 처리" className="flex flex-col gap-4">
+            {revisionNotice}
+            <CompareCard d={d} />
+            {actionError && (
+              <Banner tone="danger" title={errorCode(actionError) === 'VERSION_CONFLICT' ? '그사이 제출 내용이 바뀌었어요' : '처리하지 못했어요'}>
+                {['VERSION_CONFLICT', 'INVALID_STATE_TRANSITION', 'SUBMISSION_NOT_REVIEWABLE'].includes(errorCode(actionError))
+                  ? '최신 내용을 다시 불러왔어요. 내용을 확인한 뒤 다시 처리하세요.'
+                  : errorText(actionError)}
+              </Banner>
+            )}
+            {waiting && (
+              <div className="grid grid-cols-2 gap-3 lg:hidden">
+                <Button disabled={confirm.isPending || revision.isPending} onClick={openRevision}>
+                  보완 요청
+                </Button>
+                <Button busy={confirm.isPending} variant="primary" disabled={confirm.isPending || revision.isPending} onClick={() => setConfirming(true)}>
+                  {confirm.isPending ? '처리하는 중' : '확인 완료'}
+                </Button>
+              </div>
+            )}
+            {d.status === 'CONFIRMED' && <p className="m-0 text-caption text-ink-3">확인 완료한 제출이라 더 처리할 일이 없어요.</p>}
+          </section>
+          <section aria-labelledby="history" className="flex flex-col gap-3 rounded-lg border border-line bg-surface px-6 py-6 md:px-8">
             <h2 id="history" className="m-0 text-title-2">
               처리 이력
             </h2>
@@ -250,16 +265,22 @@ function CompareCard({ d }: { d: SubmissionDetail }) {
   const compared = new Set(d.analysis?.comparisons.map((c) => c.field))
   // 비교하지 않은 입력(전달할 내용 등). 파일은 왼쪽 원본으로 본다
   const others = d.fields.filter((f) => f.fieldType !== 'FILE' && !compared.has(f.fieldKey) && !isEmpty(d.answers[f.fieldKey]))
+  // 서버는 서류를 읽었는데 요청 학기가 없으면 '다름'에 읽은 값을 비워 보낸다(백엔드 AnswerComparator).
+  // 이유가 안 보이면 담당자가 왜 다른지 모른다(QA KTQA-24, 진홍 #135를 옮김)
+  const otherSemester = (c: Comparison) => c.result === 'MISMATCH' && c.extracted == null
+  const semesterMissing = !!d.analysis?.comparisons.some(otherSemester)
   const verdict = !d.analysis
     ? null
-    : d.analysis.overallResult === 'MATCH'
-      ? { tone: 'text-success-text', text: '모든 값이 서류와 같아요' }
-      : d.analysis.overallResult === 'UNREADABLE'
-        ? { tone: 'text-danger-text', text: '서류에서 읽지 못한 값이 있어요' }
-        : { tone: 'text-danger-text', text: '서류와 다른 값이 있어요' }
+    : semesterMissing
+      ? { tone: 'text-danger-text', text: '서류에서 요청한 학기를 찾지 못했어요. 다른 학기 성적증명서인지 원본을 확인해 주세요.' }
+      : d.analysis.overallResult === 'MATCH'
+        ? { tone: 'text-success-text', text: '모든 값이 서류와 같아요' }
+        : d.analysis.overallResult === 'UNREADABLE'
+          ? { tone: 'text-danger-text', text: '서류에서 읽지 못한 값이 있어요' }
+          : { tone: 'text-danger-text', text: '서류와 다른 값이 있어요' }
 
   return (
-    <section aria-labelledby="compare" className="flex flex-col gap-3 rounded-lg bg-surface py-6">
+    <section aria-labelledby="compare" className="flex flex-col gap-3 rounded-lg border border-line bg-surface py-6">
       <div className="flex flex-col gap-1 px-6">
         <h2 id="compare" className="m-0 text-title-2">
           입력값과 서류 비교
@@ -305,8 +326,8 @@ function CompareCard({ d }: { d: SubmissionDetail }) {
                   <td className="bg-surface-sunken px-3 text-right text-title-2 tabular-nums">{c.entered}</td>
                   <td className={cn('pr-6 pl-3 text-right tabular-nums', off && 'font-bold text-danger-text')}>
                     <span className="inline-flex flex-col items-end gap-1">
-                      {c.extracted ?? '–'}
-                      {off && <Tag tone="danger">{result[c.result]}</Tag>}
+                      {c.extracted ?? (otherSemester(c) ? '학기 없음' : '–')}
+                      {off && <Tag tone="danger">{otherSemester(c) ? '다른 학기' : result[c.result]}</Tag>}
                     </span>
                   </td>
                 </tr>
@@ -349,7 +370,7 @@ function DocumentViewer({ d }: { d: SubmissionDetail }) {
   const label = file ? (d.fields.find((f) => f.fieldKey === file.fieldKey)?.label ?? '제출 서류') : '제출 서류'
 
   return (
-    <section aria-labelledby="doc" className="flex flex-col overflow-hidden rounded-lg bg-surface">
+    <section aria-labelledby="doc" className="flex flex-col overflow-hidden rounded-lg border border-line bg-surface">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 py-4">
         <div className="flex min-w-0 flex-col gap-0.5">
           <h2 id="doc" className="m-0 text-title-2">
