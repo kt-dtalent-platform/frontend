@@ -66,3 +66,32 @@
       radial-gradient(500px 400px at 0% 100%, color-mix(in srgb, var(--color-sprout) 6%, transparent), transparent 70%);
   }
 }
+
+/* 로그인 전 화면 첫 등장: 빛이 먼저 번지고, 회로선이 그려진 뒤 끝점이 찍힌다. 동작 줄이기 설정이면 바로 다 보인다 */
+.brand-wash--full {
+  animation: wash-in 0.9s ease-out backwards;
+}
+.brand-wash__circuit--full path {
+  stroke-dasharray: 1;
+  animation: circuit-draw 1.4s cubic-bezier(0.4, 0, 0.2, 1) 0.2s backwards;
+}
+.brand-wash__circuit--full circle {
+  animation: wash-in 0.4s ease-out 1.3s backwards;
+}
+@keyframes wash-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes circuit-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-wash--full,
+  .brand-wash__circuit--full path,
+  .brand-wash__circuit--full circle {
+    animation: none;
+  }
+}
