@@ -4,7 +4,7 @@ import type { UseFormRegister } from 'react-hook-form'
 import type { AnswerValue, FormField as Field, UploadedFile } from '../../api/submissions'
 import { cn } from '../../lib/cn'
 import { FileField, type FileHandlers } from './FileField'
-import { fieldBase, fieldControl } from './fieldClass'
+import { fieldBase, fieldBorder, fieldControl, fieldLabel } from './fieldClass'
 import { Checkbox } from './Checkbox'
 import { Radio } from './Radio'
 
@@ -31,7 +31,7 @@ export function FormField({ field, register, editable, highlight, error, hint, v
   const id = `f-${field.fieldKey}`
   // 고칠 항목 표시도 입력칸 설명으로 읽히게 한다(스크린 리더가 칸마다 '고칠 항목'을 듣도록)
   const describedBy = [highlight && `${id}-mark`, field.helpText && `${id}-help`, error && `${id}-error`].filter(Boolean).join(' ') || undefined
-  const border = error ? 'border-danger-line' : 'border-line-input'
+  const border = fieldBorder(!!error)
   const rules = formatRules(field)
   const required = field.required && editable
 
@@ -195,7 +195,7 @@ export function FormField({ field, register, editable, highlight, error, hint, v
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center gap-2">
-        <label id={`${id}-label`} htmlFor={id} className="text-label text-ink">
+        <label id={`${id}-label`} htmlFor={id} className={fieldLabel}>
           {field.label}
           {required && (
             <>
@@ -268,6 +268,6 @@ function ReadOnlyValue({ field, value }: { field: Field; value: AnswerValue }) {
           ? value.toLocaleString()
           : labelOf(value)
   return (
-    <div className={cn('flex min-h-control-h items-center rounded-md bg-surface-sunken px-4 text-ink-2', field.fieldType === 'TEXTAREA' && 'py-3')}>{text}</div>
+    <div className={cn('flex min-h-control-h items-center rounded-md border border-line-input bg-surface-sunken px-4 text-ink', field.fieldType === 'TEXTAREA' && 'py-3')}>{text}</div>
   )
 }
