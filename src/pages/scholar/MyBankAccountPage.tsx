@@ -29,7 +29,7 @@ export function MyBankAccountPage() {
   const editing = !!bank.data
   usePageTitle(editing ? '계좌 변경' : '계좌 등록')
   return (
-    <div className="mx-auto flex w-full max-w-page-submit flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-page-form flex-col gap-6">
       <Link to="/me" className="inline-flex items-center gap-1 self-start text-label text-ink-3 no-underline hover:text-ink">
         <ChevronLeft size={16} strokeWidth={2} aria-hidden />내 정보
       </Link>

@@ -167,7 +167,8 @@ export function CreateForm({ programId, templates, cohorts, existing }: FormProp
   const running = useRef(false) // 빠르게 두 번 눌러도 한 번만 보내게
   const { register, handleSubmit, control, setError, setFocus, trigger, formState } = useForm<Values>({
     // 요청 유형이 하나뿐이면 미리 골라 둔다
-    defaultValues: existing ? fromDetail(existing) : { ...defaults(), templateId: templates.length === 1 ? String(templates[0].id) : '' },
+    // 요청 유형이 하나뿐이면 미리 골라 둔다(고치는 요청에 유형이 비어 있어도). 고르는 칸이 없으니 비워 둘 수 없다
+    defaultValues: withSingleTemplate(existing ? fromDetail(existing) : defaults(), templates),
     mode: 'onBlur',
   })
   const errors = formState.errors
@@ -283,33 +284,44 @@ export function CreateForm({ programId, templates, cohorts, existing }: FormProp
     <form onSubmit={(e) => e.preventDefault()} noValidate className="flex flex-col gap-6">
       <UnsavedChangesGuard when={formState.isDirty && !leaving} />
 
-      <section className="flex flex-col gap-4 rounded-lg bg-surface px-6 py-8 md:px-8">
-        <h2 className="m-0 text-title-2">무엇을 받을지</h2>
-        <fieldset className="m-0 flex flex-col border-0 p-0" aria-describedby={errors.templateId ? 'templateId-error' : undefined}>
-          <legend className="mb-2 p-0 text-label">
-            요청 유형
-            <Required />
-          </legend>
-          {templates.map((t) => (
-            <label key={t.id} className="flex cursor-pointer items-start gap-3 border-b border-line-subtle py-3 last:border-b-0">
-              <Radio
-                className="mt-0.5"
-                value={String(t.id)}
-                aria-invalid={!!errors.templateId}
-                {...register('templateId', { required: '요청 유형을 고르세요.' })}
-              />
-              <span className="flex flex-col gap-0.5">
-                <span className="text-body-strong">{t.name}</span>
-                <span className="text-caption text-ink-3">{t.fields.map((f) => f.label).join(', ') || '입력 항목 없음'}</span>
-              </span>
-            </label>
-          ))}
-          {errors.templateId && <ErrorText id="templateId-error">{errors.templateId.message}</ErrorText>}
-        </fieldset>
-      </section>
+      {/* U6: 고를 유형이 하나뿐이면 고르는 칸을 두지 않고 요청 정보 맨 위에 한 줄로 보여 준다(값은 미리 골라 둠). 유형이 늘면 다시 나온다 */}
+      {templates.length > 1 && (
+        <section className="flex flex-col gap-4 rounded-lg border border-line bg-surface px-6 py-8 md:px-10">
+          <h2 className="m-0 text-title-2">무엇을 받을지</h2>
+          <fieldset className="m-0 flex flex-col border-0 p-0" aria-describedby={errors.templateId ? 'templateId-error' : undefined}>
+            <legend className="mb-2 p-0 text-label">
+              요청 유형
+              <Required />
+            </legend>
+            {templates.map((t) => (
+              <label key={t.id} className="flex cursor-pointer items-start gap-3 border-b border-line-subtle py-3 last:border-b-0">
+                <Radio
+                  className="mt-0.5"
+                  value={String(t.id)}
+                  aria-invalid={!!errors.templateId}
+                  {...register('templateId', { required: '요청 유형을 고르세요.' })}
+                />
+                <span className="flex flex-col gap-0.5">
+                  <span className="text-body-strong">{t.name}</span>
+                  <span className="text-caption text-ink-3">{t.fields.map((f) => f.label).join(', ') || '입력 항목 없음'}</span>
+                </span>
+              </label>
+            ))}
+            {errors.templateId && <ErrorText id="templateId-error">{errors.templateId.message}</ErrorText>}
+          </fieldset>
+        </section>
+      )}
 
-      <section className="flex flex-col gap-6 rounded-lg bg-surface px-6 py-8 md:px-8">
+      <section className="flex flex-col gap-8 rounded-lg border border-line bg-surface px-6 py-8 md:px-10 md:py-10">
         <h2 className="m-0 text-title-2">요청 정보</h2>
+        {templates.length === 1 && (
+          <div className="flex flex-col gap-1">
+            <span className={fieldLabel}>요청 유형</span>
+            <span className="text-body-strong">{(template ?? templates[0]).name}</span>
+            <span className="text-caption text-ink-3">{(template ?? templates[0]).fields.map((f) => f.label).join(', ') || '입력 항목 없음'}</span>
+            {errors.templateId && <ErrorText id="templateId-error">{errors.templateId.message}</ErrorText>}
+          </div>
+        )}
 
         <Field label="제목" required error={errors.title?.message}>
           {(p) => (
@@ -344,7 +356,7 @@ export function CreateForm({ programId, templates, cohorts, existing }: FormProp
           )}
         </Field>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="contents">
           <Field label="대상 연도" required>
             {(p) => (
               <SelectBox>
@@ -373,7 +385,7 @@ export function CreateForm({ programId, templates, cohorts, existing }: FormProp
           </Field>
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="contents">
           <Field label="마감일" required error={errors.closeDate?.message}>
             {(p) => (
               <input
@@ -536,4 +548,9 @@ function publishFailText(err: unknown) {
   if (reason === 'targets') return '받을 장학생이 없어요. 대상 기수에 장학생을 등록한 뒤 공개하세요.'
   if (reason === 'fields') return '요청 유형의 제출 항목 설정에 문제가 있어요. 개발팀에 알려 주세요.'
   return '요청을 열어 다시 공개하세요.'
+}
+
+// 요청 유형이 하나뿐이면 그 유형으로 채운다
+function withSingleTemplate(v: Values, templates: { id: number }[]): Values {
+  return templates.length === 1 && !v.templateId ? { ...v, templateId: String(templates[0].id) } : v
 }

@@ -89,7 +89,7 @@ function Detail({ s }: { s: ScholarDetail }) {
       )}
       {/* 상태와 기본 정보를 구역으로 나누고 각 구역 머리에 작은 고치기 버튼(32px)을 둔다(11/12).
           상태는 수료 연도, 중단 사유를 함께 받아야 해서 정보 수정과 따로 바꾼다 */}
-      <section aria-labelledby={`status-${s.id}`} className="flex flex-col gap-3 rounded-lg bg-surface px-6 py-6 md:px-8">
+      <section aria-labelledby={`status-${s.id}`} className="flex flex-col gap-3 rounded-lg border border-line bg-surface px-6 py-6 md:px-8">
         <div className="flex items-center justify-between gap-4">
           <h2 id={`status-${s.id}`} className="m-0 text-title-2">
             상태
@@ -110,7 +110,7 @@ function Detail({ s }: { s: ScholarDetail }) {
       {editing ? (
         <EditForm s={s} onDone={(r) => (setEditing(false), done(r))} />
       ) : (
-        <section aria-labelledby={`info-${s.id}`} className="flex flex-col gap-5 rounded-lg bg-surface px-6 py-6 md:px-8">
+        <section aria-labelledby={`info-${s.id}`} className="flex flex-col gap-5 rounded-lg border border-line bg-surface px-6 py-6 md:px-8">
           <div className="flex items-center justify-between gap-4">
             <h2 id={`info-${s.id}`} className="m-0 text-title-2">
               기본 정보
@@ -119,7 +119,7 @@ function Detail({ s }: { s: ScholarDetail }) {
               정보 수정
             </Button>
           </div>
-          <dl className="m-0 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+          <dl className="m-0 grid gap-y-5">
             <Item label="이메일" value={s.email} />
             <Item label="연락처" value={s.maskedPhone} />
             <Item label="기수" value={s.cohort.name} />
@@ -186,7 +186,7 @@ function EditForm({ s, onDone }: { s: ScholarDetail; onDone: (result: 'saved' | 
     <form onSubmit={(ev) => void onSubmit(ev)} noValidate className="flex flex-col gap-6">
       {/* 저장에 성공하면 폼이 닫히므로 고친 내용이 있는 동안만 묻는다 */}
       <UnsavedChangesGuard when={formState.isDirty} />
-      <section className="flex flex-col gap-5 rounded-lg bg-surface px-6 py-8 md:px-8">
+      <section className="flex flex-col gap-5 rounded-lg border border-line bg-surface px-6 py-8 md:px-8">
         <LabeledField label="이름" required error={e.name?.message}>
           {(p) => (
             <input
@@ -289,7 +289,7 @@ function LoginSection({ id, name, account }: { id: number; name: string; account
   const item = status.data?.find((i) => i.scholarId === id)
   const block = blocked[account]
   return (
-    <section aria-labelledby={`login-${id}`} className="flex flex-col gap-5 rounded-lg bg-surface px-6 py-6 md:px-8">
+    <section aria-labelledby={`login-${id}`} className="flex flex-col gap-5 rounded-lg border border-line bg-surface px-6 py-6 md:px-8">
       <div className="flex items-center justify-between gap-4">
         <h2 id={`login-${id}`} className="m-0 text-title-2">
           로그인 안내
@@ -300,7 +300,7 @@ function LoginSection({ id, name, account }: { id: number; name: string; account
           </Button>
         )}
       </div>
-      <dl className="m-0 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+      <dl className="m-0 grid gap-y-5">
         <Item label="계정" value={block ? block.label : '사용 중'} />
         <Item label="안내 메일" value={status.isPending ? '확인 중' : status.isError ? '불러오지 못함' : noticeText(item)} />
       </dl>

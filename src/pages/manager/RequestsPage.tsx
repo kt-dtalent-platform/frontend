@@ -108,7 +108,7 @@ export function RequestsPage() {
             className={cn('flex animate-fade-in flex-col gap-4 transition-opacity', query.isPlaceholderData && 'opacity-60')}
             aria-busy={query.isPlaceholderData}
           >
-            <div className="overflow-hidden rounded-lg bg-surface">
+            <div className="overflow-hidden rounded-lg border border-line bg-surface">
               {/* 머리 행: 넓은 화면에서만. 좁은 화면은 행 안에서 이름을 붙여 보여 준다 */}
               <div className="hidden h-control-default items-center gap-4 border-b border-line-subtle px-6 text-caption text-ink-3 md:flex">
                 <SortHeader label="요청" sortKey="title" sort={sort} onSort={(o) => go({ sort: o })} disabled={loadingNext} className="flex-1" />

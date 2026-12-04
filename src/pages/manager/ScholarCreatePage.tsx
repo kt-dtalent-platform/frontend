@@ -103,7 +103,7 @@ export function ScholarCreatePage() {
 
       <form noValidate className="flex flex-col gap-6" onSubmit={(ev) => void onSubmit(ev)}>
         <UnsavedChangesGuard when={formState.isDirty && !done} />
-        <section className="flex flex-col gap-5 rounded-lg bg-surface px-6 py-8 md:px-8">
+        <section className="flex flex-col gap-5 rounded-lg border border-line bg-surface px-6 py-8 md:px-8">
           <h2 className="m-0 text-title-2">기본 정보</h2>
           <Controller
             control={control}
@@ -152,7 +152,7 @@ export function ScholarCreatePage() {
           </LabeledField>
         </section>
 
-        <section className="flex flex-col gap-5 rounded-lg bg-surface px-6 py-8 md:px-8">
+        <section className="flex flex-col gap-5 rounded-lg border border-line bg-surface px-6 py-8 md:px-8">
           <h2 className="m-0 text-title-2">학적</h2>
           <SchoolField
             control={control}
@@ -163,7 +163,7 @@ export function ScholarCreatePage() {
               maxLength: { value: 100, message: '100자 안으로 입력하세요.' },
             }}
           />
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="contents">
             <LabeledField label="전공" error={e.major?.message}>
               {(p) => (
                 <input
@@ -264,7 +264,7 @@ function CreatedResult({
     <div ref={top} tabIndex={-1} className="mx-auto flex w-full max-w-page-form flex-col gap-6 outline-none">
       <PageTitle>{name} 님을 등록했어요</PageTitle>
       <div className="flex flex-col gap-2">
-        <div className="flex items-center gap-3 rounded-lg bg-surface py-3 pr-3 pl-4">
+        <div className="flex items-center gap-3 rounded-lg border border-line bg-surface py-3 pr-3 pl-4">
           <Mail size={20} strokeWidth={2} className="shrink-0 text-ink-2" aria-hidden />
           <div className="flex min-w-0 flex-1 flex-col">
             <span className="font-semibold">로그인 안내 메일</span>
@@ -292,7 +292,7 @@ function CreatedResult({
       {!mailed && (
         <div className="flex flex-col gap-2">
           <h2 className="m-0 text-label text-ink-2">메일을 쓸 수 없을 때</h2>
-          <section aria-label="로그인 정보" className="rounded-lg bg-surface px-6 py-2 md:px-8">
+          <section aria-label="로그인 정보" className="rounded-lg border border-line bg-surface px-6 py-2 md:px-8">
             <dl className="m-0">
               <div className="flex min-h-row-h items-center gap-4 border-b border-line-subtle py-3">
                 <dt className="w-28 shrink-0 text-ink-3">아이디(이메일)</dt>

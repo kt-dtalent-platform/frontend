@@ -173,7 +173,7 @@ export function ScholarImportPage() {
       </Link>
       <PageTitle description="양식에 명단을 채워 올리면 장학생 계정이 한 번에 만들어져요.">장학생 일괄 등록</PageTitle>
 
-      <section className="flex flex-col gap-6 rounded-lg bg-surface px-6 py-6 md:px-8">
+      <section className="flex flex-col gap-6 rounded-lg border border-line bg-surface px-6 py-6 md:px-8">
         <div className="md:max-w-page-narrow">
           <CohortField value={cohort} onChange={(v) => (setCohort(v), setCohortError(null))} error={cohortError ?? undefined} />
         </div>
@@ -350,7 +350,7 @@ function ImportResult({ accounts, onMailed }: { accounts: Account[]; onMailed: (
 
       {/* 메일: 기본 방법 */}
       <div className="flex flex-col gap-2">
-        <div className="flex items-center gap-3 rounded-lg bg-surface py-3 pr-3 pl-4">
+        <div className="flex items-center gap-3 rounded-lg border border-line bg-surface py-3 pr-3 pl-4">
           <Mail size={20} strokeWidth={2} className="shrink-0 text-ink-2" aria-hidden />
           <div className="flex min-w-0 flex-1 flex-col">
             <span className="font-semibold">로그인 안내 메일</span>
@@ -382,7 +382,7 @@ function ImportResult({ accounts, onMailed }: { accounts: Account[]; onMailed: (
       {!mailed && (
         <div className="flex flex-col gap-2">
           <h2 className="m-0 text-label text-ink-2">메일을 쓸 수 없을 때</h2>
-          <div className="flex items-center gap-3 rounded-lg bg-surface py-3 pr-3 pl-4">
+          <div className="flex items-center gap-3 rounded-lg border border-line bg-surface py-3 pr-3 pl-4">
             <FileSpreadsheet size={20} strokeWidth={2} className="shrink-0 text-ink-2" aria-hidden />
             <div className="flex min-w-0 flex-1 flex-col">
               <span className="truncate font-semibold">{fileName}</span>
@@ -504,7 +504,7 @@ function PreviewCard({ r }: { r: ImportRow }) {
 // 고칠 것이 있을 때: 고칠 줄만 모든 열과 함께 보인다. 어느 칸이 문제인지 표에서 바로 보이게(11/17)
 function IssueList({ rows, total }: { rows: ImportRow[]; total: number }) {
   return (
-    <section aria-labelledby="issues" className="flex flex-col rounded-lg bg-surface">
+    <section aria-labelledby="issues" className="flex flex-col rounded-lg border border-line bg-surface">
       <div className="flex flex-col gap-1 border-b border-line-subtle px-6 py-4 md:px-8">
         <h2 id="issues" className="m-0 text-title-2">
           <span className="tabular-nums">{rows.length}</span>줄을 고쳐야 해요
@@ -524,7 +524,7 @@ function IssueList({ rows, total }: { rows: ImportRow[]; total: number }) {
 // 고칠 것이 없을 때: 등록할 명단
 function ReadyList({ rows }: { rows: ImportRow[] }) {
   return (
-    <section aria-labelledby="ready" className="flex flex-col rounded-lg bg-surface">
+    <section aria-labelledby="ready" className="flex flex-col rounded-lg border border-line bg-surface">
       <div className="flex flex-col gap-1 border-b border-line-subtle px-6 py-4 md:px-8">
         <h2 id="ready" className="m-0 text-title-2">
           <span className="tabular-nums">{rows.length}</span>명을 등록해요

@@ -13,7 +13,7 @@ export function MyInfoPage() {
   usePageTitle('내 정보')
   const me = useMe()
   return (
-    <div className="mx-auto flex w-full max-w-page-submit flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-page-form flex-col gap-6">
       <PageTitle>내 정보</PageTitle>
       {me.isPending && <LoadingCards count={2} />}
       {me.isError && <ErrorState error={me.error} onRetry={() => me.refetch()} />}
@@ -23,7 +23,7 @@ export function MyInfoPage() {
             <h2 id="info-title" className="m-0 text-title-2">
               기본 정보
             </h2>
-            <div className="rounded-lg bg-surface px-6 py-2 md:px-8">
+            <div className="rounded-lg border border-line bg-surface px-6 py-2 md:px-8">
               <dl className="m-0">
                 <Item label="이름" value={me.data.name} />
                 <Item label="이메일" value={me.data.email} />
@@ -72,7 +72,7 @@ function BankSection() {
       {bank.isPending && <LoadingCards count={1} />}
       {bank.isError && <ErrorState error={bank.error} onRetry={() => bank.refetch()} />}
       {bank.isSuccess && (
-        <div className="rounded-lg bg-surface px-6 py-2 md:px-8">
+        <div className="rounded-lg border border-line bg-surface px-6 py-2 md:px-8">
           <dl className="m-0">
             {a ? (
               <>
