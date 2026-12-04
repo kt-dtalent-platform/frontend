@@ -18,11 +18,11 @@ export function AuthLayout({ children, intro }: { children: ReactNode; intro?: R
         <div className="animate-[rise_.5s_ease-out_.2s_backwards]">
           <BrandLockup as="h1" size="lg" className="hidden lg:flex" />
           <BrandLockup as="h1" size="md" className="lg:hidden" />
-          {intro && <p className="m-0 mt-4 text-ink-2 md:mt-5">{intro}</p>}
+          {intro && <p className="m-0 mt-4 text-ink-2 lg:mt-5">{intro}</p>}
         </div>
 
         <div className="relative animate-[card-in_.6s_cubic-bezier(.2,.7,.2,1)_.1s_backwards]">
-          <div className="rounded-xl bg-surface/90 shadow-float px-6 py-10 backdrop-blur-lg md:px-12 md:py-14">{children}</div>
+          <div className="rounded-xl bg-surface/90 shadow-float px-6 py-10 backdrop-blur-lg lg:px-12 lg:py-14">{children}</div>
           {/* 카드 위 테두리에 손이 걸치도록 2px 겹친다. 카드보다 뒤에 두어야 카드 위에 그려진다 */}
           <Dinjae pose="peek" className="absolute right-8 bottom-[calc(100%-2px)] w-dinjae-peek" />
         </div>
