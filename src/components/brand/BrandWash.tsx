@@ -55,8 +55,9 @@ export function BrandWash({ full = false }: { full?: boolean }) {
     return (
       <div className="brand-wash brand-wash--full" aria-hidden>
         <svg className="brand-wash__circuit brand-wash__circuit--full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+          {/* pathLength=1: 선 길이와 상관없이 같은 값으로 그려지는 움직임을 준다 */}
           {FULL.map((d) => (
-            <path key={d} d={d} />
+            <path key={d} d={d} pathLength={1} />
           ))}
           {FULL_DOTS.map(([cx, cy, filled]) => (
             <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="4.5" className={filled ? 'is-filled' : undefined} />
