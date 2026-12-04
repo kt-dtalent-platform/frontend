@@ -176,9 +176,9 @@ function Review({ d }: { d: SubmissionDetail }) {
         )}
       </div>
 
-      {/* 넓은 화면: 왼쪽은 판단할 내용(5칸), 오른쪽은 서류(7칸, 화면 높이 가득, 따라 내려옴). 좁은 화면: 누구인지 → 입력값 확인과 처리 → 서류 → 이력(12/4: 판단할 것을 먼저) */}
+      {/* 넓은 화면: 왼쪽은 판단할 내용(5칸), 오른쪽은 서류(7칸, 화면 높이 가득, 따라 내려옴). 좁은 화면: 누구인지 → 입력값 확인과 처리 → 서류 → 이력(12/4: 판단할 것을 먼저). 화면 낭독기와 Tab 순서도 같게 코드 순서를 맞춘다 */}
       <div className="grid gap-6 lg:grid-cols-12 lg:grid-rows-[auto_auto_1fr] lg:items-start lg:gap-x-8">
-        <div className="order-1 flex min-w-0 flex-col gap-3 lg:col-span-5">
+        <div className="flex min-w-0 flex-col gap-3 lg:col-span-5">
           <div className="flex flex-wrap items-center gap-2">
             {/* 확인 완료나 보완 요청으로 상태가 바뀌면 배지가 살짝 커지며 바뀐다. 처음 열 때는 그대로 */}
             <StatusBadge key={d.status} status={d.status} className={d.status !== openedStatus ? 'animate-status-pop' : undefined} />
@@ -192,10 +192,7 @@ function Review({ d }: { d: SubmissionDetail }) {
             {d.scholar.name}
           </PageTitle>
         </div>
-        <div className="order-3 min-w-0 lg:sticky lg:top-review-sticky-top lg:col-span-7 lg:col-start-6 lg:row-span-3 lg:row-start-1">
-          <DocumentViewer d={d} />
-        </div>
-        <div className="order-2 flex min-w-0 flex-col gap-6 lg:col-span-5 lg:row-start-2">
+        <div className="flex min-w-0 flex-col gap-6 lg:col-span-5 lg:row-start-2">
           <section aria-label="입력값 확인과 처리" className="flex flex-col gap-4">
             {revisionNotice}
             <CompareCard d={d} />
@@ -219,7 +216,10 @@ function Review({ d }: { d: SubmissionDetail }) {
             {d.status === 'CONFIRMED' && <p className="m-0 text-caption text-ink-3">확인 완료한 제출이라 더 처리할 일이 없어요.</p>}
           </section>
         </div>
-        <div className="order-4 min-w-0 lg:col-span-5 lg:row-start-3">
+        <div className="min-w-0 lg:sticky lg:top-review-sticky-top lg:col-span-7 lg:col-start-6 lg:row-span-3 lg:row-start-1">
+          <DocumentViewer d={d} />
+        </div>
+        <div className="min-w-0 lg:col-span-5 lg:row-start-3">
           <section aria-labelledby="history" className="flex flex-col gap-3 rounded-lg border border-line bg-surface px-6 py-6 md:px-8">
             <h2 id="history" className="m-0 text-title-2">
               처리 이력
@@ -396,12 +396,15 @@ function ReviewQueue({ items, currentId, pos, total }: { items: SubmissionRow[];
     }
   }, [open])
   const rows = items.filter((r) => r.submissionId)
+  const toggle = useRef<HTMLButtonElement>(null)
   return (
-    <div ref={root} className="relative">
+    // Tab으로 목록 밖으로 나가면 닫는다
+    <div ref={root} className="relative" onBlur={(e) => !root.current?.contains(e.relatedTarget as Node | null) && setOpen(false)}>
       <button
+        ref={toggle}
         type="button"
         aria-expanded={open}
-        aria-controls={id}
+        aria-controls={open ? id : undefined}
         onClick={() => setOpen((o) => !o)}
         className="inline-flex h-control-compact cursor-pointer items-center gap-1 rounded-md border-0 bg-transparent px-2 whitespace-nowrap text-ink-2 hover:bg-control-tonal-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
       >
@@ -420,7 +423,8 @@ function ReviewQueue({ items, currentId, pos, total }: { items: SubmissionRow[];
               <Link
                 to={`/manager/submissions/${r.submissionId}`}
                 aria-current={r.submissionId === currentId ? 'page' : undefined}
-                onClick={() => setOpen(false)}
+                // 지금 보는 사람을 누르면 화면이 그대로라 초점이 사라지지 않게 버튼으로 돌려준다
+                onClick={() => (setOpen(false), r.submissionId === currentId && toggle.current?.focus())}
                 className="flex items-center gap-3 rounded-sm px-3 py-2.5 text-ink no-underline outline-none hover:bg-control-tonal-hover focus-visible:bg-control-tonal-hover aria-[current=page]:bg-control-tonal"
               >
                 <span className="w-6 shrink-0 text-right text-caption text-ink-3 tabular-nums">{i + 1}</span>
