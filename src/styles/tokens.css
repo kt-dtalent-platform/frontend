@@ -5,40 +5,41 @@
   --color-transparent: transparent;
   --color-current: currentColor;
   --color-gray-0: #FFFFFF;
-  --color-gray-50: #FAFAFA;
-  --color-gray-100: #F3F3F3;
-  --color-gray-150: #EBEBEB;
-  --color-gray-200: #DEDEDE;
-  --color-gray-400: #9E9E9E;
-  --color-gray-450: #949494;
-  --color-gray-500: #7A7A7A;
-  --color-gray-600: #5B5B5B;
-  --color-gray-700: #3D3D3D;
-  --color-gray-900: #161616;
-  --color-ink: #161616;
-  --color-ink-2: #3D3D3D;
-  --color-ink-3: #5B5B5B;
-  --color-ink-disabled: #9E9E9E;
-  --color-canvas: #F3F3F3;
+  --color-gray-50: #F8F9FA;
+  --color-gray-100: #F3F4F6;
+  --color-gray-150: #EEEFF2;
+  --color-gray-200: #E9EAEE;
+  --color-gray-400: #9FA4AD;
+  --color-gray-450: #8B8F97;
+  --color-gray-500: #7A7E86;
+  --color-gray-600: #63676F;
+  --color-gray-650: #55585D;
+  --color-gray-700: #4A4C50;
+  --color-gray-900: #191A1B;
+  --color-ink: #191A1B;
+  --color-ink-2: #4A4C50;
+  --color-ink-3: #63676F;
+  --color-ink-disabled: #9FA4AD;
+  --color-canvas: #F8F9FA;
   --color-surface: #FFFFFF;
-  --color-surface-hover: #FAFAFA;
-  --color-surface-sunken: #EBEBEB;
+  --color-surface-hover: #F8F9FA;
+  --color-surface-sunken: #F3F4F6;
   --color-control-tonal: rgba(22, 22, 22, 0.06);
   --color-control-tonal-hover: rgba(22, 22, 22, 0.1);
   --color-control-tonal-active: rgba(22, 22, 22, 0.14);
-  --color-line: #DEDEDE;
-  --color-line-subtle: #EBEBEB;
-  --color-line-control: #7A7A7A;
-  --color-line-input: #949494;
-  --color-action: #161616;
-  --color-action-hover: #3D3D3D;
+  --color-line: #E9EAEE;
+  --color-line-subtle: #EEEFF2;
+  --color-line-control: #55585D;
+  --color-line-input: #8B8F97;
+  --color-action: #191A1B;
+  --color-action-hover: #4A4C50;
   --color-on-action: #FFFFFF;
-  --color-focus: #161616;
+  --color-focus: #191A1B;
   --color-kt-red: #ED2024;
   --color-kt-red-text: #D0101B;
-  --color-neutral-text: #3D3D3D;
-  --color-neutral-bg: #EBEBEB;
-  --color-neutral-dot: #7A7A7A;
+  --color-neutral-text: #4A4C50;
+  --color-neutral-bg: #EEEFF2;
+  --color-neutral-dot: #7A7E86;
   --color-info-text: #2C579E;
   --color-info-bg: #EBF3FF;
   --color-info-dot: #4A84E3;
@@ -54,25 +55,26 @@
   --color-scrim: rgba(0, 0, 0, 0.4);
 
   --font-sans: Pretendard, "Pretendard Variable", "Noto Sans KR", -apple-system, system-ui, sans-serif;
+  --font-display: "Wanted Sans Variable", "Wanted Sans", Pretendard, "Pretendard Variable", "Noto Sans KR", -apple-system, system-ui, sans-serif;
   --text-display: 40px;
   --text-display--line-height: 52px;
-  --text-display--font-weight: 700;
+  --text-display--font-weight: 600;
   --text-display--letter-spacing: -0.03em;
   --text-display-sm: 30px;
   --text-display-sm--line-height: 40px;
-  --text-display-sm--font-weight: 700;
+  --text-display-sm--font-weight: 600;
   --text-display-sm--letter-spacing: -0.03em;
-  --text-number: 32px;
+  --text-number: 28px;
   --text-number--line-height: 36px;
-  --text-number--font-weight: 700;
+  --text-number--font-weight: 600;
   --text-number--letter-spacing: -0.02em;
   --text-title-1: 24px;
   --text-title-1--line-height: 32px;
-  --text-title-1--font-weight: 700;
+  --text-title-1--font-weight: 600;
   --text-title-1--letter-spacing: -0.02em;
   --text-title-2: 18px;
   --text-title-2--line-height: 26px;
-  --text-title-2--font-weight: 700;
+  --text-title-2--font-weight: 600;
   --text-title-2--letter-spacing: -0.01em;
   --text-body: 14px;
   --text-body--line-height: 22px;
@@ -92,6 +94,9 @@
   --text-label: 14px;
   --text-label--line-height: 20px;
   --text-label--font-weight: 600;
+  --text-field-label: 13px;
+  --text-field-label--line-height: 18px;
+  --text-field-label--font-weight: 500;
   --text-label-sm: 13px;
   --text-label-sm--line-height: 18px;
   --text-label-sm--font-weight: 600;
@@ -112,8 +117,9 @@
   --radius-full: 999px;
 
   --shadow-*: initial;
-  --shadow-pop: 0 4px 16px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.06);
-  --shadow-dialog: 0 16px 48px rgba(0, 0, 0, 0.18);
+  --shadow-1: 0 0 2px 0 rgba(19, 20, 21, 0.05), 0 2px 4px 0 rgba(19, 20, 21, 0.1);
+  --shadow-2: 0 0 4px 0 rgba(19, 20, 21, 0.05), 0 4px 8px 0 rgba(19, 20, 21, 0.1);
+  --shadow-3: 0 0 8px 0 rgba(19, 20, 21, 0.05), 0 8px 12px 0 rgba(19, 20, 21, 0.2);
   --shadow-brand: 0 24px 64px rgba(22, 22, 22, 0.14), 0 2px 8px rgba(22, 22, 22, 0.06);
 
   --spacing-badge-h: 26px;
@@ -167,4 +173,23 @@
   --motion-expressive: 400ms;
   --motion-loader-delay: 300ms;
   --motion-stagger-step: 60ms;
+}
+
+/* 제목과 큰 숫자는 제목용 서체(family: display) */
+@layer utilities {
+  .text-display {
+    font-family: var(--font-display);
+  }
+  .text-display-sm {
+    font-family: var(--font-display);
+  }
+  .text-number {
+    font-family: var(--font-display);
+  }
+  .text-title-1 {
+    font-family: var(--font-display);
+  }
+  .text-title-2 {
+    font-family: var(--font-display);
+  }
 }

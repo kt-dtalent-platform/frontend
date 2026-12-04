@@ -26,7 +26,7 @@ import { PageTitle } from '../../components/ui/PageTitle'
 import { ScholarStatusBadge } from '../../components/ui/ScholarStatusBadge'
 import { SortHeader } from '../../components/ui/SortHeader'
 import { parseSort, sortParam, type Sort } from '../../lib/sort'
-import { EmptyState, ErrorState, LoadingCards } from '../../components/ui/StateView'
+import { EmptyState, ErrorState, LoadingRows } from '../../components/ui/StateView'
 import { RowNote } from '../../components/ui/RowNote'
 import { cn } from '../../lib/cn'
 import { useChangeKey } from '../../lib/useChangeKey'
@@ -216,7 +216,7 @@ export function ScholarsPage() {
           </div>
         </div>
 
-        {query.isPending && <LoadingCards count={3} />}
+        {query.isPending && <LoadingRows />}
         {query.isError && <ErrorState error={query.error} onRetry={() => query.refetch()} />}
         {bulk.isError && !bulkOpen && (
           <Banner tone="danger" title="상태를 바꾸지 못했어요">
@@ -256,7 +256,7 @@ export function ScholarsPage() {
         {data &&
           (data.items.length === 0 ? (
             loadingNext ? (
-              <LoadingCards count={2} />
+              <LoadingRows count={4} />
             ) : (
               <EmptyState title={keyword ? `'${keyword}'에 맞는 장학생이 없어요` : '조건에 맞는 장학생이 없어요'}>
                 {keyword ? '이름이나 이메일을 다시 확인하세요.' : undefined}

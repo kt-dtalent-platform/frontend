@@ -18,6 +18,23 @@ export function LoadingCards({ count = 3 }: { count?: number }) {
   )
 }
 
+// 불러오는 중(표 화면): 표 줄 모양 덩어리. 카드 덩어리 대신 결과와 같은 모양이라 바뀔 때 화면이 덜 튄다
+const ROW_WIDTHS = ['w-24', 'w-40', 'w-32', 'w-20']
+export function LoadingRows({ count = 6 }: { count?: number }) {
+  return (
+    <div className="animate-loader-in overflow-hidden rounded-lg bg-surface" aria-busy="true" aria-label="불러오는 중">
+      <div className="h-10 border-b border-line bg-surface" />
+      {Array.from({ length: count }, (_, i) => (
+        <div key={i} className="flex h-row-h animate-pulse items-center gap-8 border-b border-line-subtle px-6 last:border-b-0">
+          {ROW_WIDTHS.map((w, j) => (
+            <div key={j} className={`h-4 rounded-sm bg-gray-150 ${j === 0 ? w : j === 3 ? `${w} ml-auto` : `hidden md:block ${w}`}`} />
+          ))}
+        </div>
+      ))}
+    </div>
+  )
+}
+
 export function EmptyState({ title, children, icon = <FileText size={24} strokeWidth={1.75} /> }: { title: string; children?: ReactNode; icon?: ReactNode }) {
   return (
     <div className="flex flex-col items-center gap-2 rounded-lg bg-surface px-8 py-12 text-center text-ink-3">

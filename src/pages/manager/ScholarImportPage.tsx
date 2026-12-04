@@ -8,6 +8,7 @@ import { LoginNoticeDialog } from './LoginNoticeDialog'
 import { sentText, useNoticeStatus, type NoticeResult } from '../../api/loginNotices'
 import { UnsavedChangesGuard } from '../../components/form/UnsavedChangesGuard'
 import { Banner } from '../../components/ui/Banner'
+import { fieldLabel } from '../../components/form/fieldClass'
 import { Button } from '../../components/ui/Button'
 import { buttonClass } from '../../components/ui/buttonClass'
 import { PageTitle } from '../../components/ui/PageTitle'
@@ -179,7 +180,7 @@ export function ScholarImportPage() {
 
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between gap-2">
-            <label htmlFor={FILE_INPUT} className="text-label text-ink">
+            <label htmlFor={FILE_INPUT} className={fieldLabel}>
               명단 파일
             </label>
             <Button variant="ghost" size="compact" onClick={() => void downloadTemplate()}>
@@ -256,7 +257,7 @@ export function ScholarImportPage() {
           <Link to="/manager/scholars" className={buttonClass({ variant: 'secondary', size: 'md' })}>
             취소
           </Link>
-          <Button variant="primary" size="md" disabled={busy || bad.length > 0} onClick={() => void submit()}>
+          <Button busy={bulk.isPending} variant="primary" size="md" disabled={busy || bad.length > 0} onClick={() => void submit()}>
             {bulk.isPending ? '등록하는 중' : `${rows.length}명 등록하기`}
           </Button>
         </div>

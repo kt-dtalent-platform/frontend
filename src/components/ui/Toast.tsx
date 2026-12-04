@@ -60,7 +60,7 @@ function ToastHost({ toast, onClose }: { toast: { id: number; message: string } 
           className={cn(
             'pointer-events-none m-0 w-full md:pointer-events-auto',
             leaving ? 'animate-fade-out' : 'animate-toast-in',
-            'rounded-md bg-ink px-5 py-3 text-body text-surface shadow-pop md:w-auto md:max-w-toast-max-w',
+            'rounded-md bg-ink px-5 py-3 text-body text-surface shadow-2 md:w-auto md:max-w-toast-max-w',
           )}
         >
           {toast.message}

@@ -266,7 +266,7 @@ function EditForm({ s, onDone }: { s: ScholarDetail; onDone: (result: 'saved' | 
         <Button disabled={update.isPending} onClick={() => onDone(null)}>
           취소
         </Button>
-        <Button type="submit" variant="primary" disabled={update.isPending}>
+        <Button busy={update.isPending} type="submit" variant="primary" disabled={update.isPending}>
           {update.isPending ? '저장하는 중' : '저장하기'}
         </Button>
       </div>

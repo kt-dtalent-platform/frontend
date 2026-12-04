@@ -22,6 +22,7 @@
     "react-hook-form": "7.91.0",
     "react-router": "8.5.1",
     "tailwind-merge": "3.7.0",
+    "wanted-sans": "1.0.3",
     "zod": "4.6.7"
   },
   "devDependencies": {

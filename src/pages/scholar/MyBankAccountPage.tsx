@@ -134,7 +134,7 @@ function BankForm({ saved, name }: { saved: MyBankAccount | null; name: string }
         <Button type="button" variant="secondary" onClick={back} disabled={busy}>
           취소
         </Button>
-        <Button type="submit" variant="primary" disabled={busy}>
+        <Button busy={busy} type="submit" variant="primary" disabled={busy}>
           {busy ? '저장하는 중' : '저장'}
         </Button>
       </div>

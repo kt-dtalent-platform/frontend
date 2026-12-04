@@ -162,7 +162,7 @@ function Review({ d }: { d: SubmissionDetail }) {
               <Button disabled={confirm.isPending || revision.isPending} onClick={() => (setRevisionRound((n) => n + 1), setDueError(null), setRevising(true))}>
                 보완 요청
               </Button>
-              <Button variant="primary" disabled={confirm.isPending || revision.isPending} onClick={() => setConfirming(true)}>
+              <Button busy={confirm.isPending} variant="primary" disabled={confirm.isPending || revision.isPending} onClick={() => setConfirming(true)}>
                 {confirm.isPending ? '처리하는 중' : '확인 완료'}
               </Button>
             </div>
@@ -432,7 +432,7 @@ function DocumentViewer({ d }: { d: SubmissionDetail }) {
           </div>
         ) : isImage ? (
           zoom.width === null ? (
-            <img src={url.data.url} alt={`${d.scholar.name} ${label}`} draggable={false} className="block max-h-full max-w-full object-contain shadow-dialog" />
+            <img src={url.data.url} alt={`${d.scholar.name} ${label}`} draggable={false} className="block max-h-full max-w-full object-contain shadow-3" />
           ) : (
             // 확대 단계는 사용자가 고르는 값이라 폭을 비율로 준다
             <img

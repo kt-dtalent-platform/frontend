@@ -15,7 +15,7 @@ import {
   type Semester,
 } from '../../api/manager'
 import { fieldErrorsOf } from '../../api/types'
-import { fieldBase, fieldBorder, fieldControl } from '../../components/form/fieldClass'
+import { fieldBase, fieldBorder, fieldControl, fieldLabel } from '../../components/form/fieldClass'
 import { UnsavedChangesGuard } from '../../components/form/UnsavedChangesGuard'
 import { Banner } from '../../components/ui/Banner'
 import { Button } from '../../components/ui/Button'
@@ -328,7 +328,11 @@ export function CreateForm({ programId, templates, cohorts, existing }: FormProp
         <Field label="대상" required hint={`${who} ${targetCount}명`} error={errors.cohortId?.message ?? zeroError}>
           {(p) => (
             <SelectBox>
-              <select {...p} className={cn(fieldControl, 'appearance-none pr-10', fieldBorder(!!(errors.cohortId ?? zeroError)))} {...register('cohortId', { onChange: () => setZeroTried(false) })}>
+              <select
+                {...p}
+                className={cn(fieldControl, 'appearance-none pr-10', fieldBorder(!!(errors.cohortId ?? zeroError)))}
+                {...register('cohortId', { onChange: () => setZeroTried(false) })}
+              >
                 <option value="">전체 기수</option>
                 {cohorts.map((c) => (
                   <option key={c.id} value={String(c.id)}>
@@ -435,10 +439,10 @@ export function CreateForm({ programId, templates, cohorts, existing }: FormProp
       )}
 
       <div className="grid grid-cols-2 gap-3 md:flex md:justify-end">
-        <Button disabled={busy} onClick={once(onSaveDraft)}>
+        <Button busy={(create.isPending || update.isPending) && !confirming} disabled={busy} onClick={once(onSaveDraft)}>
           {(create.isPending || update.isPending) && !confirming ? '저장하는 중' : '작성 중으로 저장'}
         </Button>
-        <Button variant="primary" disabled={busy} onClick={() => void onPublishClick()}>
+        <Button busy={publish.isPending} variant="primary" disabled={busy} onClick={() => void onPublishClick()}>
           {publish.isPending ? '공개하는 중' : '공개하기'}
         </Button>
       </div>
@@ -502,7 +506,7 @@ function Field({
   const describedBy = [hint && !error && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined
   return (
     <div className="flex min-w-0 flex-col gap-2">
-      <label htmlFor={id} className="text-label text-ink">
+      <label htmlFor={id} className={fieldLabel}>
         {label}
         {required && <Required />}
       </label>

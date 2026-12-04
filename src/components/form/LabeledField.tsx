@@ -1,5 +1,6 @@
 import { ChevronDown } from 'lucide-react'
 import { useId, type ReactNode } from 'react'
+import { fieldLabel } from './fieldClass'
 
 export type FieldA11y = { id: string; 'aria-invalid': boolean; 'aria-required'?: boolean; 'aria-describedby'?: string }
 
@@ -21,7 +22,7 @@ export function LabeledField({
   const describedBy = [hint && !error && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined
   return (
     <div className="flex min-w-0 flex-col gap-2">
-      <label htmlFor={id} className="text-label text-ink">
+      <label htmlFor={id} className={fieldLabel}>
         {label}
         {required && <RequiredMark />}
       </label>
