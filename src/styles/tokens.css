@@ -35,6 +35,11 @@
   --color-action-hover: #4A4C50;
   --color-on-action: #FFFFFF;
   --color-focus: #191A1B;
+  --color-sprout: #18B265;
+  --color-sprout-text: #007A3D;
+  --color-mint: #3DE293;
+  --color-mint-line: #9EE6C2;
+  --color-header: #191A1B;
   --color-kt-red: #ED2024;
   --color-kt-red-text: #D0101B;
   --color-neutral-text: #4A4C50;
@@ -129,9 +134,8 @@
   --spacing-control-h: 44px;
   --spacing-control-cta: 48px;
   --spacing-row-h: 52px;
-  --spacing-header-h: 56px;
+  --spacing-header-h: 40px;
   --spacing-sidebar-w: 232px;
-  --spacing-sidebar-rail: 72px;
   --spacing-kt-square: 8px;
   --container-page-brand: 1120px;
   --container-page-wide: 1200px;
