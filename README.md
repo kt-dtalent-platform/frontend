@@ -49,10 +49,11 @@ src/
 
 ## KT 서체
 
-상단 바 글자는 재단이 준 KT 서체(Light, Thin)를 씁니다. 재단 자료라 공개 레포에 올리지 않고 `public/fonts/kt/`는 `.gitignore`에 있습니다.
+상단 바 글자(Light, Thin)와 로그인 제목(Medium)은 재단이 준 KT 서체를 씁니다. 재단 자료라 공개 레포에 올리지 않고 `public/fonts/kt/`는 `.gitignore`에 있습니다.
 
 - 파일이 없으면 같은 굵기의 Pretendard로 보입니다(목업 미리보기 사이트도 그렇습니다).
-- 개발 환경에서 보려면 담당자에게 `KTfont-Light.woff2`, `KTfont-Thin.woff2`를 받아 `public/fonts/kt/`에 둡니다.
+- 개발 환경에서 보려면 담당자에게 `KTfont-Light.woff2`, `KTfont-Thin.woff2`, `KTfont-Medium.woff2`를 받아 `public/fonts/kt/`에 둡니다.
+- Medium은 로그인 제목 '디지털인재장학생' 여덟 글자만 담았습니다(4KB). 다른 글자에 Medium을 쓰려면 파일을 다시 만들어야 합니다.
 - 배포 서버는 S3 버킷의 `fonts/kt/`에 같은 파일을 한 번 올려 둡니다. 배포 워크플로는 이 폴더를 지우지 않습니다.
 
 작업 방식과 커밋 규칙은 [CONTRIBUTING.md](./CONTRIBUTING.md)에 있습니다.

@@ -18,6 +18,14 @@
   font-weight: 300;
   font-display: swap;
 }
+/* Medium은 로그인 제목 '디지털인재장학생' 여덟 글자만 담았다. 다른 글자는 같은 굵기의 Pretendard로 나온다 */
+@font-face {
+  font-family: 'KT';
+  src: url('/fonts/kt/KTfont-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+B514, U+C9C0, U+D138, U+C778, U+C7AC, U+C7A5, U+D559, U+C0DD;
+}
 
 @layer base {
   html {

@@ -28,8 +28,43 @@ function Circuit({ paths, dots, side }: { paths: string[]; dots: [number, number
   )
 }
 
-/** 상단 바 아래 화면 전체에 깔리는 옅은 민트 빛과 회로선. 띠로 끊지 않고 아래로 서서히 사라진다 */
-export function BrandWash() {
+// 로그인 전 화면용 회로선. 화면 전체(1440x900 기준)에 걸치고, 카드 둘레에서 가장 진하다
+const FULL = [
+  'M560 0 V80 L660 180 H1440',
+  'M760 0 V50 L830 120 H940',
+  'M1100 900 V780 L1180 700 H1440',
+  'M640 900 V820 L700 760 H900',
+  'M1240 0 V100 L1300 160',
+  'M0 640 H260 L320 580 H460',
+]
+const FULL_DOTS: [number, number, boolean][] = [
+  [660, 180, true],
+  [940, 120, false],
+  [1180, 700, false],
+  [900, 760, true],
+  [1300, 160, false],
+  [460, 580, false],
+]
+
+/**
+ * 화면 전체에 깔리는 옅은 민트 빛과 회로선. 띠로 끊지 않고 서서히 사라진다.
+ * full: 로그인 전 화면. 상단 바가 없어 화면 높이 전체를 덮는다
+ */
+export function BrandWash({ full = false }: { full?: boolean }) {
+  if (full) {
+    return (
+      <div className="brand-wash brand-wash--full" aria-hidden>
+        <svg className="brand-wash__circuit brand-wash__circuit--full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+          {FULL.map((d) => (
+            <path key={d} d={d} />
+          ))}
+          {FULL_DOTS.map(([cx, cy, filled]) => (
+            <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="4.5" className={filled ? 'is-filled' : undefined} />
+          ))}
+        </svg>
+      </div>
+    )
+  }
   return (
     <div className="brand-wash" aria-hidden>
       <Circuit paths={LEFT} dots={LEFT_DOTS} side="left" />

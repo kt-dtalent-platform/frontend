@@ -1,0 +1,57 @@
+/* 디인재 캐릭터 움직임. 동작 줄이기 설정이면 모두 멈춘다 */
+.dinjae {
+  display: block;
+  overflow: visible;
+}
+.dinjae--peek .dinjae__all {
+  animation: dinjae-peek 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.15) 0.4s backwards;
+}
+.dinjae--front .dinjae__all {
+  animation: dinjae-bob 2.6s ease-in-out infinite alternate;
+}
+.dinjae__sprout {
+  /* 새싹 그림 자체를 기준으로 줄기 아래(가운데 아래)를 축으로 흔든다 */
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: dinjae-sway 3s ease-in-out 1s infinite alternate;
+}
+.dinjae__lid {
+  opacity: 0;
+  animation: dinjae-blink 5s 1.6s infinite;
+}
+
+@keyframes dinjae-peek {
+  from {
+    transform: translateY(264px); /* 그림 높이의 3/4. SVG 안이라 px는 원본 그림 픽셀 */
+  }
+}
+@keyframes dinjae-bob {
+  to {
+    transform: translateY(-5px);
+  }
+}
+@keyframes dinjae-sway {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+@keyframes dinjae-blink {
+  0%,
+  93%,
+  100% {
+    opacity: 0;
+  }
+  94.5%,
+  97% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dinjae * {
+    animation: none !important;
+  }
+}

@@ -4,9 +4,8 @@ import { useForm } from 'react-hook-form'
 import { useLocation, useNavigate } from 'react-router'
 import { z } from 'zod'
 import { roleHome, useLogin } from '../api/auth'
-import { BrandFlow } from '../components/brand/BrandFlow'
+import { AuthLayout } from '../app/layouts/AuthLayout'
 import { Button } from '../components/ui/Button'
-import { KtSquare } from '../components/ui/KtSquare'
 import { cn } from '../lib/cn'
 import { liveAuthOn, mockOn } from '../lib/env'
 import { FormError } from '../components/form/FormError'
@@ -22,7 +21,7 @@ type Values = z.infer<typeof schema>
 // 목업 계정으로 로그인할 때만 보이는 안내. 실제 서버로 로그인할 때(VITE_LIVE_API)와 배포 화면에는 나오지 않는다
 const isMock = mockOn && !liveAuthOn
 
-// C01 로그인: 전체 브랜드 플로우 바탕 + 오른쪽 흰 카드
+// C01 로그인: 왼쪽 서비스 이름, 오른쪽 카드(AuthLayout)
 export function LoginPage() {
   const navigate = useNavigate()
   const from = (useLocation().state as { from?: string } | null)?.from
@@ -46,51 +45,33 @@ export function LoginPage() {
   const serverError = login.error ? errorText(login.error) : null
 
   return (
-    <main className="relative grid min-h-dvh place-items-center overflow-hidden">
-      <BrandFlow />
+    <AuthLayout intro="장학 활동에 필요한 제출과 확인을 한곳에서">
+      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-7">
+        <h2 className="m-0 text-title-2">로그인</h2>
 
-      <div className="relative grid w-full max-w-page-narrow items-center gap-8 px-6 py-10 md:max-w-page-brand md:grid-cols-[minmax(0,1fr)_var(--spacing-login-card-w)] md:gap-16 md:px-16 md:py-12">
-        <div className="animate-[rise_.5s_ease-out_.5s_backwards]">
-          <p className="m-0 flex items-center gap-2 text-caption font-semibold text-ink-2">
-            <KtSquare />
-            KT그룹희망나눔재단
-          </p>
-          <h1 className="m-0 mt-4 text-display-sm md:text-display">KT디지털인재장학생</h1>
-          <p className="m-0 mt-3 text-ink-2">장학 활동에 필요한 일을 한곳에서.</p>
+        <Field label="이메일" error={errors.email?.message}>
+          <input type="email" autoComplete="username" className={inputClass(!!errors.email)} aria-invalid={!!errors.email} {...register('email')} />
+        </Field>
+        {/* 서버 오류는 비밀번호 칸 바로 아래에 붙인다 */}
+        <div className="flex flex-col gap-2">
+          <Field label="비밀번호" error={errors.password?.message}>
+            <input
+              type="password"
+              autoComplete="current-password"
+              className={inputClass(!!errors.password)}
+              aria-invalid={!!errors.password}
+              {...register('password')}
+            />
+          </Field>
+          {serverError && <FormError>{serverError}</FormError>}
         </div>
 
-        <form
-          onSubmit={onSubmit}
-          noValidate
-          className="flex flex-col gap-6 rounded-xl bg-surface px-6 py-8 shadow-brand md:p-10 animate-[card-in_.6s_cubic-bezier(.2,.7,.2,1)_.3s_backwards]"
-        >
-          <h2 className="m-0 text-title-1">로그인</h2>
-
-          <Field label="이메일" error={errors.email?.message}>
-            <input type="email" autoComplete="username" className={inputClass(!!errors.email)} aria-invalid={!!errors.email} {...register('email')} />
-          </Field>
-          {/* 서버 오류는 비밀번호 칸 바로 아래에 붙인다 */}
-          <div className="flex flex-col gap-2">
-            <Field label="비밀번호" error={errors.password?.message}>
-              <input
-                type="password"
-                autoComplete="current-password"
-                className={inputClass(!!errors.password)}
-                aria-invalid={!!errors.password}
-                {...register('password')}
-              />
-            </Field>
-            {serverError && <FormError>{serverError}</FormError>}
-          </div>
-
-          <Button busy={login.isPending} type="submit" variant="primary" size="cta" className="mt-2" disabled={login.isPending}>
-            {login.isPending ? '확인하는 중' : '로그인'}
-          </Button>
-          <p className="m-0 text-caption text-ink-3">계정은 재단에서 발급합니다.</p>
-          {isMock && <MockGuide />}
-        </form>
-      </div>
-    </main>
+        <Button busy={login.isPending} type="submit" variant="primary" size="cta" className="mt-3" disabled={login.isPending}>
+          {login.isPending ? '확인하는 중' : '로그인'}
+        </Button>
+        {isMock && <MockGuide />}
+      </form>
+    </AuthLayout>
   )
 }
 
