@@ -13,7 +13,7 @@ export function MyInfoPage() {
   usePageTitle('내 정보')
   const me = useMe()
   return (
-    <div className="flex flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-page-submit flex-col gap-6">
       <PageTitle>내 정보</PageTitle>
       {me.isPending && <LoadingCards count={2} />}
       {me.isError && <ErrorState error={me.error} onRetry={() => me.refetch()} />}

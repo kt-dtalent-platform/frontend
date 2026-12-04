@@ -9,6 +9,7 @@
   --color-gray-100: #F3F4F6;
   --color-gray-150: #EEEFF2;
   --color-gray-200: #E9EAEE;
+  --color-gray-300: #C7CAD1;
   --color-gray-400: #9FA4AD;
   --color-gray-450: #8B8F97;
   --color-gray-500: #7A7E86;
@@ -30,7 +31,9 @@
   --color-line: #E9EAEE;
   --color-line-subtle: #EEEFF2;
   --color-line-control: #55585D;
-  --color-line-input: #8B8F97;
+  --color-line-input: #C7CAD1;
+  --color-line-input-hover: #8B8F97;
+  --color-line-hover: #8B8F97;
   --color-action: #191A1B;
   --color-action-hover: #4A4C50;
   --color-on-action: #FFFFFF;
@@ -148,15 +151,17 @@
   --container-page-brand: 1120px;
   --container-page-wide: 1200px;
   --container-page-form: 720px;
+  --container-page-list: 1008px;
+  --container-page-submit: 560px;
   --spacing-viewer-h: 560px;
   --spacing-viewer-h-m: 480px;
   --container-page-narrow: 400px;
-  --spacing-login-card-w: 360px;
   --spacing-auth-card-w: 440px;
   --spacing-lockup-mark: 30px;
   --spacing-lockup-mark-sm: 22px;
   --spacing-foundation-logo: 16px;
   --spacing-dinjae-peek: 64px;
+  --spacing-dinjae-peek-sm: 48px;
   --spacing-dinjae-front: 88px;
   --spacing-dialog-w: 440px;
   --spacing-toast-max-w: 560px;
