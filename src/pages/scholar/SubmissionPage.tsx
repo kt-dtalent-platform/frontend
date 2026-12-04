@@ -35,7 +35,7 @@ import { errorCode, errorText } from '../../api/errorText'
 
 // S02 제출 입력 · 임시 저장
 
-const STALLED_NOTICE = { title: '업로드에 실패한 파일이 있어요', body: '삭제한 뒤 다시 올리고 제출하세요.' }
+const STALLED_NOTICE = { title: '업로드에 실패한 파일이 있어요', body: '삭제한 뒤 다시 올리고 제출해 주세요.' }
 export function SubmissionPage() {
   const requestId = Number(useParams().requestId)
   const query = useSubmissionForm(requestId)
@@ -225,7 +225,7 @@ function SubmissionEditor({ requestId, form, onReload }: EditorProps) {
     if (uploading) {
       setNotice({
         title: '파일을 올리는 중이에요',
-        body: '다 올라간 뒤 제출하세요.',
+        body: '다 올라간 뒤 제출해 주세요.',
       })
       return
     }
@@ -245,7 +245,7 @@ function SubmissionEditor({ requestId, form, onReload }: EditorProps) {
       if (form.fields.find((f) => f.fieldKey === missing[0])?.fieldType === 'FILE') document.getElementById(`f-${missing[0]}`)?.focus()
       setNotice({
         title: `빈 필수 항목이 ${missing.length}개 있어요`,
-        body: '빨간색으로 표시된 항목을 채운 뒤 제출하세요.',
+        body: '빨간색으로 표시된 항목을 채운 뒤 제출해 주세요.',
       })
       return
     }
@@ -256,7 +256,7 @@ function SubmissionEditor({ requestId, form, onReload }: EditorProps) {
     setConfirming(false)
     save.reset() // 이전 저장 오류가 제출 결과를 가리지 않게
     if (uploading) {
-      setNotice({ title: '파일을 올리는 중이에요', body: '다 올라간 뒤 제출하세요.' })
+      setNotice({ title: '파일을 올리는 중이에요', body: '다 올라간 뒤 제출해 주세요.' })
       return
     }
     const values = getValues()
@@ -420,7 +420,7 @@ function SubmissionEditor({ requestId, form, onReload }: EditorProps) {
         onConfirm={() => blocker.proceed?.()}
         onCancel={() => blocker.reset?.()}
       >
-        저장하지 않은 내용은 사라져요. 남기려면 취소한 뒤 임시 저장을 누르세요.
+        저장하지 않은 내용은 사라져요. 남기려면 취소한 뒤 임시 저장을 눌러 주세요.
       </ConfirmDialog>
     </form>
   )
@@ -462,7 +462,7 @@ function crossCheck(field: Field, watch: (key: string) => FormValues[string]) {
   const gpa = Number(watch('gpa'))
   const scale = Number(watch('gpa_scale'))
   if (!scale || Number.isNaN(gpa) || gpa <= scale) return undefined
-  return `만점 기준(${scale})보다 큽니다. 평점이나 만점 기준을 확인하세요.`
+  return `만점 기준(${scale})보다 커요. 평점이나 만점 기준을 확인해 주세요.`
 }
 
 // 비어 있는 필수 항목(수정할 수 있는 항목만). 파일은 올린 파일이 있어야 한다.
@@ -489,8 +489,8 @@ function errorTitle(code: string, submitting: boolean) {
 }
 
 function errorBody(error: ApiError) {
-  if (error.code === 'VERSION_CONFLICT') return '다른 탭이나 기기에서 먼저 고쳤어요. 새로 불러온 뒤 다시 입력하세요.'
-  if (error.code === 'INVALID_REQUEST' || error.code === 'VALIDATION_ERROR') return '빨간색으로 표시된 항목을 고치세요.'
+  if (error.code === 'VERSION_CONFLICT') return '다른 탭이나 기기에서 먼저 고쳤어요. 새로 불러온 뒤 다시 입력해 주세요.'
+  if (error.code === 'INVALID_REQUEST' || error.code === 'VALIDATION_ERROR') return '빨간색으로 표시된 항목을 고쳐 주세요.'
   const code = errorCode(error)
   // 연결이나 서버 문제면 입력한 내용이 남아 있다는 것도 알린다
   return code === 'NETWORK_ERROR' || code === 'INTERNAL_SERVER_ERROR' ? `${errorText(error)} 입력한 내용은 그대로 있어요.` : errorText(error)

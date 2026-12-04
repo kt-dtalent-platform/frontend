@@ -243,7 +243,7 @@ export function ScholarsPage() {
                   {names.join(', ')}:{' '}
                   {code === 'ACCOUNT_DISABLED'
                     ? '이용이 중단됐거나 잠긴 계정이에요. 잠긴 계정은 시간이 지나면 풀려요.'
-                    : '명단에서 지워진 장학생이에요. 새로고침해서 확인하세요.'}
+                    : '명단에서 지워진 장학생이에요. 새로고침해서 확인해 주세요.'}
                 </p>
               )
             })}
@@ -260,7 +260,7 @@ export function ScholarsPage() {
               <LoadingRows count={4} />
             ) : (
               <EmptyState title={keyword ? `'${keyword}'에 맞는 장학생이 없어요` : '조건에 맞는 장학생이 없어요'}>
-                {keyword ? '이름이나 이메일을 다시 확인하세요.' : undefined}
+                {keyword ? '이름이나 이메일을 다시 확인해 주세요.' : undefined}
               </EmptyState>
             )
           ) : (

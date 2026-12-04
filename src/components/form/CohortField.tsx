@@ -85,7 +85,7 @@ function NewCohortDialog({ programId, taken, onDone, onCancel }: { programId: nu
 
   const submit = async () => {
     const y = year.trim()
-    if (!/^\d{4}$/.test(y) || Number(y) < 2000 || Number(y) > 2100) return setError('선발 연도를 네 자리 숫자로 입력하세요.')
+    if (!/^\d{4}$/.test(y) || Number(y) < 2000 || Number(y) > 2100) return setError('선발 연도를 네 자리 숫자로 입력해 주세요.')
     const name = cohortName(y)
     if (taken.includes(name)) return setError(`${name} 기수가 이미 있어요.`)
     try {

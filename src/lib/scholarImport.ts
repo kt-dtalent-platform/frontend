@@ -50,7 +50,7 @@ export function parseScholarSheet(data: unknown[][]): ParseResult {
   for (const key of Object.keys(HEADERS) as Key[]) col[key] = header.findIndex((h) => HEADERS[key].includes(norm(h)))
   const missing = REQUIRED.filter((k) => col[k] < 0)
   if (missing.length)
-    return { rows: [], fileError: `${missing.map((k) => LABEL[k]).join(', ')} 열을 찾지 못했어요. 양식 파일의 첫 줄(열 이름)을 지우지 말고 쓰세요.` }
+    return { rows: [], fileError: `${missing.map((k) => LABEL[k]).join(', ')} 열을 찾지 못했어요. 양식 파일의 첫 줄(열 이름)을 지우지 말고 써 주세요.` }
 
   const rows: ImportRow[] = []
   data.slice(1).forEach((cells, i) => {

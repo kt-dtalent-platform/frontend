@@ -52,9 +52,9 @@ export function ScholarStatusDialog({
   const reasonId = useId()
   const detailId = useId()
 
-  const yearError = tried && status === 'COMPLETED' && !year ? '수료 연도를 고르세요.' : null
-  const reasonError = tried && status === 'WITHDRAWN' && !reason ? '중단 사유를 고르세요.' : null
-  const detailError = tried && status === 'WITHDRAWN' && reason === 'OTHER' && !detail.trim() ? '사유를 입력하세요.' : null
+  const yearError = tried && status === 'COMPLETED' && !year ? '수료 연도를 골라 주세요.' : null
+  const reasonError = tried && status === 'WITHDRAWN' && !reason ? '중단 사유를 골라 주세요.' : null
+  const detailError = tried && status === 'WITHDRAWN' && reason === 'OTHER' && !detail.trim() ? '사유를 입력해 주세요.' : null
 
   const submit = () => {
     setTried(true)
@@ -94,7 +94,7 @@ export function ScholarStatusDialog({
               aria-describedby={yearError ? `${yearId}-error` : undefined}
               className={cn(fieldControl, 'appearance-none pr-10', fieldBorder(!!yearError))}
             >
-              <option value="">고르세요</option>
+              <option value="">골라 주세요</option>
               {years.map((y) => (
                 <option key={y} value={y}>
                   {y}년
@@ -125,7 +125,7 @@ export function ScholarStatusDialog({
                 aria-describedby={reasonError ? `${reasonId}-error` : undefined}
                 className={cn(fieldControl, 'appearance-none pr-10', fieldBorder(!!reasonError))}
               >
-                <option value="">고르세요</option>
+                <option value="">골라 주세요</option>
                 {withdrawalReasons.map((r) => (
                   <option key={r.value} value={r.value}>
                     {r.label}

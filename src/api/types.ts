@@ -36,7 +36,7 @@ export type FieldError = { key: string; message: string }
 
 export function fieldErrorsOf(details: unknown): FieldError[] {
   if (Array.isArray(details)) {
-    return details.filter((d): d is string => typeof d === 'string').map((key) => ({ key, message: '형식을 확인하세요.' }))
+    return details.filter((d): d is string => typeof d === 'string').map((key) => ({ key, message: '형식을 확인해 주세요.' }))
   }
   const list = (details as { fieldErrors?: FieldError[] } | null)?.fieldErrors
   return Array.isArray(list) ? list : []

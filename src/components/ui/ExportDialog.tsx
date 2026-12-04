@@ -37,7 +37,7 @@ export function ExportDialog({
   const [columns, setColumns] = useState(() => columnGroups.flatMap((g) => g.columns.filter((c) => c.required || c.default).map((c) => c.key)))
   const [tried, setTried] = useState(false)
   const errorId = useId()
-  const scopeError = tried && !all && picked.length === 0 ? '내보낼 상태를 하나 이상 고르세요.' : null
+  const scopeError = tried && !all && picked.length === 0 ? '내보낼 상태를 하나 이상 골라 주세요.' : null
   // 상태별 인원을 모르면(장학생 명단) 버튼에 인원을 쓰지 않는다
   const known = all ? total !== undefined : scopes.every((s) => s.count !== undefined)
   const count = all ? (total ?? 0) : scopes.filter((s) => picked.includes(s.value)).reduce((n, s) => n + (s.count ?? 0), 0)
