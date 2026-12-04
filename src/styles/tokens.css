@@ -70,6 +70,14 @@
   --text-display-sm--line-height: 40px;
   --text-display-sm--font-weight: 600;
   --text-display-sm--letter-spacing: -0.03em;
+  --text-lockup: 34px;
+  --text-lockup--line-height: 44px;
+  --text-lockup--font-weight: 500;
+  --text-lockup--letter-spacing: -0.01em;
+  --text-lockup-sm: 24px;
+  --text-lockup-sm--line-height: 32px;
+  --text-lockup-sm--font-weight: 500;
+  --text-lockup-sm--letter-spacing: -0.01em;
   --text-number: 28px;
   --text-number--line-height: 36px;
   --text-number--font-weight: 600;
@@ -137,14 +145,18 @@
   --spacing-row-h: 52px;
   --spacing-header-h: 40px;
   --spacing-sidebar-w: 232px;
-  --spacing-kt-square: 8px;
   --container-page-brand: 1120px;
   --container-page-wide: 1200px;
   --container-page-form: 720px;
   --spacing-viewer-h: 560px;
   --spacing-viewer-h-m: 480px;
   --container-page-narrow: 400px;
-  --spacing-login-card-w: 360px;
+  --spacing-login-card-w: 400px;
+  --spacing-lockup-mark: 30px;
+  --spacing-lockup-mark-sm: 22px;
+  --spacing-foundation-logo: 16px;
+  --spacing-dinjae-peek: 80px;
+  --spacing-dinjae-front: 88px;
   --spacing-dialog-w: 440px;
   --spacing-toast-max-w: 560px;
 

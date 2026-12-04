@@ -6,6 +6,7 @@ import { FilterChips } from '../../components/ui/FilterChips'
 import { MetaList } from '../../components/ui/MetaList'
 import { PageTitle } from '../../components/ui/PageTitle'
 import { RevisionNote } from '../../components/ui/RevisionNote'
+import { Dinjae } from '../../components/brand/Dinjae'
 import { EmptyState, ErrorState, LoadingCards } from '../../components/ui/StateView'
 import { StatusBadge } from '../../components/ui/StatusBadge'
 import { Tag } from '../../components/ui/Tag'
@@ -53,7 +54,10 @@ export function MyTasksPage() {
       {loading && !failed && <LoadingCards />}
       {failed && <ErrorState error={failed} onRetry={() => (void tasks.refetch(), void history.refetch())} />}
       {empty && (
-        <EmptyState title={view === 'TODO' ? '지금 해야 할 일이 없어요' : '아직 끝낸 일이 없어요'} icon={<Inbox size={24} strokeWidth={1.75} />}>
+        <EmptyState
+          title={view === 'TODO' ? '지금 해야 할 일이 없어요' : '아직 끝낸 일이 없어요'}
+          icon={view === 'TODO' ? <Dinjae pose="front" className="mb-2 w-dinjae-front" /> : <Inbox size={24} strokeWidth={1.75} />}
+        >
           {view === 'TODO' ? '새 요청이 열리면 여기에 보여요.' : '제출하면 여기에서 결과를 볼 수 있어요.'}
         </EmptyState>
       )}

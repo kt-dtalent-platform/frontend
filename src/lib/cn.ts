@@ -11,6 +11,8 @@ const twMerge = extendTailwindMerge({
           text: [
             'display',
             'display-sm',
+            'lockup',
+            'lockup-sm',
             'number',
             'title-1',
             'title-2',
