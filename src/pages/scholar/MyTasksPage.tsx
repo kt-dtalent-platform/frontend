@@ -34,7 +34,7 @@ export function MyTasksPage() {
   const todoIds = new Set(todo.map((t) => t.requestId))
   const done = tasks.data && history.data ? history.data.filter((h) => !todoIds.has(h.requestId)) : undefined
   const doneCount = done?.length
-  const counts = { TODO: tasks.data ? todo.length : undefined, DONE: doneCount }
+  const counts = { TODO: tasks.data ? todo.length : undefined }
   const loading = tasks.isPending || (view === 'DONE' && history.isPending)
   const failed = tasks.error ?? (view === 'DONE' ? history.error : null)
   const empty = !failed && (view === 'DONE' ? doneCount === 0 : tasks.data && todo.length === 0)
@@ -43,7 +43,10 @@ export function MyTasksPage() {
     <div className="flex flex-col gap-8">
       {/* 제목은 남은 일의 수만 짧게(12/4). 숫자만 새싹 초록으로 */}
       <div className="flex flex-col items-center gap-6">
-        <h1 className="m-0 text-title-1">남은 할 일{counts.TODO !== undefined && <span className="ml-2 text-sprout-text tabular-nums">{counts.TODO}</span>}</h1>
+        <h1 className="m-0 text-title-1">
+          남은 할 일{counts.TODO !== undefined && ' '}
+          {counts.TODO !== undefined && <span className="ml-1 text-sprout-text tabular-nums">{counts.TODO}</span>}
+        </h1>
         <FilterChips
           label="할 일 나누기"
           items={views.map((v) => ({ value: v.key, label: v.label }))}

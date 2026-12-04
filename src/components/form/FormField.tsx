@@ -201,7 +201,8 @@ export function FormField({ field, register, editable, highlight, error, hint, v
       <div className="flex items-center gap-2">
         <label id={`${id}-label`} htmlFor={id} className={fieldLabel}>
           {field.label}
-          {field.unit && <span className="sr-only">({field.unit})</span>}
+          {/* 고칠 수 있는 숫자 칸만. 읽기 전용 칸은 값 뒤에 단위가 글자로 있다 */}
+          {editable && field.unit && <span className="sr-only">({field.unit})</span>}
           {required && (
             <>
               <span className="ml-0.5 text-kt-red-text" aria-hidden>
@@ -264,16 +265,16 @@ function formatRules(field: Field) {
 function ReadOnlyValue({ field, value }: { field: Field; value: AnswerValue }) {
   // 선택 항목은 저장 값(value) 대신 보이는 이름(label)으로. 맞는 선택지가 없으면 값 그대로
   const labelOf = (v: unknown) => field.options?.find((o) => o.value === String(v))?.label ?? String(v)
-  const text =
-    value === null || value === undefined || value === ''
-      ? '입력하지 않음'
-      : Array.isArray(value)
-        ? value.map(labelOf).join(', ')
-        : typeof value === 'number'
-          ? value.toLocaleString()
-          : labelOf(value)
+  const empty = value === null || value === undefined || value === ''
+  const text = empty
+    ? '입력하지 않음'
+    : Array.isArray(value)
+      ? value.map(labelOf).join(', ')
+      : typeof value === 'number'
+        ? value.toLocaleString()
+        : labelOf(value)
   // KT Read Only: 회색 바탕, 테두리는 입력칸과 같게. 숫자 단위는 입력칸처럼 오른쪽 끝에
-  const unit = field.fieldType === 'NUMBER' && text !== '입력하지 않음' ? field.unit : undefined
+  const unit = field.fieldType === 'NUMBER' && !empty ? field.unit : undefined
   return (
     <div
       className={cn(

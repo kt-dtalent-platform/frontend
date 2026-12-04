@@ -287,7 +287,7 @@ function SubmissionEditor({ requestId, form, onReload }: EditorProps) {
       <header className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <StatusBadge status={form.status} />
-          {late && <Tag tone="warning">마감 지남</Tag>}
+          {late && <Tag tone="neutral">마감 지남</Tag>}
         </div>
         <PageTitle>{form.request.title}</PageTitle>
         <p className="m-0 text-body text-ink-3 tabular-nums">
@@ -295,7 +295,11 @@ function SubmissionEditor({ requestId, form, onReload }: EditorProps) {
             items={[
               `마감 ${formatDue(form.request.dueAt)}`,
               // 3일 안으로 남았으면 D-n만 주황으로(내 할 일 카드와 같게)
-              !locked && <span key="dday" className={cn(!late && dDay <= 3 && 'font-semibold text-warning-text')}>{dDayText(dDay, late)}</span>,
+              !locked && (
+                <span key="dday" className={cn(!late && dDay <= 3 && 'font-semibold text-warning-text')}>
+                  {dDayText(dDay, late)}
+                </span>
+              ),
             ]}
           />
         </p>
