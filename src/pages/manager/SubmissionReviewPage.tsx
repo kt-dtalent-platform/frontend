@@ -160,7 +160,7 @@ function Review({ d }: { d: SubmissionDetail }) {
       </div>
 
       {/* 넓은 화면: 왼쪽은 판단할 내용(5칸), 오른쪽은 서류(7칸, 화면 높이 가득, 따라 내려옴). 좁은 화면: 누구인지 → 서류 → 판단 → 이력 */}
-      <div className="grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-x-8">
+      <div className="grid gap-6 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-8">
         <div className="flex min-w-0 flex-col gap-3 lg:col-span-5">
           <div className="flex flex-wrap items-center gap-2">
             {/* 확인 완료나 보완 요청으로 상태가 바뀌면 배지가 살짝 커지며 바뀐다. 처음 열 때는 그대로 */}
