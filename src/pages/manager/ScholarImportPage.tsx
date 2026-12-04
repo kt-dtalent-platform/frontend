@@ -529,7 +529,7 @@ function ReadyList({ rows }: { rows: ImportRow[] }) {
         <h2 id="ready" className="m-0 text-title-2">
           <span className="tabular-nums">{rows.length}</span>명을 등록해요
         </h2>
-        <p className="m-0 text-caption text-ink-2">이름과 이메일이 맞는지 한 번 더 보세요.</p>
+        <p className="m-0 text-caption text-ink-2">이름과 이메일이 맞는지 한 번 더 봐 주세요.</p>
       </div>
       <PreviewTable rows={rows} mode="ready" />
       <ul className="m-0 list-none p-0 xl:hidden">
