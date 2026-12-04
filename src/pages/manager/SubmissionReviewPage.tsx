@@ -270,7 +270,7 @@ function CompareCard({ d }: { d: SubmissionDetail }) {
   const others = d.fields.filter((f) => f.fieldType !== 'FILE' && !compared.has(f.fieldKey) && !isEmpty(d.answers[f.fieldKey]))
   const list = d.analysis?.comparisons ?? []
   // 서버는 서류를 읽었는데 요청 학기가 없으면 '다름'에 읽은 값을 비워 보낸다(백엔드 AnswerComparator).
-  // 이유가 안 보이면 담당자가 왜 다른지 모른다(QA KTQA-24, 진홍 #135를 옮김)
+  // 이유가 안 보이면 담당자가 왜 다른지 모른다(QA KTQA-24)
   const otherSemester = (c: Comparison) => c.result === 'MISMATCH' && c.extracted == null
   const semesterMissing = list.some(otherSemester)
   const off = list.filter((c) => c.result !== 'MATCH').length
