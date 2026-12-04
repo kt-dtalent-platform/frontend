@@ -11,6 +11,6 @@ export const fieldControl = `${fieldBase} h-control-h`
 export const filterField =
   'h-control-compact w-full rounded-md bg-control-tonal px-3 text-input-touch text-ink outline-hidden placeholder:text-ink-3 hover:bg-control-tonal-hover md:pointer-fine:text-body focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-focus'
 // 오류 칸은 마우스를 올려도 빨간 테두리를 유지한다
-export const fieldBorder = (invalid: boolean) => (invalid ? 'border-danger-line' : 'border-line-input hover:border-line-control')
+export const fieldBorder = (invalid: boolean) => (invalid ? 'border-danger-line' : 'border-line-input hover:border-line-input-hover')
 // 입력칸 위 이름표
 export const fieldLabel = 'text-field-label text-ink-2'

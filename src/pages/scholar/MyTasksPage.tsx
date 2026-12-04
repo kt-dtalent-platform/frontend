@@ -86,7 +86,7 @@ export function MyTasksPage() {
             <li key={task.requestId} className="relative">
               <TaskCard task={task} />
               {/* 첫 카드 위 테두리에 디인재 캐릭터가 손을 걸친다. 카드보다 뒤에 두어 카드 위에 그려지게 */}
-              {i === 0 && <Dinjae pose="peek" className="pointer-events-none absolute right-10 bottom-[calc(100%-2px)] w-dinjae-peek md:right-16" />}
+              {i === 0 && <Dinjae pose="peek" className="pointer-events-none absolute right-8 bottom-[calc(100%-2px)] w-dinjae-peek-sm md:right-16 md:w-dinjae-peek" />}
             </li>
           ))}
         </ul>
@@ -106,7 +106,7 @@ export function MyTasksPage() {
 
 // 카드 전체가 링크다(버튼을 따로 두지 않음, 12/4). 넓은 화면은 제목 오른쪽에 마감, 좁은 화면은 제목 아래
 const cardClass =
-  'group block rounded-lg border border-line bg-surface px-6 py-6 text-ink no-underline transition-colors hover:border-line-control md:px-10 md:py-8'
+  'group block rounded-lg border border-line bg-surface px-6 py-6 text-ink no-underline transition-colors hover:border-line-input-hover md:px-10 md:py-8'
 
 function TaskCard({ task }: { task: MyTask }) {
   const { done } = task
