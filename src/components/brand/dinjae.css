@@ -1,5 +1,5 @@
 /* 디인재 캐릭터 움직임. 동작 줄이기 설정이면 모두 멈추고 마지막 모습(고개를 내민 상태)으로 보인다.
-   고개 내밀기 순서(--dinjae-delay부터): 손이 카드 테두리를 잡음 → 머리가 한 번에 올라옴 → 눈 깜빡 → 새싹 흔들림.
+   고개 내밀기 순서(--dinjae-delay부터): 손이 카드 테두리를 잡음 → 머리가 이마까지 올라와 잠깐 멈춤 → 끝까지 올라옴 → 눈 깜빡 → 새싹 흔들림.
    튀어 오르는(목표를 지나쳤다 돌아오는) 곡선은 쓰지 않는다. 떠 보여 가짜 같다(12/4) */
 .dinjae {
   display: block;
@@ -10,7 +10,7 @@
   animation: dinjae-hands 0.32s cubic-bezier(0.2, 0.8, 0.3, 1) var(--dinjae-delay) backwards;
 }
 .dinjae--peek .dinjae__head {
-  animation: dinjae-peek 0.9s cubic-bezier(0.22, 0.8, 0.3, 1) calc(var(--dinjae-delay) + 0.25s) backwards;
+  animation: dinjae-peek 1.3s cubic-bezier(0.4, 0, 0.2, 1) calc(var(--dinjae-delay) + 0.3s) backwards;
 }
 .dinjae--front .dinjae__head {
   animation: dinjae-bob 2.6s ease-in-out infinite alternate;
@@ -20,11 +20,11 @@
 .dinjae__sprout {
   transform-box: fill-box;
   transform-origin: center bottom;
-  animation: dinjae-sway 2.8s ease-in-out calc(var(--dinjae-delay) + 1.2s) infinite;
+  animation: dinjae-sway 2.8s ease-in-out calc(var(--dinjae-delay) + 1.5s) infinite;
 }
 .dinjae__lid {
   opacity: 0;
-  animation: dinjae-blink 5s calc(var(--dinjae-delay) + 1.3s) infinite;
+  animation: dinjae-blink 5s calc(var(--dinjae-delay) + 1.6s) infinite;
 }
 
 /* 손: 카드 뒤에서 짧게 올라와 테두리를 잡는다. SVG 안이라 px는 원본 그림 픽셀 */
@@ -33,10 +33,19 @@
     transform: translateY(72px);
   }
 }
-/* 머리: 손 뒤에서 한 번에 올라온다. 끝에서만 천천히 멈춘다(중간에 멈추면 끊긴 것처럼 보여서 12/4에 뺌) */
+/* 머리: 이마(회로선)까지 올라와 잠깐 살피다가, 끝까지 올라온다 */
 @keyframes dinjae-peek {
-  from {
+  0% {
     transform: translateY(380px); /* 새싹 끝까지 카드 뒤에 숨는 깊이 */
+  }
+  38% {
+    transform: translateY(150px);
+  }
+  62% {
+    transform: translateY(150px);
+  }
+  100% {
+    transform: none;
   }
 }
 @keyframes dinjae-bob {
