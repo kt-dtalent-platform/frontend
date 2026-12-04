@@ -47,4 +47,12 @@ src/
 
 색, 글자 크기, 모서리, 높이는 `design/tokens.json` 한 곳에서 정합니다. 값을 바꾸려면 이 파일을 고치고 `npm run tokens`를 실행합니다. 화면 코드에는 색 값(#161616)을 직접 쓰지 않고 `text-ink`, `bg-canvas`, `h-control-h` 같은 토큰 이름을 씁니다. Tailwind 기본 색(blue-500 등)은 꺼 두었습니다.
 
+## KT 서체
+
+상단 바 글자는 재단이 준 KT 서체(Light, Thin)를 씁니다. 재단 자료라 공개 레포에 올리지 않고 `public/fonts/kt/`는 `.gitignore`에 있습니다.
+
+- 파일이 없으면 같은 굵기의 Pretendard로 보입니다(목업 미리보기 사이트도 그렇습니다).
+- 개발 환경에서 보려면 담당자에게 `KTfont-Light.woff2`, `KTfont-Thin.woff2`를 받아 `public/fonts/kt/`에 둡니다.
+- 배포 서버는 S3 버킷의 `fonts/kt/`에 같은 파일을 한 번 올려 둡니다. 배포 워크플로는 이 폴더를 지우지 않습니다.
+
 작업 방식과 커밋 규칙은 [CONTRIBUTING.md](./CONTRIBUTING.md)에 있습니다.

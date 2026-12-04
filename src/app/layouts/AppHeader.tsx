@@ -13,7 +13,7 @@ export function AppHeader({ home, nav, start }: { home: string; nav?: ReactNode;
           {start}
           <Link
             to={home}
-            className="inline-flex items-center gap-2.5 rounded-xs text-caption font-light whitespace-nowrap text-on-action no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-on-action"
+            className="inline-flex items-center gap-2.5 rounded-xs font-brand text-caption font-light whitespace-nowrap text-on-action no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-on-action"
           >
             <img src={ktOnDark} alt="kt" className="h-3.5 w-auto" />
             <span aria-hidden className="h-3 w-px bg-on-action/30" />

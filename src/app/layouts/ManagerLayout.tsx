@@ -19,7 +19,7 @@ function useActiveIndex() {
 }
 
 const linkBase =
-  'relative inline-flex items-center rounded-full text-caption font-extralight whitespace-nowrap text-on-action/80 no-underline transition-colors hover:text-on-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-action'
+  'relative inline-flex items-center rounded-full font-brand text-caption font-extralight whitespace-nowrap text-on-action/80 no-underline transition-colors hover:text-on-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-action'
 
 // 넓은 화면: 상단 바 가운데 메뉴. 고른 메뉴의 둥근 바탕은 하나만 두고, 다른 메뉴로 옮기면 그 자리로 미끄러져 간다
 function HeaderNav() {

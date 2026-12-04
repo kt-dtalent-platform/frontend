@@ -30,3 +30,6 @@ dist-ssr
 
 # 자동 확인 스크립트가 남긴 화면 캡처
 /*.png
+
+# KT 서체(재단 제공). 공개 레포에 올리지 않는다. 받는 법은 README의 "KT 서체"
+public/fonts/kt/

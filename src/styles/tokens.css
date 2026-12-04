@@ -61,6 +61,7 @@
 
   --font-sans: Pretendard, "Pretendard Variable", "Noto Sans KR", -apple-system, system-ui, sans-serif;
   --font-display: "Wanted Sans Variable", "Wanted Sans", Pretendard, "Pretendard Variable", "Noto Sans KR", -apple-system, system-ui, sans-serif;
+  --font-brand: "KT", Pretendard, "Pretendard Variable", "Noto Sans KR", -apple-system, system-ui, sans-serif;
   --text-display: 40px;
   --text-display--line-height: 52px;
   --text-display--font-weight: 600;

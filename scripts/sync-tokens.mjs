@@ -21,6 +21,7 @@ for (const c of t.color.tokens) add(`color-${c.name}`, resolve(c.value))
 lines.push('')
 add('font-sans', t.type.families.sans)
 add('font-display', t.type.families.display)
+add('font-brand', t.type.families.brand)
 const displayStyles = []
 for (const g of t.type.groups) {
   for (const s of g.styles) {

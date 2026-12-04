@@ -17,7 +17,7 @@ export function UserMenu() {
       <span className="sr-only sm:not-sr-only">{me.name}</span>
     </>
   )
-  const item = 'inline-flex h-7 items-center gap-2 rounded-full px-2 text-caption font-extralight whitespace-nowrap text-on-action/90 no-underline'
+  const item = 'inline-flex h-7 items-center gap-2 rounded-full px-2 font-brand text-caption font-extralight whitespace-nowrap text-on-action/90 no-underline'
   const pressable = `${item} hover:bg-on-action/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-action`
 
   return (
