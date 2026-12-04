@@ -193,7 +193,10 @@ function EditForm({ s, onDone }: { s: ScholarDetail; onDone: (result: 'saved' | 
               {...p}
               autoComplete="off"
               className={cn(fieldControl, fieldBorder(!!e.name))}
-              {...register('name', { validate: (x) => (x.trim() ? true : '이름을 입력하세요.'), maxLength: { value: 50, message: '50자 안으로 입력하세요.' } })}
+              {...register('name', {
+                validate: (x) => (x.trim() ? true : '이름을 입력해 주세요.'),
+                maxLength: { value: 50, message: '50자 안으로 입력해 주세요.' },
+              })}
             />
           )}
         </LabeledField>
@@ -212,7 +215,7 @@ function EditForm({ s, onDone }: { s: ScholarDetail; onDone: (result: 'saved' | 
         </LabeledField>
         <LabeledField
           label="연락처"
-          hint={s.phone === undefined && s.maskedPhone ? `지금 ${s.maskedPhone}. 바꿀 때만 입력하세요.` : s.phone ? undefined : '예: 010-1234-5678'}
+          hint={s.phone === undefined && s.maskedPhone ? `지금 ${s.maskedPhone}. 바꿀 때만 입력해 주세요.` : s.phone ? undefined : '예: 010-1234-5678'}
           error={e.phone?.message}
         >
           {(p) => (
@@ -240,7 +243,7 @@ function EditForm({ s, onDone }: { s: ScholarDetail; onDone: (result: 'saved' | 
           rules={{
             // 백엔드가 빈 값으로 지우기를 아직 지원하지 않는다
             validate: (x: string) => (x.trim() || !s.university ? true : '학교는 비워 둘 수 없어요.'),
-            maxLength: { value: 100, message: '100자 안으로 입력하세요.' },
+            maxLength: { value: 100, message: '100자 안으로 입력해 주세요.' },
           }}
         />
         <LabeledField label="전공" error={e.major?.message}>
@@ -251,7 +254,7 @@ function EditForm({ s, onDone }: { s: ScholarDetail; onDone: (result: 'saved' | 
               className={cn(fieldControl, fieldBorder(!!e.major))}
               {...register('major', {
                 validate: (x) => (x.trim() || !s.major ? true : '전공은 비워 둘 수 없어요.'),
-                maxLength: { value: 100, message: '100자 안으로 입력하세요.' },
+                maxLength: { value: 100, message: '100자 안으로 입력해 주세요.' },
               })}
             />
           )}
@@ -279,7 +282,7 @@ function EditForm({ s, onDone }: { s: ScholarDetail; onDone: (result: 'saved' | 
 // 계정이 정상일 때만 메일을 보낼 수 있다. 사용 중지와 잠김은 이유와 할 일을 먼저 보여 준다
 const blocked: Partial<Record<AccountStatus, { label: string; text: string }>> = {
   INACTIVE: { label: '사용 중지', text: '중단된 장학생이라 로그인할 수 없어요. 안내 메일도 보내지 않아요.' },
-  LOCKED: { label: '잠김', text: '비밀번호를 여러 번 틀려 잠겼어요. 시간이 지나면 풀리니 그 뒤에 보내세요.' },
+  LOCKED: { label: '잠김', text: '비밀번호를 여러 번 틀려 잠겼어요. 시간이 지나면 풀리니 그 뒤에 보내 주세요.' },
 }
 
 function LoginSection({ id, name, account }: { id: number; name: string; account: AccountStatus }) {

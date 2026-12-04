@@ -199,7 +199,7 @@ function Review({ d }: { d: SubmissionDetail }) {
             {actionError && (
               <Banner tone="danger" title={errorCode(actionError) === 'VERSION_CONFLICT' ? '그사이 제출 내용이 바뀌었어요' : '처리하지 못했어요'}>
                 {['VERSION_CONFLICT', 'INVALID_STATE_TRANSITION', 'SUBMISSION_NOT_REVIEWABLE'].includes(errorCode(actionError))
-                  ? '최신 내용을 다시 불러왔어요. 내용을 확인한 뒤 다시 처리하세요.'
+                  ? '최신 내용을 다시 불러왔어요. 내용을 확인한 뒤 다시 처리해 주세요.'
                   : errorText(actionError)}
               </Banner>
             )}
@@ -269,7 +269,7 @@ function Review({ d }: { d: SubmissionDetail }) {
               },
               // 기한 칸 때문이면 창을 닫지 않고 그 칸에 알린다(마감이 지났는데 기한이 없거나 지난 기한, 백엔드 #103)
               onError: (err) =>
-                isDueError(err) ? (revision.reset(), setDueError(dueAt ? '지금보다 뒤로 고르세요.' : '기한을 고르세요.')) : setRevising(false),
+                isDueError(err) ? (revision.reset(), setDueError(dueAt ? '지금보다 뒤로 골라 주세요.' : '기한을 골라 주세요.')) : setRevising(false),
             },
           )
         )}
@@ -576,7 +576,7 @@ function DocumentViewer({ d }: { d: SubmissionDetail }) {
         ) : isPdf ? (
           <iframe src={url.data.url} title={`${d.scholar.name} ${label}`} className="size-full border-0" />
         ) : (
-          <p className="m-auto text-ink-3">이 형식은 미리 볼 수 없어요. 크게 보기로 여세요.</p>
+          <p className="m-auto text-ink-3">이 형식은 미리 볼 수 없어요. 크게 보기로 열어 주세요.</p>
         )}
       </div>
     </section>
@@ -622,8 +622,8 @@ function RevisionDialog({
   const [openedAt] = useState(() => Date.now())
   const passed = current !== null && Date.parse(current) <= openedAt
   const dueAt = date ? kstToUtc(date, time || '23:59') : null
-  const keysError = tried && keys.length === 0 ? '보완할 항목을 하나 이상 고르세요.' : null
-  const reasonError = tried && !reason.trim() ? '보완 사유를 입력하세요.' : null
+  const keysError = tried && keys.length === 0 ? '보완할 항목을 하나 이상 골라 주세요.' : null
+  const reasonError = tried && !reason.trim() ? '보완 사유를 입력해 주세요.' : null
   const dateError = dueCheck ?? dueError
   const changeDue = (set: () => void) => (set(), setDueCheck(null), onDueChange())
 
@@ -638,7 +638,7 @@ function RevisionDialog({
       onSubmit={() => {
         setTried(true)
         const now = Date.now()
-        const check = passed && !dueAt ? '기한을 고르세요.' : dueAt && Date.parse(dueAt) <= now ? '지금보다 뒤로 고르세요.' : null
+        const check = passed && !dueAt ? '기한을 골라 주세요.' : dueAt && Date.parse(dueAt) <= now ? '지금보다 뒤로 골라 주세요.' : null
         setDueCheck(check)
         if (check) dateRef.current?.focus()
         if (keys.length && reason.trim() && !check) onSubmit(keys, reason.trim(), dueAt)

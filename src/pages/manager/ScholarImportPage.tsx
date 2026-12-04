@@ -87,7 +87,7 @@ export function ScholarImportPage() {
     setRows([])
     setFileError(null)
     setServerError(null)
-    if (!/\.xlsx$/i.test(file.name)) return setFileError('엑셀(.xlsx) 파일만 올릴 수 있어요. 양식 파일을 받아 쓰세요.')
+    if (!/\.xlsx$/i.test(file.name)) return setFileError('엑셀(.xlsx) 파일만 올릴 수 있어요. 양식 파일을 받아 써 주세요.')
     setReading(true)
     try {
       const { readXlsx } = await import('../../lib/readXlsx')
@@ -110,7 +110,7 @@ export function ScholarImportPage() {
   }
 
   const submit = async () => {
-    if (!cohort) return setCohortError('기수를 고르세요.')
+    if (!cohort) return setCohortError('기수를 골라 주세요.')
     setServerError(null)
     try {
       const r = await bulk.mutateAsync({
@@ -228,8 +228,8 @@ export function ScholarImportPage() {
                 ) : (
                   <>
                     {/* 휴대폰은 끌어다 놓을 수 없어서 고르기만 안내 */}
-                    <span className="md:hidden">눌러서 파일을 고르세요</span>
-                    <span className="hidden md:inline">파일을 여기에 끌어다 놓거나 눌러서 고르세요</span>
+                    <span className="md:hidden">눌러서 파일을 골라 주세요</span>
+                    <span className="hidden md:inline">파일을 여기에 끌어다 놓거나 눌러서 골라 주세요</span>
                   </>
                 )}
               </span>
@@ -394,7 +394,7 @@ function ImportResult({ accounts, onMailed }: { accounts: Account[]; onMailed: (
             </Button>
           </div>
           <p role="status" className="m-0 text-caption text-ink-3">
-            {saved ? '전달한 뒤에는 파일을 지우세요.' : '이 화면을 떠나면 다시 받을 수 없어요.'}
+            {saved ? '전달한 뒤에는 파일을 지워 주세요.' : '이 화면을 떠나면 다시 받을 수 없어요.'}
           </p>
         </div>
       )}
@@ -529,7 +529,7 @@ function ReadyList({ rows }: { rows: ImportRow[] }) {
         <h2 id="ready" className="m-0 text-title-2">
           <span className="tabular-nums">{rows.length}</span>명을 등록해요
         </h2>
-        <p className="m-0 text-caption text-ink-2">이름과 이메일이 맞는지 한 번 더 보세요.</p>
+        <p className="m-0 text-caption text-ink-2">이름과 이메일이 맞는지 한 번 더 봐 주세요.</p>
       </div>
       <PreviewTable rows={rows} mode="ready" />
       <ul className="m-0 list-none p-0 xl:hidden">

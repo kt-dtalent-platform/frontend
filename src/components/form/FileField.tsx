@@ -8,7 +8,7 @@ import { Button } from '../ui/Button'
 import { errorCode, errorText } from '../../api/errorText'
 
 // 업로드에 실패한 줄의 X를 눌렀는데 서버에서 지우지 못했을 때(연결 끊김 등) 그 줄에 보이는 문구
-const REMOVE_FAILED = '삭제하지 못했어요. 인터넷 연결을 확인하세요.'
+const REMOVE_FAILED = '삭제하지 못했어요. 인터넷 연결을 확인해 주세요.'
 
 export type FileHandlers = {
   // onFileId: 주소를 받아 서버에 자리(PENDING)가 생기면 그 번호를 알린다
@@ -138,7 +138,7 @@ export function FileField({ id, field, files, stalled = [], editable, invalid, d
     const room = maxFiles - used
     const picked = Array.from(list)
     if (picked.length > room) {
-      setMessage(room <= 0 ? '더 올릴 수 없어요. 기존 파일을 지운 뒤 올리세요.' : `${room}개만 더 올릴 수 있어요.`)
+      setMessage(room <= 0 ? '더 올릴 수 없어요. 기존 파일을 지운 뒤 올려 주세요.' : `${room}개만 더 올릴 수 있어요.`)
       return
     }
     for (const file of picked) {
@@ -269,7 +269,7 @@ export function FileField({ id, field, files, stalled = [], editable, invalid, d
               </Button>
             )}
           </div>
-          <p className="m-0 text-caption text-danger-text">{removeError[f.id] ?? '업로드에 실패했어요. 삭제한 뒤 다시 올리세요.'}</p>
+          <p className="m-0 text-caption text-danger-text">{removeError[f.id] ?? '업로드에 실패했어요. 삭제한 뒤 다시 올려 주세요.'}</p>
         </div>
       ))}
 
@@ -371,7 +371,7 @@ export function FileField({ id, field, files, stalled = [], editable, invalid, d
       )}
 
       {editable && full && files.length > 0 && pending.length === 0 && (
-        <p className="m-0 text-caption text-ink-3">다른 파일로 바꾸려면 지금 파일을 지운 뒤 올리세요.</p>
+        <p className="m-0 text-caption text-ink-3">다른 파일로 바꾸려면 지금 파일을 지운 뒤 올려 주세요.</p>
       )}
       {!editable && files.length === 0 && <div className="flex min-h-control-h items-center rounded-md bg-surface-sunken px-4 text-ink-2">올린 파일 없음</div>}
       {message && (

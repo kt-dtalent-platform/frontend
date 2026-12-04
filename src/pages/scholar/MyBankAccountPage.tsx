@@ -69,7 +69,7 @@ function BankForm({ saved, name }: { saved: MyBankAccount | null; name: string }
       // 보낸 값(전체 계좌번호)이 요청 기록에 남지 않게 성공, 실패 모두 바로 지운다
       update.reset()
       const fields = err instanceof ApiError ? fieldErrorsOf(err.details).filter((f): f is { key: keyof Values; message: string } => f.key in v) : []
-      if (fields.length) for (const f of fields) setError(f.key, { message: '형식을 확인하세요.' }, { shouldFocus: true })
+      if (fields.length) for (const f of fields) setError(f.key, { message: '형식을 확인해 주세요.' }, { shouldFocus: true })
       else setError('root', { message: errorText(err) })
     }
   })
@@ -82,7 +82,7 @@ function BankForm({ saved, name }: { saved: MyBankAccount | null; name: string }
             <select
               {...p}
               className={cn(fieldControl, 'appearance-none pr-10', fieldBorder(!!e.bankName))}
-              {...register('bankName', { required: '은행을 고르세요.' })}
+              {...register('bankName', { required: '은행을 골라 주세요.' })}
             >
               <option value="">은행 선택</option>
               {options.map((b) => (
@@ -104,7 +104,7 @@ function BankForm({ saved, name }: { saved: MyBankAccount | null; name: string }
             autoComplete="off"
             className={cn(fieldControl, 'tabular-nums', fieldBorder(!!e.accountNumber))}
             {...register('accountNumber', {
-              required: '계좌번호를 입력하세요.',
+              required: '계좌번호를 입력해 주세요.',
               validate: (v) => (NUMBER.test(v.trim()) && digits(v).length >= 5) || '숫자와 -만 적어 주세요. 숫자는 5자리 이상이에요.',
             })}
           />
@@ -119,7 +119,7 @@ function BankForm({ saved, name }: { saved: MyBankAccount | null; name: string }
             autoComplete="name"
             maxLength={50}
             className={cn(fieldControl, fieldBorder(!!e.accountHolder))}
-            {...register('accountHolder', { validate: (v) => !!v.trim() || '예금주를 입력하세요.' })}
+            {...register('accountHolder', { validate: (v) => !!v.trim() || '예금주를 입력해 주세요.' })}
           />
         )}
       </LabeledField>

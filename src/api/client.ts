@@ -123,7 +123,7 @@ async function send<T>(path: string, { body, headers, ...init }: RequestOptions)
   const json = (await res.json().catch(() => null)) as ApiEnvelope<T> | null
 
   if (!json) {
-    throw new ApiError(res.status, { code: 'NETWORK_ERROR', message: '서버 응답을 읽지 못했습니다.' })
+    throw new ApiError(res.status, { code: 'NETWORK_ERROR', message: '서버 응답을 읽지 못했어요.' })
   }
   if (json.resultType === 'FAIL') {
     throw new ApiError(res.status, json.error)

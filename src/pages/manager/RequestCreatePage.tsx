@@ -134,7 +134,7 @@ export function RequestFormShell({
       )}
       {!loading && !error && programId === undefined && (
         <Banner tone="danger" title="담당 프로그램이 없어요">
-          재단 관리자에게 담당 프로그램 지정을 요청하세요.
+          재단 관리자에게 담당 프로그램 지정을 요청해 주세요.
         </Banner>
       )}
       {!loading &&
@@ -262,7 +262,7 @@ export function CreateForm({ programId, templates, cohorts, existing }: FormProp
         if (publishReason(err) === 'status') {
           setLeaving({
             status: 'IN_PROGRESS',
-            notice: { tone: 'warning', title: '이미 공개된 요청이에요', body: `"${v.title.trim()}" 요청을 진행 중 목록에서 확인하세요.` },
+            notice: { tone: 'warning', title: '이미 공개된 요청이에요', body: `"${v.title.trim()}" 요청을 진행 중 목록에서 확인해 주세요.` },
           })
           return
         }
@@ -299,7 +299,7 @@ export function CreateForm({ programId, templates, cohorts, existing }: FormProp
                   className="mt-0.5"
                   value={String(t.id)}
                   aria-invalid={!!errors.templateId}
-                  {...register('templateId', { required: '요청 유형을 고르세요.' })}
+                  {...register('templateId', { required: '요청 유형을 골라 주세요.' })}
                 />
                 <span className="flex flex-col gap-0.5">
                   <span className="text-body-strong">{t.name}</span>
@@ -330,8 +330,8 @@ export function CreateForm({ programId, templates, cohorts, existing }: FormProp
               placeholder={template ? `예: 2학기 ${template.name}` : undefined}
               className={cn(fieldControl, fieldBorder(!!errors.title))}
               {...register('title', {
-                validate: (s) => (s.trim() ? true : '제목을 입력하세요.'),
-                maxLength: { value: 200, message: '200자 안으로 입력하세요.' },
+                validate: (s) => (s.trim() ? true : '제목을 입력해 주세요.'),
+                maxLength: { value: 200, message: '200자 안으로 입력해 주세요.' },
               })}
             />
           )}
@@ -394,7 +394,7 @@ export function CreateForm({ programId, templates, cohorts, existing }: FormProp
                 min={today}
                 className={cn(fieldControl, fieldBorder(!!errors.closeDate))}
                 {...register('closeDate', {
-                  required: '마감일을 고르세요.',
+                  required: '마감일을 골라 주세요.',
                   validate: (d, all) => (!all.closeTime || Date.parse(kstToUtc(d, all.closeTime)) > Date.now() ? true : '마감은 지금보다 뒤여야 해요.'),
                 })}
               />
@@ -408,7 +408,7 @@ export function CreateForm({ programId, templates, cohorts, existing }: FormProp
                 className={cn(fieldControl, fieldBorder(!!errors.closeTime))}
                 // 시각을 바꾸면 "마감은 지금보다 뒤" 검사를 날짜 쪽에서 다시 한다
                 {...register('closeTime', {
-                  required: '마감 시각을 고르세요.',
+                  required: '마감 시각을 골라 주세요.',
                   onChange: () => formState.touchedFields.closeDate && void trigger('closeDate'),
                 })}
               />
@@ -445,7 +445,7 @@ export function CreateForm({ programId, templates, cohorts, existing }: FormProp
           title={actionError.code === 'INVALID_REQUEST' || actionError.code === 'VALIDATION_ERROR' ? '확인이 필요한 항목이 있어요' : '저장하지 못했어요'}
         >
           {actionError.code === 'INVALID_REQUEST' || actionError.code === 'VALIDATION_ERROR'
-            ? '빨간색으로 표시된 항목을 고치세요.'
+            ? '빨간색으로 표시된 항목을 고쳐 주세요.'
             : `${errorText(actionError)} 입력한 내용은 그대로 있어요.`}
         </Banner>
       )}
@@ -544,10 +544,10 @@ function publishReason(err: unknown) {
 
 function publishFailText(err: unknown) {
   const reason = publishReason(err)
-  if (reason === 'closesAt') return '요청의 마감 시각이 이미 지났어요. 요청을 열어 마감을 고친 뒤 공개하세요.'
-  if (reason === 'targets') return '받을 장학생이 없어요. 대상 기수에 장학생을 등록한 뒤 공개하세요.'
+  if (reason === 'closesAt') return '요청의 마감 시각이 이미 지났어요. 요청을 열어 마감을 고친 뒤 공개해 주세요.'
+  if (reason === 'targets') return '받을 장학생이 없어요. 대상 기수에 장학생을 등록한 뒤 공개해 주세요.'
   if (reason === 'fields') return '요청 유형의 제출 항목 설정에 문제가 있어요. 개발팀에 알려 주세요.'
-  return '요청을 열어 다시 공개하세요.'
+  return '요청을 열어 다시 공개해 주세요.'
 }
 
 // 요청 유형이 하나뿐이면 그 유형으로 채운다

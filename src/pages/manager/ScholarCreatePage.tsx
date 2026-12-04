@@ -108,7 +108,7 @@ export function ScholarCreatePage() {
           <Controller
             control={control}
             name="cohortId"
-            rules={{ required: '기수를 고르세요.' }}
+            rules={{ required: '기수를 골라 주세요.' }}
             render={({ field }) => (
               <CohortField name={field.name} value={field.value} onChange={field.onChange} onBlur={field.onBlur} error={e.cohortId?.message} />
             )}
@@ -120,8 +120,8 @@ export function ScholarCreatePage() {
                 autoComplete="off"
                 className={cn(fieldControl, fieldBorder(!!e.name))}
                 {...register('name', {
-                  validate: (x) => (x.trim() ? true : '이름을 입력하세요.'),
-                  maxLength: { value: 50, message: '50자 안으로 입력하세요.' },
+                  validate: (x) => (x.trim() ? true : '이름을 입력해 주세요.'),
+                  maxLength: { value: 50, message: '50자 안으로 입력해 주세요.' },
                 })}
               />
             )}
@@ -134,7 +134,7 @@ export function ScholarCreatePage() {
                 inputMode="email"
                 autoComplete="off"
                 className={cn(fieldControl, fieldBorder(!!e.email))}
-                {...register('email', { required: '이메일을 입력하세요.', validate: (v: string) => isEmail(v) || '이메일 형식으로 입력하세요.' })}
+                {...register('email', { required: '이메일을 입력해 주세요.', validate: (v: string) => isEmail(v) || '이메일 형식으로 입력해 주세요.' })}
               />
             )}
           </LabeledField>
@@ -159,8 +159,8 @@ export function ScholarCreatePage() {
             name="university"
             required
             rules={{
-              validate: (x: string) => (x.trim() ? true : '학교를 입력하세요.'),
-              maxLength: { value: 100, message: '100자 안으로 입력하세요.' },
+              validate: (x: string) => (x.trim() ? true : '학교를 입력해 주세요.'),
+              maxLength: { value: 100, message: '100자 안으로 입력해 주세요.' },
             }}
           />
           <div className="contents">
@@ -170,7 +170,7 @@ export function ScholarCreatePage() {
                   {...p}
                   autoComplete="off"
                   className={cn(fieldControl, fieldBorder(!!e.major))}
-                  {...register('major', { maxLength: { value: 100, message: '100자 안으로 입력하세요.' } })}
+                  {...register('major', { maxLength: { value: 100, message: '100자 안으로 입력해 주세요.' } })}
                 />
               )}
             </LabeledField>
@@ -180,7 +180,7 @@ export function ScholarCreatePage() {
                   {...p}
                   autoComplete="off"
                   className={cn(fieldControl, fieldBorder(!!e.studentNo))}
-                  {...register('studentNo', { maxLength: { value: 30, message: '30자 안으로 입력하세요.' } })}
+                  {...register('studentNo', { maxLength: { value: 30, message: '30자 안으로 입력해 주세요.' } })}
                 />
               )}
             </LabeledField>
@@ -257,7 +257,7 @@ function CreatedResult({
         if (document.execCommand('copy')) return toast('임시 비밀번호를 복사했어요')
       }
       // 그래도 안 되면 선택한 채로 두어 바로 복사할 수 있게 한다
-      toast('복사하지 못했어요. 선택된 글자를 직접 복사하세요')
+      toast('복사하지 못했어요. 선택된 글자를 직접 복사해 주세요')
     }
   }
   return (

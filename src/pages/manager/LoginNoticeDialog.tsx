@@ -50,8 +50,8 @@ export function LoginNoticeDialog({
     setFailure(null)
     if (askSender) {
       const next = {
-        name: name.trim() ? undefined : '보내는 사람 이름을 입력하세요.',
-        address: isEmail(address) ? undefined : '메일 주소 형식을 확인하세요. 예: scholarship@kt.com',
+        name: name.trim() ? undefined : '보내는 사람 이름을 입력해 주세요.',
+        address: isEmail(address) ? undefined : '메일 주소 형식을 확인해 주세요. 예: scholarship@kt.com',
       }
       setErrors(next)
       if (next.name || next.address) return

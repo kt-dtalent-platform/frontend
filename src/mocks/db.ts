@@ -134,7 +134,7 @@ export function submit(requestId: number, answers: Answers, resubmit: boolean) {
         ? !prev.files.some((x) => x.fieldKey === f.fieldKey && x.uploadStatus === 'UPLOADED')
         : merged[f.fieldKey] === null || merged[f.fieldKey] === undefined || merged[f.fieldKey] === '',
     )
-    .map((f) => ({ key: f.fieldKey, message: '필수 항목입니다' }))
+    .map((f) => ({ key: f.fieldKey, message: '필수 항목이에요.' }))
   if (fieldErrors.length) return { fieldErrors }
   return {
     saved: write(requestId, {
@@ -160,7 +160,7 @@ const gradeFields: RawSubmissionForm['fields'] = [
       { value: '4.5', label: '4.5' },
       { value: '4.3', label: '4.3' },
     ],
-    helpText: '성적증명서에 적힌 평점 만점을 고르세요.',
+    helpText: '성적증명서에 적힌 평점 만점을 골라 주세요.',
   },
   {
     fieldKey: 'credits',

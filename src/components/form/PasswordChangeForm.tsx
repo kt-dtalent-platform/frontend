@@ -48,7 +48,7 @@ export function PasswordChangeForm({ email, mode, onDone, onCancel }: Props) {
       if (err instanceof ApiError && err.code === 'PASSWORD_MISMATCH')
         setError('currentPassword', { message: `${current}가 맞지 않아요.` }, { shouldFocus: true })
       else if (err instanceof ApiError && err.code === 'SAME_AS_CURRENT')
-        setError('newPassword', { message: `${current}와 다른 비밀번호를 쓰세요.` }, { shouldFocus: true })
+        setError('newPassword', { message: `${current}와 다른 비밀번호를 써 주세요.` }, { shouldFocus: true })
       else setError('root', { message: errorText(err) })
     }
   })
@@ -64,7 +64,7 @@ export function PasswordChangeForm({ email, mode, onDone, onCancel }: Props) {
             type="password"
             autoComplete="current-password"
             className={cn(fieldControl, fieldBorder(!!e.currentPassword))}
-            {...register('currentPassword', { required: `${current}를 입력하세요.` })}
+            {...register('currentPassword', { required: `${current}를 입력해 주세요.` })}
           />
         )}
       </LabeledField>
@@ -79,7 +79,7 @@ export function PasswordChangeForm({ email, mode, onDone, onCancel }: Props) {
               autoComplete="new-password"
               className={cn(fieldControl, fieldBorder(!!e.newPassword))}
               {...register('newPassword', {
-                required: '새 비밀번호를 입력하세요.',
+                required: '새 비밀번호를 입력해 주세요.',
                 // 확인 칸에 이미 입력했으면 새 비밀번호를 고칠 때 다시 검사한다
                 onChange: () => getValues('confirm') && void trigger('confirm'),
                 validate: (v) => rules.every((r) => r.test(v)) || '아래 조건을 모두 맞춰 주세요.',
@@ -111,7 +111,7 @@ export function PasswordChangeForm({ email, mode, onDone, onCancel }: Props) {
             autoComplete="new-password"
             className={cn(fieldControl, fieldBorder(!!e.confirm))}
             {...register('confirm', {
-              required: '새 비밀번호를 한 번 더 입력하세요.',
+              required: '새 비밀번호를 한 번 더 입력해 주세요.',
               validate: (v, all) => v === all.newPassword || '새 비밀번호와 같지 않아요.',
             })}
           />

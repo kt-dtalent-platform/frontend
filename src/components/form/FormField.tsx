@@ -115,7 +115,7 @@ export function FormField({ field, register, editable, highlight, error, hint, v
               className={cn(control, 'appearance-none pr-10', border)}
               {...register(field.fieldKey, rules)}
             >
-              <option value="">선택하세요</option>
+              <option value="">선택해 주세요</option>
               {(field.options ?? []).map((o) => (
                 <option key={o.value} value={o.value}>
                   {o.label}
@@ -244,9 +244,9 @@ function formatRules(field: Field) {
         const s = String(raw ?? '').trim()
         if (s === '') return true
         const n = Number(s)
-        if (Number.isNaN(n)) return '숫자만 입력하세요.'
-        if (v.min !== undefined && n < v.min) return `${v.min.toLocaleString()} 이상으로 입력하세요.`
-        if (v.max !== undefined && n > v.max) return `${v.max.toLocaleString()} 이하로 입력하세요.`
+        if (Number.isNaN(n)) return '숫자만 입력해 주세요.'
+        if (v.min !== undefined && n < v.min) return `${v.min.toLocaleString()} 이상으로 입력해 주세요.`
+        if (v.max !== undefined && n > v.max) return `${v.max.toLocaleString()} 이하로 입력해 주세요.`
         return true
       },
     }
@@ -255,7 +255,7 @@ function formatRules(field: Field) {
     return {
       maxLength: {
         value: v.maxLength,
-        message: `${v.maxLength}자 안으로 입력하세요.`,
+        message: `${v.maxLength}자 안으로 입력해 주세요.`,
       },
     }
   }

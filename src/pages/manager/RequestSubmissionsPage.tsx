@@ -275,7 +275,7 @@ export function RequestSubmissionsPage() {
                 <LoadingRows count={4} />
               ) : (
                 <EmptyState title={keyword ? `'${keyword}'에 맞는 장학생이 없어요` : filter.empty}>
-                  {keyword ? '이름을 다시 확인하세요.' : undefined}
+                  {keyword ? '이름을 다시 확인해 주세요.' : undefined}
                 </EmptyState>
               )
             ) : (
@@ -531,11 +531,11 @@ function ExtendDialog({ requestId, target, onClose }: { requestId: number; targe
   }
 
   const submit = async () => {
-    if (!date) return fail('date', '날짜를 고르세요.')
-    if (!time) return fail('time', '시각을 고르세요.')
+    if (!date) return fail('date', '날짜를 골라 주세요.')
+    if (!time) return fail('time', '시각을 골라 주세요.')
     const dueAt = kstToUtc(date, time)
-    if (current && Date.parse(dueAt) <= Date.parse(current)) return fail(kstParts(current).date === date ? 'time' : 'date', '지금 마감보다 뒤로 고르세요.')
-    if (Date.parse(dueAt) <= Date.now()) return fail(kstToday() === date ? 'time' : 'date', '지금보다 뒤로 고르세요.')
+    if (current && Date.parse(dueAt) <= Date.parse(current)) return fail(kstParts(current).date === date ? 'time' : 'date', '지금 마감보다 뒤로 골라 주세요.')
+    if (Date.parse(dueAt) <= Date.now()) return fail(kstToday() === date ? 'time' : 'date', '지금보다 뒤로 골라 주세요.')
     setError(null)
     try {
       await extend.mutateAsync(dueAt)

@@ -10,7 +10,7 @@ export function isPhone(v: string) {
   return d.startsWith('0') && d.length >= 9 && d.length <= 11
 }
 
-export const PHONE_ERROR = '연락처는 0으로 시작하는 숫자 9~11자리로 입력하세요.'
+export const PHONE_ERROR = '연락처는 0으로 시작하는 숫자 9~11자리로 입력해 주세요.'
 
 // 11자리를 넘으면 자르지 않고 그대로 보여 줘서 확인 규칙이 오류로 알린다
 export function formatPhone(v: string) {

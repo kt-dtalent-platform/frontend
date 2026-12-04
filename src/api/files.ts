@@ -133,7 +133,7 @@ export function uploadErrorText(error: unknown) {
   // 연결이 끊긴 실패는 어느 단계(주소 발급, 저장소, 완료 처리)든 같은 문구로
   if (error instanceof ApiError && errorCode(error) !== 'NETWORK_ERROR') return errorText(error)
   const code = (error as { code?: string } | null)?.code
-  if (code === 'FORM_INVALID') return '형식이 맞지 않는 항목을 먼저 고친 뒤 올리세요.'
+  if (code === 'FORM_INVALID') return '형식이 맞지 않는 항목을 먼저 고친 뒤 올려 주세요.'
   // 저장소(S3)로 바로 올리는 단계의 실패와 연결 끊김
   return '업로드에 실패했어요.'
 }
