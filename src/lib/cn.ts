@@ -20,6 +20,7 @@ const twMerge = extendTailwindMerge({
             'body-strong',
             'label',
             'label-sm',
+            'field-label',
             'caption',
             'overline',
           ],

@@ -20,12 +20,15 @@ for (const c of t.color.tokens) add(`color-${c.name}`, resolve(c.value))
 
 lines.push('')
 add('font-sans', t.type.families.sans)
+add('font-display', t.type.families.display)
+const displayStyles = []
 for (const g of t.type.groups) {
   for (const s of g.styles) {
     add(`text-${s.name}`, s.fontSize)
     add(`text-${s.name}--line-height`, s.lineHeight)
     add(`text-${s.name}--font-weight`, String(s.fontWeight))
     if (s.letterSpacing) add(`text-${s.name}--letter-spacing`, s.letterSpacing)
+    if (s.family === 'display') displayStyles.push(s.name)
   }
 }
 
@@ -64,6 +67,11 @@ ${lines.join('\n')}
    z-index는 z-(--z-dialog) 처럼 쓴다. */
 :root {
 ${root.join('\n')}
+}
+
+/* 제목과 큰 숫자는 제목용 서체(family: display) */
+@layer utilities {
+${displayStyles.map((n) => `  .text-${n} {\n    font-family: var(--font-display);\n  }`).join('\n')}
 }
 `
 writeFileSync(out, css)

@@ -125,7 +125,7 @@ export function MenuButton({
           }
         }}
         className={cn(
-          'absolute z-(--z-popover) m-0 w-64 list-none rounded-md bg-surface p-1 shadow-pop',
+          'absolute z-(--z-popover) m-0 w-64 list-none rounded-md bg-surface p-1 shadow-2',
           align === 'start' ? 'left-0' : 'right-0',
           // 열릴 때 버튼 쪽에서 살짝 나온다. hidden이 풀릴 때마다 다시 재생된다
           placement === 'top' ? 'bottom-full mb-1' : 'top-full mt-1',

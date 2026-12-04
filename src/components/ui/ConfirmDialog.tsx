@@ -50,7 +50,7 @@ export function ConfirmDialog({ open, title, children, confirmLabel, cancelLabel
       onClick={(e) => {
         if (e.target === e.currentTarget && !busy) onCancel()
       }}
-      className="mx-4 my-auto w-auto max-w-dialog-w rounded-lg md:mx-auto md:w-full bg-surface p-0 text-ink shadow-dialog backdrop:bg-scrim open:animate-dialog-in backdrop:animate-fade-in"
+      className="mx-4 my-auto w-auto max-w-dialog-w rounded-lg md:mx-auto md:w-full bg-surface p-0 text-ink shadow-3 backdrop:bg-scrim open:animate-dialog-in backdrop:animate-fade-in"
     >
       <div className="flex flex-col gap-3 p-6">
         <h2 id={titleId} className="m-0 text-title-2">
@@ -63,7 +63,7 @@ export function ConfirmDialog({ open, title, children, confirmLabel, cancelLabel
           <Button ref={cancelRef} size="default" disabled={busy} onClick={onCancel}>
             {cancelLabel}
           </Button>
-          <Button variant="primary" size="default" disabled={busy} onClick={onConfirm}>
+          <Button variant="primary" size="default" busy={busy} onClick={onConfirm}>
             {confirmLabel}
           </Button>
         </div>
