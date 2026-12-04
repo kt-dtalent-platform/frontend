@@ -20,6 +20,8 @@ export function ManagerHomePage() {
 
   return (
     <div className="flex flex-col gap-12">
+      {/* 불러오는 동안과 오류일 때도 화면 제목이 있게(내용이 오면 가운데 문장이 제목) */}
+      {!query.data && <h1 className="sr-only">홈</h1>}
       {query.isPending && <LoadingCards count={2} />}
       {query.isError && <ErrorState error={query.error} onRetry={() => query.refetch()} />}
       {query.data && <Dashboard data={query.data} />}
@@ -176,10 +178,15 @@ function RequestRow({ r }: { r: DashboardRequest }) {
           </span>
         </span>
         <span className="hidden w-56 shrink-0 text-ink-2 md:block">
+          <span className="sr-only">마감 </span>
           <Due closesAt={r.closesAt} closed={r.status === 'CLOSED'} />
         </span>
-        <span className="hidden w-24 shrink-0 text-right text-ink-2 tabular-nums md:block">{r.late ? `${r.late}명` : '-'}</span>
         <span className="hidden w-24 shrink-0 text-right text-ink-2 tabular-nums md:block">
+          <span className="sr-only">마감 후 제출 </span>
+          {r.late ? `${r.late}명` : '–'}
+        </span>
+        <span className="hidden w-24 shrink-0 text-right text-ink-2 tabular-nums md:block">
+          <span className="sr-only">제출 </span>
           <span className="font-semibold text-ink">{done}</span> / {r.targetCount}명
         </span>
         <ChevronRight size={20} strokeWidth={1.75} className="shrink-0 text-ink-3 group-hover:text-ink" aria-hidden />

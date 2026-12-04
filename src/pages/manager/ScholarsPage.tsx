@@ -36,6 +36,7 @@ import { ScholarStatusDialog } from './ScholarStatusDialog'
 import { LoginNoticeDialog } from './LoginNoticeDialog'
 import { sentText } from '../../api/loginNotices'
 import { Checkbox } from '../../components/form/Checkbox'
+import { schoolColumnWidth } from '../../lib/columns'
 import { useToast } from '../../components/ui/useToast'
 import { errorText } from '../../api/errorText'
 
@@ -268,10 +269,10 @@ export function ScholarsPage() {
                   U4: 학교 열은 이 쪽에서 가장 긴 학교 이름만큼(--school-w) */}
               <div
                 className="overflow-clip rounded-lg border border-line bg-surface"
-                style={{ '--school-w': `${Math.max(4, ...data.items.map((x) => (x.university ?? '').length)) + 1}em` } as CSSProperties}
+                style={{ '--school-w': schoolColumnWidth(data.items.map((x) => x.university)) } as CSSProperties}
               >
                 {/* 표 머리: 인원 수 또는 고른 인원과 할 일 */}
-                <div className="sticky top-header-h z-(--z-sticky) flex h-control-default items-center gap-4 rounded-t-lg border-b border-line bg-surface px-6">
+                <div className="sticky top-header-h z-(--z-sticky) flex h-control-default items-center gap-4 border-b border-line bg-surface px-6">
                   {/* 상자는 16px, 누르는 영역은 줄 높이만큼 */}
                   <label className="-mx-3 flex cursor-pointer items-center gap-3 self-stretch px-3">
                     <Checkbox

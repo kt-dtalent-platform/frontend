@@ -119,7 +119,7 @@ function Detail({ s }: { s: ScholarDetail }) {
               정보 수정
             </Button>
           </div>
-          <dl className="m-0 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+          <dl className="m-0 grid gap-y-5">
             <Item label="이메일" value={s.email} />
             <Item label="연락처" value={s.maskedPhone} />
             <Item label="기수" value={s.cohort.name} />
@@ -300,7 +300,7 @@ function LoginSection({ id, name, account }: { id: number; name: string; account
           </Button>
         )}
       </div>
-      <dl className="m-0 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+      <dl className="m-0 grid gap-y-5">
         <Item label="계정" value={block ? block.label : '사용 중'} />
         <Item label="안내 메일" value={status.isPending ? '확인 중' : status.isError ? '불러오지 못함' : noticeText(item)} />
       </dl>
