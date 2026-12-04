@@ -16,15 +16,15 @@ import { usePageTitle } from '../../lib/usePageTitle'
 
 const today = new Intl.DateTimeFormat('ko-KR', { timeZone: TIME_ZONE, month: 'long', day: 'numeric', weekday: 'long' })
 
-// A08 담당자 대시보드: 담당자가 움직이는 숫자 세 개(검토 대기, 미제출, 보완 필요)와 각 행동 → 처리할 요청(진행 중, 마감됐지만 검토나 보완이 남은 요청)
+// A08 담당자 홈: 담당자가 움직이는 숫자 세 개(검토 대기, 미제출, 보완 필요)와 각 행동 → 처리할 요청(진행 중, 마감됐지만 검토나 보완이 남은 요청)
 export function ManagerHomePage() {
-  usePageTitle('대시보드')
+  usePageTitle('홈')
   const query = useManagerDashboard()
   const [date] = useState(() => today.format(new Date()))
 
   return (
     <div className="flex flex-col gap-8">
-      <PageTitle description={`${date} 기준`}>대시보드</PageTitle>
+      <PageTitle description={`${date} 기준`}>홈</PageTitle>
       {query.isPending && <LoadingCards count={2} />}
       {query.isError && <ErrorState error={query.error} onRetry={() => query.refetch()} />}
       {query.data && (

@@ -1,0 +1,43 @@
+/* 바탕 빛: 캐릭터 회로선 민트와 새싹 초록을 아주 옅게. 색은 토큰에서 섞는다 */
+.brand-wash {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 640px;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(1200px 560px at 88% -10%, color-mix(in srgb, var(--color-mint) 18%, transparent), transparent 70%),
+    radial-gradient(900px 480px at 0% 0%, color-mix(in srgb, var(--color-sprout) 7%, transparent), transparent 70%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent);
+  mask-image: linear-gradient(to bottom, #000 40%, transparent);
+}
+
+.brand-wash__circuit {
+  position: absolute;
+  top: 0;
+  stroke: var(--color-mint-line);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.brand-wash__circuit circle {
+  fill: var(--color-surface);
+}
+.brand-wash__circuit circle.is-filled {
+  fill: var(--color-mint-line);
+}
+/* 회로선의 안쪽 끝이 본문(최대 폭) 시작선에 닿게 둔다. 본문과 겹치지 않고, 좁은 화면에서는 화면 밖으로 나가 보이지 않는다 */
+.brand-wash__circuit--left {
+  left: calc((100vw - var(--container-page-wide)) / 2 - 480px);
+}
+.brand-wash__circuit--right {
+  right: calc((100vw - var(--container-page-wide)) / 2 - 480px);
+}
+
+/* 휴대폰은 화면이 좁아 빛이 위쪽 전체를 덮으니 더 옅게 */
+@media (max-width: 47.99rem) {
+  .brand-wash {
+    background:
+      radial-gradient(800px 420px at 88% -10%, color-mix(in srgb, var(--color-mint) 12%, transparent), transparent 70%),
+      radial-gradient(600px 360px at 0% 0%, color-mix(in srgb, var(--color-sprout) 5%, transparent), transparent 70%);
+  }
+}
