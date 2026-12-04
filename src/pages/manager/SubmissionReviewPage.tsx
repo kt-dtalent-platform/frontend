@@ -117,13 +117,30 @@ function Review({ d }: { d: SubmissionDetail }) {
   // 연결이 끊긴 실패(ApiError 아님)도 보여 준다
   const actionError = confirm.error ?? revision.error
 
+  // 위 막대가 상단 바 아래에 붙었는지: 막대 바로 위 보이지 않는 줄이 화면 위(상단 바 아래)로 사라지면 붙은 것
+  const barSentinel = useRef<HTMLDivElement>(null)
+  const [stuck, setStuck] = useState(false)
+  useEffect(() => {
+    const el = barSentinel.current
+    if (!el) return
+    const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--spacing-header-h')) || 0
+    const io = new IntersectionObserver(([e]) => setStuck(!e.isIntersecting), { rootMargin: `-${header + 1}px 0px 0px 0px` })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
   const openRevision = () => (setRevisionRound((n) => n + 1), setDueError(null), setRevising(true))
 
   return (
     <>
       {/* 위 막대(12/4 작업 공간): 뒤로, 검토 순서, 처리 버튼을 한 줄에. 스크롤해도 상단 바 아래에 붙어 있다.
+          처음에는 바탕 없이 초록 바탕과 이어지고, 붙었을 때만 화면 양끝까지 흐린 바탕과 아래 선(아래 내용이 비쳐 겹치지 않게, 띠가 본문 폭에서 끊겨 떠 보이지 않게).
           좁은 화면은 처리 버튼을 비교 아래에 둔다(막대가 두 줄이 되지 않게) */}
-      <div className="sticky top-header-h z-(--z-sticky) -mx-5 flex min-h-review-bar-h items-center gap-4 border-b border-line bg-canvas/90 px-5 backdrop-blur-lg md:-mx-8 md:px-8">
+      <div ref={barSentinel} aria-hidden className="-mb-6 h-0" />
+      <div
+        data-stuck={stuck || undefined}
+        className="sticky top-header-h z-(--z-sticky) -mx-5 flex min-h-review-bar-h items-center gap-4 px-5 before:absolute before:inset-y-0 before:left-1/2 before:-z-10 before:w-screen before:-translate-x-1/2 before:border-b before:border-transparent before:transition-colors md:-mx-8 md:px-8 data-stuck:before:border-line data-stuck:before:bg-canvas/90 data-stuck:before:backdrop-blur-lg"
+      >
         <Link
           to={`/manager/requests/${d.requestId}`}
           className="inline-flex min-w-0 items-center gap-1 text-label text-ink-3 no-underline hover:text-ink"
