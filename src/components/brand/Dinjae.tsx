@@ -9,7 +9,7 @@ import './dinjae.css'
 
 // 재단이 준 디인재 캐릭터 그림을 그대로 쓴다(다시 그리지 않음). 움직이려고 원본을 몇 조각으로만 나눴다.
 // 새싹을 오려 흔들고, 눈 위에 감은 눈을 잠깐 덮어 깜빡이게 한다. 고개 내밀기는 손을 오려 머리보다 먼저 올린다.
-// 조각을 다시 겹치면 원본과 같다. 좌표는 원본 그림의 픽셀 기준
+// 조각을 다시 겹치면 원본과 같다. 새싹 조각은 잎 끝까지 넉넉히 잘라 흔들려도 잎이 잘리지 않게 한다. 좌표는 원본 그림의 픽셀 기준
 const POSES = {
   // 카드 위로 고개를 내민 모습. 손이 먼저 카드 테두리를 잡고, 머리가 빼꼼 올라온다
   peek: {
@@ -17,7 +17,7 @@ const POSES = {
     h: 352,
     body: peekHead,
     hands: peekHands as string | undefined,
-    sprout: { src: peekSprout, x: 118, w: 182, h: 84 },
+    sprout: { src: peekSprout, x: 109, w: 200, h: 84 },
     eyes: [
       { cx: 138, rx: 16.5, line: 6.16 },
       { cx: 268.5, rx: 16, line: 5.94 },
@@ -31,7 +31,7 @@ const POSES = {
     h: 459,
     body: frontBody,
     hands: undefined,
-    sprout: { src: frontSprout, x: 95, w: 131, h: 62 },
+    sprout: { src: frontSprout, x: 89, w: 143, h: 62 },
     eyes: [
       { cx: 118.5, rx: 12, line: 4.18 },
       { cx: 200.5, rx: 12, line: 4.18 },
