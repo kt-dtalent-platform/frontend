@@ -30,6 +30,7 @@ import { daysUntil, isPastDue } from '../../api/tasks'
 import { dDayText, formatDue, formatTime } from '../../lib/format'
 import { usePageTitle } from '../../lib/usePageTitle'
 import { MetaList } from '../../components/ui/MetaList'
+import { cn } from '../../lib/cn'
 import { errorCode, errorText } from '../../api/errorText'
 
 // S02 제출 입력 · 임시 저장
@@ -41,7 +42,7 @@ export function SubmissionPage() {
   usePageTitle(query.data?.request.title ?? '제출')
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-page-submit flex-col gap-6">
       <Link to="/tasks" className="inline-flex items-center gap-1 self-start text-label text-ink-3 no-underline hover:text-ink">
         <ChevronLeft size={16} strokeWidth={2} aria-hidden />내 할 일
       </Link>
@@ -289,18 +290,21 @@ function SubmissionEditor({ requestId, form, onReload }: EditorProps) {
           {late && <Tag tone="warning">마감 지남</Tag>}
         </div>
         <PageTitle>{form.request.title}</PageTitle>
-        <p className="m-0 text-caption text-ink-3 tabular-nums">
-          <MetaList items={[`마감 ${formatDue(form.request.dueAt)}`, !locked && dDayText(dDay, late)]} />
+        <p className="m-0 text-body text-ink-3 tabular-nums">
+          <MetaList
+            items={[
+              `마감 ${formatDue(form.request.dueAt)}`,
+              // 3일 안으로 남았으면 D-n만 주황으로(내 할 일 카드와 같게)
+              !locked && <span key="dday" className={cn(!late && dDay <= 3 && 'font-semibold text-warning-text')}>{dDayText(dDay, late)}</span>,
+            ]}
+          />
         </p>
         {/* 요청 안내는 따로 카드를 두지 않고 제목 아래 설명으로 */}
         {form.request.description && <p className="m-0 text-body-long text-ink-2">{form.request.description}</p>}
-        {/* 보완 요청은 제목 아래 머리 영역에 둔다(따로 상자를 만들지 않는다) */}
-        {isRevision && form.revision && (
-          <div className="mt-1 border-t border-line-subtle pt-4">
-            <RevisionNote reason={form.revision.reason} hint="'고칠 항목' 표시가 있는 칸만 고칠 수 있어요" />
-          </div>
-        )}
       </header>
+
+      {/* 보완 요청은 제목 아래 흰 카드로(12/4 나안) */}
+      {isRevision && form.revision && <RevisionNote boxed reason={form.revision.reason} hint="'고칠 항목' 표시가 있는 칸만 고칠 수 있어요" />}
 
       {/* 마감 뒤 제출은 오류가 아니라 받는 일이라 알림 정도로. 보완 중에는 보완 요청이 먼저라 배너를 두지 않고 제출 확인창에서 알린다 */}
       {late && !isRevision && (
@@ -332,8 +336,11 @@ function SubmissionEditor({ requestId, form, onReload }: EditorProps) {
         </Banner>
       )}
 
-      <section className="flex flex-col gap-6 rounded-lg bg-surface px-6 py-8 md:px-8">
-        <h2 className="m-0 text-title-2">제출 내용</h2>
+      {/* 폼 카드: 칸은 모두 전체 폭 한 줄에 하나, 칸 사이 24(12/4). 안내와 버튼도 카드 안 끝에 */}
+      <section aria-labelledby="form-title" className="flex flex-col gap-6 rounded-lg border border-line bg-surface px-6 py-8 md:px-10 md:py-10">
+        <h2 id="form-title" className="sr-only">
+          제출 내용
+        </h2>
         {form.fields.map((field) => {
           const editable = form.editableFieldKeys.includes(field.fieldKey)
           return (
@@ -352,51 +359,51 @@ function SubmissionEditor({ requestId, form, onReload }: EditorProps) {
             />
           )
         })}
-      </section>
 
-      {notice && (
-        <Banner tone="warning" title={notice.title}>
-          {notice.body}
-        </Banner>
-      )}
-      {actionError && (
-        <Banner
-          tone="danger"
-          title={errorTitle(actionError.code, submit.isError)}
-          action={
-            actionError.code === 'VERSION_CONFLICT' ? (
-              <Button size="compact" onClick={() => void reload()}>
-                새로 불러오기
+        {notice && (
+          <Banner tone="warning" title={notice.title}>
+            {notice.body}
+          </Banner>
+        )}
+        {actionError && (
+          <Banner
+            tone="danger"
+            title={errorTitle(actionError.code, submit.isError)}
+            action={
+              actionError.code === 'VERSION_CONFLICT' ? (
+                <Button size="compact" onClick={() => void reload()}>
+                  새로 불러오기
+                </Button>
+              ) : undefined
+            }
+          >
+            {errorBody(actionError)}
+          </Banner>
+        )}
+
+        {!locked && (
+          // 폼 끝에 둔다(화면에 고정하지 않음). 모바일은 두 버튼이 반씩 전체 폭, PC는 오른쪽 정렬
+          <div className="mt-2 flex flex-col gap-3 md:flex-row md:items-center">
+            <p className="m-0 inline-flex items-center gap-1.5 text-caption text-ink-3" aria-live="polite">
+              {savedAt && !formState.isDirty && (
+                <>
+                  <Check size={16} strokeWidth={2} aria-hidden />
+                  {formatTime(savedAt)} 저장됨
+                </>
+              )}
+              {formState.isDirty && '저장 안 됨'}
+            </p>
+            <div className="grid grid-cols-2 gap-3 md:ml-auto md:flex">
+              <Button busy={save.isPending} type="submit" disabled={save.isPending || submit.isPending}>
+                {save.isPending ? '저장하는 중' : '임시 저장'}
               </Button>
-            ) : undefined
-          }
-        >
-          {errorBody(actionError)}
-        </Banner>
-      )}
-
-      {!locked && (
-        // 폼 끝에 둔다(화면에 고정하지 않음). 모바일은 두 버튼이 반씩 전체 폭, PC는 오른쪽 정렬
-        <div className="flex flex-col gap-3 md:flex-row md:items-center">
-          <p className="m-0 inline-flex items-center gap-1.5 text-caption text-ink-3" aria-live="polite">
-            {savedAt && !formState.isDirty && (
-              <>
-                <Check size={16} strokeWidth={2} aria-hidden />
-                {formatTime(savedAt)} 저장됨
-              </>
-            )}
-            {formState.isDirty && '저장 안 됨'}
-          </p>
-          <div className="grid grid-cols-2 gap-3 md:ml-auto md:flex">
-            <Button busy={save.isPending} type="submit" disabled={save.isPending || submit.isPending}>
-              {save.isPending ? '저장하는 중' : '임시 저장'}
-            </Button>
-            <Button busy={submit.isPending} variant="primary" disabled={save.isPending || submit.isPending} onClick={() => void onSubmitClick()}>
-              {submit.isPending ? '제출하는 중' : submitLabel}
-            </Button>
+              <Button busy={submit.isPending} variant="primary" disabled={save.isPending || submit.isPending} onClick={() => void onSubmitClick()}>
+                {submit.isPending ? '제출하는 중' : submitLabel}
+              </Button>
+            </div>
           </div>
-        </div>
-      )}
+        )}
+      </section>
       <ConfirmDialog open={confirming} title={submitLabel} confirmLabel={submitLabel} onConfirm={doSubmit} onCancel={() => setConfirming(false)}>
         {isRevision ? '보완 요청된 항목만 다시 제출돼요. ' : ''}
         제출하면 검토가 끝날 때까지 고칠 수 없어요.

@@ -22,14 +22,14 @@ type Values = { bankName: string; accountNumber: string; accountHolder: string }
 const NUMBER = /^[0-9 -]+$/
 const digits = (v: string) => v.replace(/[^0-9]/g, '')
 
-// S04 장학금 받을 계좌 등록과 변경: 내 정보에서 들어온다. 입력칸 세 개라 비밀번호 변경과 같은 좁은 폭
+// S04 장학금 받을 계좌 등록과 변경: 내 정보에서 들어온다. 다른 장학생 폼과 같은 폭(560)
 export function MyBankAccountPage() {
   const me = useMe()
   const bank = useMyBankAccount()
   const editing = !!bank.data
   usePageTitle(editing ? '계좌 변경' : '계좌 등록')
   return (
-    <div className="mx-auto flex w-full max-w-login-card-w flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-page-submit flex-col gap-6">
       <Link to="/me" className="inline-flex items-center gap-1 self-start text-label text-ink-3 no-underline hover:text-ink">
         <ChevronLeft size={16} strokeWidth={2} aria-hidden />내 정보
       </Link>

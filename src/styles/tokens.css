@@ -148,10 +148,11 @@
   --container-page-brand: 1120px;
   --container-page-wide: 1200px;
   --container-page-form: 720px;
+  --container-page-list: 1008px;
+  --container-page-submit: 560px;
   --spacing-viewer-h: 560px;
   --spacing-viewer-h-m: 480px;
   --container-page-narrow: 400px;
-  --spacing-login-card-w: 360px;
   --spacing-auth-card-w: 440px;
   --spacing-lockup-mark: 30px;
   --spacing-lockup-mark-sm: 22px;

@@ -20,7 +20,8 @@ export function AppHeader({ home, nav, start }: { home: string; nav?: ReactNode;
             디지털인재장학생
           </Link>
         </div>
-        {nav && <div>{nav}</div>}
+        {/* 넓은 화면은 세 칸 격자라 메뉴가 없어도 가운데 칸을 비워 둔다(없으면 이름이 가운데로 밀림). 좁은 화면은 양끝 정렬이라 숨긴다 */}
+        <div className={nav ? undefined : 'hidden md:block'}>{nav}</div>
         <div className="flex shrink-0 justify-end">
           <UserMenu />
         </div>
