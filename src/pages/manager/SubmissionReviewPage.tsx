@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, ExternalLink, ZoomIn, ZoomOut } from 'lucide-react'
+import { Check, ChevronDown, ChevronLeft, ChevronRight, CircleAlert, CircleCheck, Clock, ExternalLink, FileWarning, ZoomIn, ZoomOut } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import {
@@ -10,6 +10,7 @@ import {
   useTargetDeadline,
   type Comparison,
   type SubmissionDetail,
+  type SubmissionRow,
 } from '../../api/review'
 import { fieldBase, fieldBorder, fieldControl } from '../../components/form/fieldClass'
 import { RequiredMark } from '../../components/form/LabeledField'
@@ -22,6 +23,7 @@ import { FormDialog } from '../../components/ui/FormDialog'
 import { PageTitle } from '../../components/ui/PageTitle'
 import { ErrorState, LoadingCards } from '../../components/ui/StateView'
 import { StatusBadge } from '../../components/ui/StatusBadge'
+import { RowNote } from '../../components/ui/RowNote'
 import { Tag } from '../../components/ui/Tag'
 import { cn } from '../../lib/cn'
 import { formatBytes, formatDue } from '../../lib/format'
@@ -130,15 +132,13 @@ function Review({ d }: { d: SubmissionDetail }) {
           <ChevronLeft size={16} strokeWidth={2} className="shrink-0" aria-hidden />
           <span className="truncate">{d.requestTitle}</span>
         </Link>
-        {/* 처리하면 다음 검토 대기로 넘어간다. 건너뛸 때만 쓰는 이동 */}
+        {/* 처리하면 다음 검토 대기로 넘어간다. 건너뛰거나 다른 사람으로 갈 때만 쓰는 이동. 가운데 순서를 누르면 검토 대기 목록이 펼쳐진다 */}
         {waiting && ids.length > 0 && pos >= 0 && (
           <nav aria-label="검토 순서" className="ml-auto flex shrink-0 items-center gap-1 text-caption text-ink-3 tabular-nums">
             <Button size="compact" variant="ghost" aria-label="이전 제출" disabled={!prev} onClick={() => prev && navigate(`/manager/submissions/${prev}`)}>
               <ChevronLeft size={16} strokeWidth={2} aria-hidden />
             </Button>
-            <span className="whitespace-nowrap">
-              검토 대기 {pos + 1} / {ids.length}
-            </span>
+            <ReviewQueue items={queue.data?.items ?? []} currentId={d.id} pos={pos} total={ids.length} />
             <Button size="compact" variant="ghost" aria-label="다음 제출" disabled={!next} onClick={() => next && navigate(`/manager/submissions/${next}`)}>
               <ChevronRight size={16} strokeWidth={2} aria-hidden />
             </Button>
@@ -159,9 +159,9 @@ function Review({ d }: { d: SubmissionDetail }) {
         )}
       </div>
 
-      {/* 넓은 화면: 왼쪽은 판단할 내용(5칸), 오른쪽은 서류(7칸, 화면 높이 가득, 따라 내려옴). 좁은 화면: 누구인지 → 서류 → 판단 → 이력 */}
-      <div className="grid gap-6 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-8">
-        <div className="flex min-w-0 flex-col gap-3 lg:col-span-5">
+      {/* 넓은 화면: 왼쪽은 판단할 내용(5칸), 오른쪽은 서류(7칸, 화면 높이 가득, 따라 내려옴). 좁은 화면: 누구인지 → 입력값 확인과 처리 → 서류 → 이력(12/4: 판단할 것을 먼저) */}
+      <div className="grid gap-6 lg:grid-cols-12 lg:grid-rows-[auto_auto_1fr] lg:items-start lg:gap-x-8">
+        <div className="order-1 flex min-w-0 flex-col gap-3 lg:col-span-5">
           <div className="flex flex-wrap items-center gap-2">
             {/* 확인 완료나 보완 요청으로 상태가 바뀌면 배지가 살짝 커지며 바뀐다. 처음 열 때는 그대로 */}
             <StatusBadge key={d.status} status={d.status} className={d.status !== openedStatus ? 'animate-status-pop' : undefined} />
@@ -175,10 +175,10 @@ function Review({ d }: { d: SubmissionDetail }) {
             {d.scholar.name}
           </PageTitle>
         </div>
-        <div className="min-w-0 lg:sticky lg:top-review-sticky-top lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
+        <div className="order-3 min-w-0 lg:sticky lg:top-review-sticky-top lg:col-span-7 lg:col-start-6 lg:row-span-3 lg:row-start-1">
           <DocumentViewer d={d} />
         </div>
-        <div className="flex min-w-0 flex-col gap-6 lg:col-span-5 lg:row-start-2">
+        <div className="order-2 flex min-w-0 flex-col gap-6 lg:col-span-5 lg:row-start-2">
           <section aria-label="입력값 확인과 처리" className="flex flex-col gap-4">
             {revisionNotice}
             <CompareCard d={d} />
@@ -201,6 +201,8 @@ function Review({ d }: { d: SubmissionDetail }) {
             )}
             {d.status === 'CONFIRMED' && <p className="m-0 text-caption text-ink-3">확인 완료한 제출이라 더 처리할 일이 없어요.</p>}
           </section>
+        </div>
+        <div className="order-4 min-w-0 lg:col-span-5 lg:row-start-3">
           <section aria-labelledby="history" className="flex flex-col gap-3 rounded-lg border border-line bg-surface px-6 py-6 md:px-8">
             <h2 id="history" className="m-0 text-title-2">
               처리 이력
@@ -259,85 +261,170 @@ function Review({ d }: { d: SubmissionDetail }) {
   )
 }
 
-// 입력값과 서류 비교. 기록되는 값은 장학생 입력값이고(정책), 서류에서 읽은 값은 확인용이다
+// 입력값 확인(12/4 다시 그림). 기록되는 값은 장학생 입력값이고(정책), 서류에서 읽은 값은 확인용이다.
+// 세 칸 표 대신 항목마다 한 줄: 이름, 장학생 입력(크게), 오른쪽에 서류 값과 맞음/다름 표시.
+// 판단 문장은 카드 위에 한 번만(무엇이 / 할 일 두 줄). 행에는 같은 말을 되풀이하지 않고 표시 하나만 둔다
 function CompareCard({ d }: { d: SubmissionDetail }) {
-  const result: Record<Comparison['result'], string> = { MATCH: '일치', MISMATCH: '다름', UNREADABLE: '읽지 못함' }
   const compared = new Set(d.analysis?.comparisons.map((c) => c.field))
-  // 비교하지 않은 입력(전달할 내용 등). 파일은 왼쪽 원본으로 본다
+  // 비교하지 않은 입력(전달할 내용 등). 파일은 원본으로 본다
   const others = d.fields.filter((f) => f.fieldType !== 'FILE' && !compared.has(f.fieldKey) && !isEmpty(d.answers[f.fieldKey]))
+  const list = d.analysis?.comparisons ?? []
   // 서버는 서류를 읽었는데 요청 학기가 없으면 '다름'에 읽은 값을 비워 보낸다(백엔드 AnswerComparator).
   // 이유가 안 보이면 담당자가 왜 다른지 모른다(QA KTQA-24, 진홍 #135를 옮김)
   const otherSemester = (c: Comparison) => c.result === 'MISMATCH' && c.extracted == null
-  const semesterMissing = !!d.analysis?.comparisons.some(otherSemester)
-  const verdict = !d.analysis
+  const semesterMissing = list.some(otherSemester)
+  const off = list.filter((c) => c.result !== 'MATCH').length
+  const unreadable = list.filter((c) => c.result === 'UNREADABLE').length
+  const verdict: { tone: 'ok' | 'bad'; title: string; hint?: string } | null = !d.analysis
     ? null
     : semesterMissing
-      ? { tone: 'text-danger-text', text: '서류에서 요청한 학기를 찾지 못했어요. 다른 학기 성적증명서인지 원본을 확인해 주세요.' }
-      : d.analysis.overallResult === 'MATCH'
-        ? { tone: 'text-success-text', text: '모든 값이 서류와 같아요' }
-        : d.analysis.overallResult === 'UNREADABLE'
-          ? { tone: 'text-danger-text', text: '서류에서 읽지 못한 값이 있어요' }
-          : { tone: 'text-danger-text', text: '서류와 다른 값이 있어요' }
+      ? { tone: 'bad', title: '서류에서 요청한 학기를 찾지 못했어요', hint: '다른 학기 성적증명서인지 원본을 확인해 주세요.' }
+      : off === 0
+        ? { tone: 'ok', title: `${list.length}개 모두 서류와 같아요` }
+        : unreadable === off
+          ? { tone: 'bad', title: `서류에서 ${off}개를 읽지 못했어요`, hint: '원본에서 직접 확인해 주세요.' }
+          : { tone: 'bad', title: `${list.length}개 중 ${off}개가 서류와 달라요`, hint: '다르면 보완 요청으로 장학생에게 고쳐 달라고 할 수 있어요.' }
 
   return (
-    <section aria-labelledby="compare" className="flex flex-col gap-3 rounded-lg border border-line bg-surface py-6">
-      <div className="flex flex-col gap-1 px-6">
+    <section aria-labelledby="compare" className="flex flex-col gap-6 rounded-lg border border-line bg-surface py-7">
+      <div className="flex flex-col gap-3 px-6 md:px-8">
         <h2 id="compare" className="m-0 text-title-2">
-          입력값과 서류 비교
+          입력값 확인
         </h2>
-        {verdict && <p className={cn('m-0 text-label', verdict.tone)}>{verdict.text}</p>}
+        {verdict ? (
+          <div className="flex items-start gap-2">
+            {verdict.tone === 'ok' ? (
+              <CircleCheck size={20} strokeWidth={1.75} className="mt-px shrink-0 text-success-text" aria-hidden />
+            ) : (
+              <CircleAlert size={20} strokeWidth={1.75} className="mt-px shrink-0 text-danger-text" aria-hidden />
+            )}
+            <div className="flex flex-col gap-1">
+              <p className={cn('m-0 text-body-strong', verdict.tone === 'ok' ? 'text-success-text' : 'text-danger-text')}>{verdict.title}</p>
+              {verdict.hint && <p className="m-0 text-body-long text-ink-2">{verdict.hint}</p>}
+            </div>
+          </div>
+        ) : (
+          <p className="m-0 text-body-long text-ink-2">자동 비교를 하지 못했어요. 원본을 보고 입력값이 맞는지 확인해 주세요.</p>
+        )}
       </div>
-      {/* 장학생이 남긴 말(재수강 포함 등)은 값을 판단하는 데 영향을 줘서 표보다 먼저 보인다 */}
+
+      {list.length > 0 && (
+        <dl className="m-0 flex flex-col border-y border-line-subtle">
+          {list.map((c) => {
+            const ok = c.result === 'MATCH'
+            const missing = otherSemester(c) || c.result === 'UNREADABLE'
+            return (
+              <div
+                key={c.field}
+                className={cn('flex items-center gap-4 border-b border-line-subtle px-6 py-4 last:border-b-0 md:px-8', !ok && 'bg-danger-bg/50')}
+              >
+                <dt className="w-20 shrink-0 text-ink-2">{c.label}</dt>
+                <dd className="m-0 flex min-w-0 flex-1 items-center justify-between gap-4">
+                  <span className="text-title-2 tabular-nums">{c.entered}</span>
+                  <span className={cn('inline-flex items-center gap-1.5 text-body tabular-nums', ok ? 'text-ink-3' : 'text-danger-text')}>
+                    <span className="sr-only">서류 </span>
+                    <span aria-hidden className="text-caption text-ink-3">
+                      서류
+                    </span>
+                    {missing ? '–' : c.extracted}
+                    {ok ? (
+                      <Check size={16} strokeWidth={2.25} className="text-success-text" role="img" aria-label="일치" />
+                    ) : (
+                      <CircleAlert size={16} strokeWidth={2} role="img" aria-label={c.result === 'UNREADABLE' ? '읽지 못함' : '다름'} />
+                    )}
+                  </span>
+                </dd>
+              </div>
+            )
+          })}
+        </dl>
+      )}
+
+      {/* 장학생이 남긴 말(재수강 포함 등)은 판단에 영향을 줘서 비교 바로 아래에 둔다 */}
       {others.length > 0 && (
-        <dl className="m-0 flex flex-col gap-3 px-6">
+        <dl className="m-0 flex flex-col gap-4 px-6 md:px-8">
           {others.map((f) => (
-            <div key={f.fieldKey} className="flex flex-col gap-1">
+            <div key={f.fieldKey} className="flex flex-col gap-2">
               <dt className="text-caption text-ink-3">{f.label}</dt>
-              <dd className="m-0 text-body whitespace-pre-wrap">{show(d.answers[f.fieldKey])}</dd>
+              <dd className="m-0 rounded-md bg-surface-sunken px-4 py-3 text-body-long whitespace-pre-wrap">{show(d.answers[f.fieldKey])}</dd>
             </div>
           ))}
         </dl>
       )}
-      {!d.analysis ? (
-        <p className="m-0 px-6 text-ink-3">자동 비교를 하지 못했어요. 원본을 보고 입력값이 맞는지 확인하세요.</p>
-      ) : (
-        <table className="w-full border-collapse text-body">
-          <thead>
-            <tr className="h-control-default border-b border-line-subtle text-caption text-ink-3">
-              <th scope="col" className="pl-6 text-left font-normal">
-                항목
-              </th>
-              <th scope="col" className="bg-surface-sunken px-3 text-right font-normal">
-                장학생 입력
-              </th>
-              <th scope="col" className="pr-6 pl-3 text-right font-normal">
-                서류에서 읽은 값
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {d.analysis.comparisons.map((c) => {
-              const off = c.result !== 'MATCH'
-              return (
-                <tr key={c.field} className="h-row-h border-b border-line-subtle last:border-b-0">
-                  <th scope="row" className="pl-6 text-left font-normal">
-                    {c.label}
-                  </th>
-                  <td className="bg-surface-sunken px-3 text-right text-title-2 tabular-nums">{c.entered}</td>
-                  <td className={cn('pr-6 pl-3 text-right tabular-nums', off && 'font-bold text-danger-text')}>
-                    <span className="inline-flex flex-col items-end gap-1">
-                      {c.extracted ?? (otherSemester(c) ? '학기 없음' : '–')}
-                      {off && <Tag tone="danger">{otherSemester(c) ? '다른 학기' : result[c.result]}</Tag>}
-                    </span>
-                  </td>
-                </tr>
-              )
-            })}
-          </tbody>
-        </table>
-      )}
-      <p className="m-0 px-6 text-caption text-ink-3">확인 완료하면 장학생 입력값으로 기록돼요.</p>
+      <p className="m-0 px-6 text-caption text-ink-3 md:px-8">확인 완료하면 장학생 입력값으로 기록돼요.</p>
     </section>
+  )
+}
+
+// 검토 대기 목록(펼침). 위 막대 가운데 순서를 누르면 같은 요청의 검토 대기 전원이 보여 바로 다른 사람으로 갈 수 있다.
+// 마감 후, 서류와 다름 표시를 함께 보여 어느 사람부터 볼지 고를 수 있게 한다
+function ReviewQueue({ items, currentId, pos, total }: { items: SubmissionRow[]; currentId: number; pos: number; total: number }) {
+  const [open, setOpen] = useState(false)
+  const id = useId()
+  const root = useRef<HTMLDivElement>(null)
+  const listRef = useRef<HTMLUListElement>(null)
+  useEffect(() => {
+    if (!open) return
+    // 지금 보는 사람이 목록 안에 보이게, 초점도 그 사람에게
+    const current = listRef.current?.querySelector<HTMLAnchorElement>('[aria-current="page"]')
+    current?.scrollIntoView({ block: 'nearest' })
+    current?.focus()
+    const onDown = (e: PointerEvent) => !root.current?.contains(e.target as Node) && setOpen(false)
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && (setOpen(false), root.current?.querySelector('button')?.focus())
+    document.addEventListener('pointerdown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onDown)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+  const rows = items.filter((r) => r.submissionId)
+  return (
+    <div ref={root} className="relative">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen((o) => !o)}
+        className="inline-flex h-control-compact cursor-pointer items-center gap-1 rounded-md border-0 bg-transparent px-2 whitespace-nowrap text-ink-2 hover:bg-control-tonal-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      >
+        검토 대기 {pos + 1} / {total}
+        <ChevronDown size={16} strokeWidth={2} aria-hidden className={cn('transition-transform', open && 'rotate-180')} />
+      </button>
+      {open && (
+        <ul
+          ref={listRef}
+          id={id}
+          aria-label="검토 대기 목록"
+          className="absolute top-full right-0 z-(--z-popover) m-0 mt-1 max-h-queue-list-h w-queue-list-w animate-pop-down list-none overflow-y-auto rounded-md bg-surface p-1 shadow-2"
+        >
+          {rows.map((r, i) => (
+            <li key={r.submissionId}>
+              <Link
+                to={`/manager/submissions/${r.submissionId}`}
+                aria-current={r.submissionId === currentId ? 'page' : undefined}
+                onClick={() => setOpen(false)}
+                className="flex items-center gap-3 rounded-sm px-3 py-2.5 text-ink no-underline outline-none hover:bg-control-tonal-hover focus-visible:bg-control-tonal-hover aria-[current=page]:bg-control-tonal"
+              >
+                <span className="w-6 shrink-0 text-right text-caption text-ink-3 tabular-nums">{i + 1}</span>
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span className="truncate text-label">{r.scholarName}</span>
+                  {r.cohortName && <span className="truncate text-caption text-ink-3">{r.cohortName}</span>}
+                </span>
+                <span className="flex shrink-0 flex-col items-end gap-0.5">
+                  {r.hasInputError && (
+                    <RowNote icon={FileWarning} tone="warning">
+                      서류와 다름
+                    </RowNote>
+                  )}
+                  {r.late && <RowNote icon={Clock}>마감 후</RowNote>}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   )
 }
 

@@ -156,6 +156,8 @@
   --spacing-viewer-h-m: 480px;
   --spacing-review-bar-h: 56px;
   --spacing-review-sticky-top: calc(var(--spacing-header-h) + var(--spacing-review-bar-h) + 16px);
+  --spacing-queue-list-h: 360px;
+  --spacing-queue-list-w: 320px;
   --container-page-narrow: 400px;
   --spacing-auth-card-w: 440px;
   --spacing-lockup-mark: 30px;
