@@ -7,7 +7,7 @@ export function ScholarLayout() {
   return (
     <div className="relative min-h-dvh">
       <AppHeader home="/tasks" />
-      <div className="relative">
+      <div className="relative overflow-clip">
         <BrandWash />
         <main className="relative mx-auto max-w-page-form px-5 py-8">
           <PageTransition tone="expressive" />

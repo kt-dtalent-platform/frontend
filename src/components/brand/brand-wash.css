@@ -27,10 +27,10 @@
 }
 /* 회로선의 안쪽 끝이 본문(최대 폭) 시작선에 닿게 둔다. 본문과 겹치지 않고, 좁은 화면에서는 화면 밖으로 나가 보이지 않는다 */
 .brand-wash__circuit--left {
-  left: calc((100vw - var(--container-page-wide)) / 2 - 480px);
+  left: calc((100% - var(--container-page-wide)) / 2 - 480px);
 }
 .brand-wash__circuit--right {
-  right: calc((100vw - var(--container-page-wide)) / 2 - 480px);
+  right: calc((100% - var(--container-page-wide)) / 2 - 480px);
 }
 
 /* 휴대폰은 화면이 좁아 빛이 위쪽 전체를 덮으니 더 옅게 */

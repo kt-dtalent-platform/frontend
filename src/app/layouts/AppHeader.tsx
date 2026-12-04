@@ -8,7 +8,7 @@ import { UserMenu } from '../../components/ui/UserMenu'
 export function AppHeader({ home, nav, start }: { home: string; nav?: ReactNode; start?: ReactNode }) {
   return (
     <header className="sticky top-0 z-(--z-sticky) h-header-h bg-header text-on-action">
-      <div className="mx-auto grid h-full max-w-page-wide grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 md:px-8">
+      <div className="mx-auto flex h-full max-w-page-wide items-center justify-between gap-3 px-5 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4 md:px-8">
         <div className="flex min-w-0 items-center gap-1">
           {start}
           <Link
@@ -20,8 +20,8 @@ export function AppHeader({ home, nav, start }: { home: string; nav?: ReactNode;
             디지털인재장학생
           </Link>
         </div>
-        <div>{nav}</div>
-        <div className="flex justify-end">
+        {nav && <div>{nav}</div>}
+        <div className="flex shrink-0 justify-end">
           <UserMenu />
         </div>
       </div>

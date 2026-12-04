@@ -1,6 +1,6 @@
 import { Menu, X } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { NavLink, matchPath, useLocation } from 'react-router'
+import { Link, matchPath, useLocation } from 'react-router'
 import { AppHeader } from './AppHeader'
 import { PageTransition } from './PageTransition'
 import { BrandWash } from '../../components/brand/BrandWash'
@@ -25,33 +25,51 @@ const linkBase =
 function HeaderNav() {
   const active = useActiveIndex()
   const refs = useRef<(HTMLAnchorElement | null)[]>([])
-  const [pill, setPill] = useState<{ left: number; width: number } | null>(null)
+  const navRef = useRef<HTMLElement>(null)
+  const [pill, setPill] = useState<{ left: number; width: number; animate: boolean } | null>(null)
+  // 고른 메뉴의 자리를 잰다. 좁은 화면에서는 메뉴가 숨어 폭이 0이므로, 넓어지거나 서체가 늦게 받아져 글자 폭이 바뀔 때도 다시 잰다.
+  // 처음 자리를 잡을 때(폭 0에서 커질 때)는 미끄러지지 않게 바로 놓는다
   useLayoutEffect(() => {
-    const el = refs.current[active]
-    setPill(el ? { left: el.offsetLeft, width: el.offsetWidth } : null)
+    const measure = (animate: boolean) => {
+      const el = refs.current[active]
+      setPill((prev) => (el && el.offsetWidth > 0 ? { left: el.offsetLeft, width: el.offsetWidth, animate: animate && !!prev && prev.width > 0 } : null))
+    }
+    measure(true)
+    const nav = navRef.current
+    if (!nav) return
+    const ro = new ResizeObserver(() => measure(false))
+    ro.observe(nav)
+    const done = new AbortController()
+    void document.fonts?.ready.then(() => !done.signal.aborted && measure(false))
+    return () => {
+      done.abort()
+      ro.disconnect()
+    }
   }, [active])
   return (
-    <nav aria-label="담당자 메뉴" className="relative hidden items-center gap-1 md:flex">
+    <nav ref={navRef} aria-label="담당자 메뉴" className="relative hidden items-center gap-1 md:flex">
       {pill && (
         <span
           aria-hidden
           style={{ transform: `translateX(${pill.left}px)`, width: pill.width }}
-          className="pointer-events-none absolute top-0 left-0 h-6 rounded-full bg-on-action/15 transition-[transform,width] duration-(--motion-slow) ease-(--ease-standard)"
+          className={cn(
+            'pointer-events-none absolute top-0 left-0 h-6 rounded-full bg-on-action/15',
+            pill.animate && 'transition-[transform,width] duration-(--motion-slow) ease-(--ease-standard)',
+          )}
         />
       )}
-      {menu.map(({ to, label, end }, i) => (
-        <NavLink
+      {menu.map(({ to, label }, i) => (
+        <Link
           key={to}
           ref={(el) => {
             refs.current[i] = el
           }}
           to={to}
-          end={end}
           aria-current={i === active ? 'page' : undefined}
           className={cn(linkBase, 'h-6 px-3', i === active && 'text-on-action')}
         >
           {label}
-        </NavLink>
+        </Link>
       ))}
     </nav>
   )
@@ -97,7 +115,7 @@ function MobileNav() {
         aria-label="메뉴 열기"
         aria-expanded={open}
         onClick={() => setOpen(true)}
-        className="-ml-2 grid size-8 cursor-pointer place-items-center rounded-md border-0 bg-transparent text-on-action hover:bg-on-action/10 md:hidden"
+        className="-ml-2 grid size-8 cursor-pointer place-items-center rounded-md border-0 bg-transparent text-on-action hover:bg-on-action/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-action md:hidden"
       >
         <Menu size={18} strokeWidth={1.75} aria-hidden />
       </button>
@@ -116,17 +134,16 @@ function MobileNav() {
               type="button"
               aria-label="메뉴 닫기"
               onClick={() => setOpen(false)}
-              className="grid size-8 cursor-pointer place-items-center rounded-md border-0 bg-transparent text-ink hover:bg-surface-hover"
+              className="grid size-8 cursor-pointer place-items-center rounded-md border-0 bg-transparent text-ink hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
             >
               <X size={20} strokeWidth={1.75} aria-hidden />
             </button>
           </div>
           <nav aria-label="담당자 메뉴" className="flex flex-col gap-1">
-            {menu.map(({ to, label, end }, i) => (
-              <NavLink
+            {menu.map(({ to, label }, i) => (
+              <Link
                 key={to}
                 to={to}
-                end={end}
                 onClick={() => setOpen(false)}
                 aria-current={i === active ? 'page' : undefined}
                 className={cn(
@@ -135,7 +152,7 @@ function MobileNav() {
                 )}
               >
                 {label}
-              </NavLink>
+              </Link>
             ))}
           </nav>
         </div>
@@ -149,7 +166,7 @@ export function ManagerLayout() {
   return (
     <div className="relative min-h-dvh">
       <AppHeader home="/manager" start={<MobileNav />} nav={<HeaderNav />} />
-      <div className="relative">
+      <div className="relative overflow-clip">
         <BrandWash />
         <main className="relative min-w-0 px-5 pt-8 pb-12 md:px-8">
           <div className="mx-auto max-w-page-wide">
