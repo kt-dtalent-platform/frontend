@@ -56,15 +56,9 @@ export function Dinjae({ pose, className }: { pose: DinjaePose; className?: stri
       <g clipPath={`url(#${clip})`}>
         <g className="dinjae__all">
           <image href={p.body} width={p.w} height={p.h} />
-          <image
-            className="dinjae__sprout"
-            href={p.sprout.src}
-            x={p.sprout.x}
-            width={p.sprout.w}
-            height={p.sprout.h}
-            style={{ transformOrigin: `${p.sprout.x + p.sprout.w / 2}px ${p.sprout.h}px` }}
-          />
+          <image className="dinjae__sprout" href={p.sprout.src} x={p.sprout.x} width={p.sprout.w} height={p.sprout.h} />
           {p.eyes.map((e) => (
+            // 감은 눈: 원본 그림의 눈 흰자와 테두리 색을 그대로 맞춘 값이라 토큰을 쓰지 않는다
             <g key={e.cx} className="dinjae__lid">
               <ellipse cx={e.cx} cy={p.eyeY} rx={e.rx} ry={p.eyeRy} fill="#fff" />
               <path

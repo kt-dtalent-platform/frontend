@@ -134,7 +134,6 @@
   --shadow-1: 0 0 2px 0 rgba(19, 20, 21, 0.05), 0 2px 4px 0 rgba(19, 20, 21, 0.1);
   --shadow-2: 0 0 4px 0 rgba(19, 20, 21, 0.05), 0 4px 8px 0 rgba(19, 20, 21, 0.1);
   --shadow-3: 0 0 8px 0 rgba(19, 20, 21, 0.05), 0 8px 12px 0 rgba(19, 20, 21, 0.2);
-  --shadow-brand: 0 24px 64px rgba(22, 22, 22, 0.14), 0 2px 8px rgba(22, 22, 22, 0.06);
 
   --spacing-badge-h: 26px;
   --spacing-tag-h: 22px;
@@ -151,11 +150,12 @@
   --spacing-viewer-h: 560px;
   --spacing-viewer-h-m: 480px;
   --container-page-narrow: 400px;
-  --spacing-login-card-w: 400px;
+  --spacing-login-card-w: 360px;
+  --spacing-auth-card-w: 440px;
   --spacing-lockup-mark: 30px;
   --spacing-lockup-mark-sm: 22px;
   --spacing-foundation-logo: 16px;
-  --spacing-dinjae-peek: 80px;
+  --spacing-dinjae-peek: 64px;
   --spacing-dinjae-front: 88px;
   --spacing-dialog-w: 440px;
   --spacing-toast-max-w: 560px;

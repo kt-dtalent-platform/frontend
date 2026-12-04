@@ -10,7 +10,9 @@
   animation: dinjae-bob 2.6s ease-in-out infinite alternate;
 }
 .dinjae__sprout {
-  transform-box: view-box;
+  /* 새싹 그림 자체를 기준으로 줄기 아래(가운데 아래)를 축으로 흔든다 */
+  transform-box: fill-box;
+  transform-origin: center bottom;
   animation: dinjae-sway 3s ease-in-out 1s infinite alternate;
 }
 .dinjae__lid {

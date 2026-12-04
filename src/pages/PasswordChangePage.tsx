@@ -29,7 +29,7 @@ function ChangeForm({ email, role }: { email: string; role: Role }) {
   const navigate = useNavigate()
   return (
     <AuthLayout>
-      <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-8">
         <div className="flex flex-col gap-2">
           <h2 className="m-0 text-title-2">비밀번호 변경</h2>
           <p className="m-0 text-balance text-ink-2">받은 임시 비밀번호를 새 비밀번호로 바꿔 주세요.</p>

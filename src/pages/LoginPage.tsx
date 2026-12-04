@@ -46,7 +46,7 @@ export function LoginPage() {
 
   return (
     <AuthLayout intro="장학 활동에 필요한 제출과 확인을 한곳에서">
-      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-6">
+      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-7">
         <h2 className="m-0 text-title-2">로그인</h2>
 
         <Field label="이메일" error={errors.email?.message}>
@@ -66,10 +66,9 @@ export function LoginPage() {
           {serverError && <FormError>{serverError}</FormError>}
         </div>
 
-        <Button busy={login.isPending} type="submit" variant="primary" size="cta" className="mt-2" disabled={login.isPending}>
+        <Button busy={login.isPending} type="submit" variant="primary" size="cta" className="mt-3" disabled={login.isPending}>
           {login.isPending ? '확인하는 중' : '로그인'}
         </Button>
-        <p className="m-0 text-center text-caption text-ink-3">계정은 재단에서 발급해요.</p>
         {isMock && <MockGuide />}
       </form>
     </AuthLayout>
