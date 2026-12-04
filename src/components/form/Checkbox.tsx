@@ -33,7 +33,7 @@ export function Checkbox({ indeterminate = false, className, ref, ...props }: Pr
         className={cn(
           'peer m-0 size-4 cursor-pointer appearance-none rounded-xs border border-line-control bg-surface transition-colors',
           'checked:border-action checked:bg-action indeterminate:border-action indeterminate:bg-action',
-          'hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
+          'hover:border-ink-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
           'aria-invalid:border-danger-line',
           'disabled:cursor-not-allowed disabled:border-line disabled:bg-surface-sunken checked:disabled:border-line checked:disabled:bg-line',
         )}

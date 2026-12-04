@@ -1,5 +1,5 @@
 import { CalendarPlus, ChevronLeft, ChevronRight, Clock, Download, FileWarning, Search } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import {
   downloadExport,
@@ -279,8 +279,13 @@ export function RequestSubmissionsPage() {
               )
             ) : (
               <div className={cn('flex animate-fade-in flex-col gap-4 transition-opacity', loadingNext && 'opacity-60')} aria-busy={loadingNext}>
-                <div className="overflow-hidden rounded-lg bg-surface">
-                  <div className="hidden h-control-default items-center gap-4 border-b border-line-subtle px-6 text-caption text-ink-3 md:flex">
+                {/* U1: 표를 내려도 열 이름이 상단 바 바로 아래에 붙어 있다. overflow-hidden은 붙는 것을 막아 clip으로 모서리만 자른다.
+                    U4: 학교 열은 이 쪽에서 가장 긴 학교 이름만큼(--school-w). 남는 폭은 비고 열이 갖는다 */}
+                <div
+                  className="overflow-clip rounded-lg border border-line bg-surface"
+                  style={{ '--school-w': `${schoolWidth(data.items)}em` } as CSSProperties}
+                >
+                  <div className="sticky top-header-h z-(--z-sticky) hidden h-control-default items-center gap-4 rounded-t-lg border-b border-line bg-surface px-6 text-caption text-ink-3 md:flex">
                     {/* 열 순서: 누구 → 상태 → 소속 → 숫자 → 비고. 비고는 늘 맨 끝. 상태, 평점처럼 값 길이가 정해진 열은 가장 긴 값만큼만 둔다
                         정렬: 글자와 배지 열은 왼쪽, 숫자와 날짜 열은 오른쪽. 열 제목은 그 열의 값과 같은 쪽에 맞춘다 */}
                     <SortHeader
@@ -306,10 +311,8 @@ export function RequestSubmissionsPage() {
                       sort={sort}
                       onSort={(o) => go({ sort: o })}
                       disabled={loadingNext}
-                      className="hidden min-w-0 shrink grow-0 basis-72 xl:block"
+                      className="hidden w-(--school-w) min-w-0 shrink xl:block"
                     />
-                    {/* 넓은 PC: 글자 열은 왼쪽에, 숫자 열(평점, 제출 일시)은 오른쪽으로 */}
-                    <span className="hidden flex-1 xl:block" />
                     <SortHeader
                       label="평점"
                       sortKey="gpa"
@@ -329,7 +332,7 @@ export function RequestSubmissionsPage() {
                       className="w-32 shrink-0 text-right"
                     />
                     {/* 오른쪽 정렬 열(제출 일시) 다음에 왼쪽 정렬 열이 오면 글자끼리 붙어 보여서 16px을 더 띄운다(열 사이 32px) */}
-                    <span className="w-28 shrink-0 pl-4">비고</span>
+                    <span className="min-w-28 flex-1 pl-4">비고</span>
                     <span className="w-5 shrink-0" />
                   </div>
                   <ul key={listKey} className={cn('m-0 list-none p-0', listKey > 0 && 'animate-list-in')}>
@@ -428,13 +431,12 @@ function Row({ row, requestId, onExtend }: { row: SubmissionRow; requestId: numb
         <StatusBadge status={row.status} />
       </span>
       <span className="hidden w-28 shrink-0 truncate text-ink-2 xl:block">{row.cohortName ?? '–'}</span>
-      <span className="hidden min-w-0 shrink grow-0 basis-72 truncate text-ink-2 xl:block" title={row.university ?? undefined}>
+      <span className="hidden w-(--school-w) min-w-0 shrink truncate text-ink-2 xl:block" title={row.university ?? undefined}>
         {row.university ?? '–'}
       </span>
-      <span className="hidden flex-1 xl:block" />
       <span className="hidden w-20 shrink-0 text-right tabular-nums md:block">{gpa ?? <span className="text-ink-3">–</span>}</span>
       <span className="hidden w-32 shrink-0 text-right text-ink-2 tabular-nums md:block">{submitted ?? '–'}</span>
-      <span className="hidden w-28 shrink-0 flex-col items-start gap-0.5 pl-4 md:flex">{notes}</span>
+      <span className="hidden min-w-28 flex-1 flex-col items-start gap-0.5 pl-4 md:flex">{notes}</span>
     </>
   )
   const cls = 'flex items-center gap-3 px-6 py-4 md:min-h-row-h md:gap-4 md:py-2'
@@ -591,4 +593,9 @@ function ExtendDialog({ requestId, target, onClose }: { requestId: number; targe
       </div>
     </FormDialog>
   )
+}
+
+// U4: 학교 열 폭. 이 쪽에서 가장 긴 학교 이름의 글자 수(한글 한 글자 = 1em). 열 이름(학교 + 정렬 표시)보다 좁아지지 않게
+function schoolWidth(items: SubmissionRow[]) {
+  return Math.max(4, ...items.map((r) => (r.university ?? '').length)) + 1
 }

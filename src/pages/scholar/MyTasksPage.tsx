@@ -86,7 +86,9 @@ export function MyTasksPage() {
             <li key={task.requestId} className="relative">
               <TaskCard task={task} />
               {/* 첫 카드 위 테두리에 디인재 캐릭터가 손을 걸친다. 카드보다 뒤에 두어 카드 위에 그려지게 */}
-              {i === 0 && <Dinjae pose="peek" className="pointer-events-none absolute right-8 bottom-[calc(100%-2px)] w-dinjae-peek-sm md:right-16 md:w-dinjae-peek" />}
+              {i === 0 && (
+                <Dinjae pose="peek" className="pointer-events-none absolute right-8 bottom-[calc(100%-2px)] w-dinjae-peek-sm md:right-16 md:w-dinjae-peek" />
+              )}
             </li>
           ))}
         </ul>

@@ -125,7 +125,7 @@ function CountCard({ label, value, unit, to }: { label: string; value: number; u
   )
   const cls = 'flex flex-col gap-3 rounded-lg border border-line bg-surface px-6 py-6 text-ink no-underline md:px-8'
   return value > 0 ? (
-    <Link to={to} className={cn(cls, 'group transition-colors hover:border-line-input-hover')}>
+    <Link to={to} className={cn(cls, 'group transition-colors hover:border-line-hover')}>
       {body}
     </Link>
   ) : (

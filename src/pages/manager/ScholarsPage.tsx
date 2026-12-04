@@ -1,5 +1,5 @@
 import { ArrowRightLeft, Ban, ChevronDown, Download, Lock, Mail, Plus, Search, X } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { useMe } from '../../api/auth'
 import { useCohorts } from '../../api/manager'
@@ -264,9 +264,14 @@ export function ScholarsPage() {
             )
           ) : (
             <div className={cn('flex animate-fade-in flex-col gap-4 transition-opacity', loadingNext && 'opacity-60')} aria-busy={loadingNext}>
-              <div className="overflow-hidden rounded-lg bg-surface">
+              {/* U1: 표를 내려도 머리줄(열 이름, 고른 동안은 할 일)이 상단 바 아래에 붙어 있다. overflow-hidden은 붙는 것을 막아 clip.
+                  U4: 학교 열은 이 쪽에서 가장 긴 학교 이름만큼(--school-w) */}
+              <div
+                className="overflow-clip rounded-lg border border-line bg-surface"
+                style={{ '--school-w': `${Math.max(4, ...data.items.map((x) => (x.university ?? '').length)) + 1}em` } as CSSProperties}
+              >
                 {/* 표 머리: 인원 수 또는 고른 인원과 할 일 */}
-                <div className="flex h-control-default items-center gap-4 border-b border-line-subtle px-6">
+                <div className="sticky top-header-h z-(--z-sticky) flex h-control-default items-center gap-4 rounded-t-lg border-b border-line bg-surface px-6">
                   {/* 상자는 16px, 누르는 영역은 줄 높이만큼 */}
                   <label className="-mx-3 flex cursor-pointer items-center gap-3 self-stretch px-3">
                     <Checkbox
@@ -286,19 +291,19 @@ export function ScholarsPage() {
                   {sel.length > 0 ? (
                     <div className="no-scrollbar -mx-1 flex min-w-0 flex-1 items-center gap-1 overflow-x-auto px-1">
                       {/* 고른 동안 열 제목 자리를 같은 높이로 바꾼다(행이 밀리지 않게).
-                          위계: 고른 수(굵게) | 할 일(아이콘과 글자) ... 해제(맨 오른쪽, 흐리게).
+                          위계: 고른 수 | 할 일(아이콘과 글자) ... 해제(맨 오른쪽, 흐리게). 표 머리라 굵거나 진하지 않게(12/4).
                           px-1: 가로로 밀리는 줄이 포커스 테두리 양끝을 자르지 않게. 휴대폰은 할 일을 아이콘만(이름은 낭독기에 남김) */}
-                      <span className="shrink-0 text-label tabular-nums">{sel.length}명 고름</span>
+                      <span className="shrink-0 text-label-sm text-ink-2 tabular-nums">{sel.length}명 고름</span>
                       <span aria-hidden className="mx-2 h-4 w-px shrink-0 bg-line" />
-                      <Button size="compact" variant="ghost" className="shrink-0 px-2" onClick={() => (bulk.reset(), setBulkOpen(true))}>
+                      <Button size="compact" variant="ghost" className="shrink-0 px-2 font-normal text-ink-2" onClick={() => (bulk.reset(), setBulkOpen(true))}>
                         <ArrowRightLeft size={16} strokeWidth={2} aria-hidden />
                         <span className="max-md:sr-only">상태 바꾸기</span>
                       </Button>
-                      <Button size="compact" variant="ghost" className="shrink-0 px-2" onClick={() => setNoticeOpen(true)}>
+                      <Button size="compact" variant="ghost" className="shrink-0 px-2 font-normal text-ink-2" onClick={() => setNoticeOpen(true)}>
                         <Mail size={16} strokeWidth={2} aria-hidden />
                         <span className="max-md:sr-only">로그인 안내 보내기</span>
                       </Button>
-                      <Button size="compact" variant="ghost" className="ml-auto shrink-0 px-2 text-ink-3" onClick={() => setPicked([])}>
+                      <Button size="compact" variant="ghost" className="ml-auto shrink-0 px-2 font-normal text-ink-3" onClick={() => setPicked([])}>
                         <X size={16} strokeWidth={2} aria-hidden />
                         <span className="max-md:sr-only">고르기 해제</span>
                       </Button>
@@ -320,7 +325,7 @@ export function ScholarsPage() {
                         sort={sort}
                         onSort={(o) => set({ sort: o })}
                         disabled={loadingNext}
-                        className="hidden w-48 shrink-0 md:block"
+                        className="hidden w-52 shrink-0 md:block"
                       />
                       <SortHeader
                         label="기수"
@@ -336,7 +341,7 @@ export function ScholarsPage() {
                         sort={sort}
                         onSort={(o) => set({ sort: o })}
                         disabled={loadingNext}
-                        className="hidden min-w-0 shrink grow-0 basis-44 xl:block"
+                        className="hidden w-(--school-w) min-w-0 shrink xl:block"
                       />
                       <SortHeader
                         label="이메일"
@@ -346,7 +351,6 @@ export function ScholarsPage() {
                         disabled={loadingNext}
                         className="hidden min-w-0 flex-1 xl:block"
                       />
-                      <span className="hidden w-24 shrink-0 text-caption text-ink-3 md:block">비고</span>
                     </>
                   )}
                 </div>
@@ -464,7 +468,7 @@ function Row({ s, picked, disabled, onPick }: { s: ScholarItem; picked: boolean;
     ) : s.accountStatus === 'INACTIVE' ? (
       <RowNote icon={Ban}>사용 중지</RowNote>
     ) : null
-  // 휴대폰은 칸이 좁아 겹치는 표시를 뺀다: 중단 장학생은 늘 사용 중지라(백엔드 규칙) 중단 배지로 충분하다
+  // 겹치는 표시를 뺀다: 중단 장학생은 늘 사용 중지라(백엔드 규칙) 중단 배지로 충분하다
   const mobileNotes = s.status === 'WITHDRAWN' && s.accountStatus === 'INACTIVE' ? null : notes
   return (
     // 마우스를 올리면 고르기 칸까지 줄 전체를 같은 회색으로(요청 관리 목록과 같게)
@@ -503,23 +507,24 @@ function Row({ s, picked, disabled, onPick }: { s: ScholarItem; picked: boolean;
             <MetaList oneLine items={[s.cohortName, s.university]} className="flex" />
           </span>
         </span>
-        {/* 상태 설명(수료 연도, 중단 사유)은 배지 옆 회색 글자. 칩으로 만들지 않는다 */}
-        <span className="hidden w-48 shrink-0 items-center gap-2 md:flex">
+        {/* 상태 설명(수료 연도, 중단 사유)은 배지 옆 회색 글자. 칩으로 만들지 않는다.
+            U5: 계정 상태(잠김, 사용 중지)도 맨 끝 열 대신 여기에. 로그인 문의 때 먼저 보는 정보라서 */}
+        <span className="hidden w-52 shrink-0 items-center gap-2 md:flex">
           <ScholarStatusBadge status={s.status} />
           {note && (
             <span className="truncate text-caption text-ink-3" title={note}>
               {note}
             </span>
           )}
+          {mobileNotes}
         </span>
         <span className="hidden w-28 shrink-0 truncate text-ink-2 xl:block">{s.cohortName}</span>
-        <span className="hidden min-w-0 shrink grow-0 basis-44 truncate text-ink-2 xl:block" title={s.university ?? undefined}>
+        <span className="hidden w-(--school-w) min-w-0 shrink truncate text-ink-2 xl:block" title={s.university ?? undefined}>
           {s.university}
         </span>
         <span className="hidden min-w-0 flex-1 truncate text-ink-2 xl:block" title={s.email}>
           {s.email}
         </span>
-        <span className="hidden w-24 shrink-0 flex-col items-start gap-0.5 md:flex">{notes}</span>
       </Link>
     </li>
   )

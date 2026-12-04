@@ -16,7 +16,7 @@ export function MyPasswordPage() {
   // 기록에 쌓지 않고 바꾼다. 쌓으면 내 정보에서 뒤로 가기를 눌렀을 때 빈 비밀번호 폼이 다시 열린다
   const back = () => navigate('/me', { replace: true })
   return (
-    <div className="mx-auto flex w-full max-w-page-submit flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-page-form flex-col gap-6">
       <Link to="/me" className="inline-flex items-center gap-1 self-start text-label text-ink-3 no-underline hover:text-ink">
         <ChevronLeft size={16} strokeWidth={2} aria-hidden />내 정보
       </Link>

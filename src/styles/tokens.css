@@ -30,7 +30,7 @@
   --color-control-tonal-active: rgba(22, 22, 22, 0.14);
   --color-line: #E9EAEE;
   --color-line-subtle: #EEEFF2;
-  --color-line-control: #55585D;
+  --color-line-control: #8B8F97;
   --color-line-input: #C7CAD1;
   --color-line-input-hover: #8B8F97;
   --color-line-hover: #8B8F97;
@@ -150,9 +150,8 @@
   --spacing-sidebar-w: 232px;
   --container-page-brand: 1120px;
   --container-page-wide: 1200px;
-  --container-page-form: 720px;
+  --container-page-form: 560px;
   --container-page-list: 1008px;
-  --container-page-submit: 560px;
   --spacing-viewer-h: 560px;
   --spacing-viewer-h-m: 480px;
   --container-page-narrow: 400px;
