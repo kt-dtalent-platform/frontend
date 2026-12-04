@@ -31,7 +31,7 @@ import { parseSort, sortParam, type Sort } from '../../lib/sort'
 import { ExportDialog, type ExportChoice } from '../../components/ui/ExportDialog'
 import { FilterChips } from '../../components/ui/FilterChips'
 import { PageTitle } from '../../components/ui/PageTitle'
-import { EmptyState, ErrorState, LoadingCards, LoadingRows } from '../../components/ui/StateView'
+import { EmptyState, ErrorState, LoadingRows } from '../../components/ui/StateView'
 import { StatusBadge } from '../../components/ui/StatusBadge'
 import { RowNote } from '../../components/ui/RowNote'
 import { cn } from '../../lib/cn'
@@ -174,7 +174,7 @@ export function RequestSubmissionsPage() {
         요청 관리
       </Link>
 
-      {query.isPending && <LoadingCards count={3} />}
+      {query.isPending && <LoadingRows />}
       {query.isError && <ErrorState error={query.error} onRetry={() => query.refetch()} />}
       {data && (
         <>
