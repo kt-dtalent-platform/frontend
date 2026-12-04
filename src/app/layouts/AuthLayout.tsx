@@ -15,22 +15,26 @@ export function AuthLayout({ children, intro }: { children: ReactNode; intro?: R
       <BrandWash full />
 
       <div className="relative mx-auto grid w-full max-w-page-narrow flex-1 content-center gap-20 px-8 pt-16 pb-10 lg:max-w-page-brand lg:px-16 lg:grid-cols-[minmax(0,1fr)_var(--spacing-auth-card-w)] lg:items-center lg:gap-24 lg:py-20">
-        <div className="animate-[rise_.5s_ease-out_.2s_backwards]">
-          <BrandLockup as="h1" size="lg" className="hidden lg:flex" />
-          <BrandLockup as="h1" size="md" className="lg:hidden" />
-          {intro && <p className="m-0 mt-4 text-ink-2 lg:mt-5">{intro}</p>}
+        <div>
+          {/* 등장 순서: 바탕과 회로선 → 이름 → 소개 → 카드 → 캐릭터(손, 머리) → 재단 로고 */}
+          <div className="animate-[rise_.6s_cubic-bezier(.2,.7,.2,1)_.3s_backwards]">
+            <BrandLockup as="h1" size="lg" className="hidden lg:flex" />
+            <BrandLockup as="h1" size="md" className="lg:hidden" />
+          </div>
+          {intro && <p className="m-0 mt-4 animate-[rise_.6s_cubic-bezier(.2,.7,.2,1)_.45s_backwards] text-ink-2 lg:mt-5">{intro}</p>}
         </div>
 
-        <div className="relative animate-[card-in_.6s_cubic-bezier(.2,.7,.2,1)_.1s_backwards]">
+        <div className="relative animate-[card-in_.7s_cubic-bezier(.2,.7,.2,1)_.55s_backwards]">
           <div className="rounded-xl bg-surface/90 shadow-float px-6 py-10 backdrop-blur-lg lg:px-12 lg:py-14">{children}</div>
           {/* 카드 위 테두리에 손이 걸치도록 2px 겹친다. 카드보다 뒤에 두어야 카드 위에 그려진다 */}
-          <Dinjae pose="peek" className="absolute right-8 bottom-[calc(100%-2px)] w-dinjae-peek" />
+          <Dinjae pose="peek" delay={1.15} className="absolute right-8 bottom-[calc(100%-2px)] w-dinjae-peek" />
         </div>
       </div>
 
       {/* 운영 기관. 글자를 서체로 쓰지 않고 재단 원본 로고(재단로고.ai)를 그대로 쓴다 */}
-      <footer className="relative px-8 pb-8 lg:px-16 lg:pb-10">
-        <img src={foundationLogo} alt="KT그룹희망나눔재단" className="h-foundation-logo" />
+      <footer className="relative animate-[fade-in_.6s_ease-out_1.4s_backwards] px-8 pb-8 lg:px-16 lg:pb-10">
+        {/* 바닥 정보라 옅게(12/4). 검정 1색 로고의 투명도만 낮춰 회색으로 보이게 하고 모양과 비율은 그대로 */}
+        <img src={foundationLogo} alt="KT그룹희망나눔재단" className="h-foundation-logo opacity-45" />
       </footer>
     </main>
   )
