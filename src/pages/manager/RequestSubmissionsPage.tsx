@@ -31,7 +31,7 @@ import { parseSort, sortParam, type Sort } from '../../lib/sort'
 import { ExportDialog, type ExportChoice } from '../../components/ui/ExportDialog'
 import { FilterChips } from '../../components/ui/FilterChips'
 import { PageTitle } from '../../components/ui/PageTitle'
-import { EmptyState, ErrorState, LoadingCards } from '../../components/ui/StateView'
+import { EmptyState, ErrorState, LoadingCards, LoadingRows } from '../../components/ui/StateView'
 import { StatusBadge } from '../../components/ui/StatusBadge'
 import { RowNote } from '../../components/ui/RowNote'
 import { cn } from '../../lib/cn'
@@ -271,7 +271,7 @@ export function RequestSubmissionsPage() {
 
             {data.items.length === 0 ? (
               loadingNext ? (
-                <LoadingCards count={2} />
+                <LoadingRows count={4} />
               ) : (
                 <EmptyState title={keyword ? `'${keyword}'에 맞는 장학생이 없어요` : filter.empty}>
                   {keyword ? '이름을 다시 확인하세요.' : undefined}

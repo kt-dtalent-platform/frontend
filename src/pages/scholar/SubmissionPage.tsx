@@ -388,10 +388,10 @@ function SubmissionEditor({ requestId, form, onReload }: EditorProps) {
             {formState.isDirty && '저장 안 됨'}
           </p>
           <div className="grid grid-cols-2 gap-3 md:ml-auto md:flex">
-            <Button type="submit" disabled={save.isPending || submit.isPending}>
+            <Button busy={save.isPending} type="submit" disabled={save.isPending || submit.isPending}>
               {save.isPending ? '저장하는 중' : '임시 저장'}
             </Button>
-            <Button variant="primary" disabled={save.isPending || submit.isPending} onClick={() => void onSubmitClick()}>
+            <Button busy={submit.isPending} variant="primary" disabled={save.isPending || submit.isPending} onClick={() => void onSubmitClick()}>
               {submit.isPending ? '제출하는 중' : submitLabel}
             </Button>
           </div>

@@ -12,7 +12,7 @@ import type { Notice } from './RequestCreatePage'
 import { PageTitle } from '../../components/ui/PageTitle'
 import { RequestStatusBadge } from '../../components/ui/RequestStatusBadge'
 import { FilterChips } from '../../components/ui/FilterChips'
-import { EmptyState, ErrorState, LoadingCards } from '../../components/ui/StateView'
+import { EmptyState, ErrorState, LoadingRows } from '../../components/ui/StateView'
 import { cn } from '../../lib/cn'
 import { useChangeKey } from '../../lib/useChangeKey'
 import { dDayText, formatDue } from '../../lib/format'
@@ -99,9 +99,9 @@ export function RequestsPage() {
       <div className="flex flex-col gap-4">
         <FilterChips label="요청 상태" items={tabs.map((t) => ({ value: t.status, label: t.label }))} value={status} onChange={(s) => go({ status: s })} />
 
-        {query.isPending && <LoadingCards count={3} />}
+        {query.isPending && <LoadingRows />}
         {query.isError && <ErrorState error={query.error} onRetry={() => query.refetch()} />}
-        {loadingNext && data?.items.length === 0 && <LoadingCards count={3} />}
+        {loadingNext && data?.items.length === 0 && <LoadingRows count={4} />}
         {data && !loadingNext && !outOfRange && data.items.length === 0 && <EmptyState title="요청이 없어요">{tab.empty}</EmptyState>}
         {data && data.items.length > 0 && (
           <div

@@ -196,7 +196,7 @@ export function ScholarCreatePage() {
           <Button disabled={busy} onClick={() => navigate('/manager/scholars')}>
             취소
           </Button>
-          <Button type="submit" variant="primary" disabled={busy}>
+          <Button busy={busy} type="submit" variant="primary" disabled={busy}>
             {busy ? '등록하는 중' : '등록하기'}
           </Button>
         </div>

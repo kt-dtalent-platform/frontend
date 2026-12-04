@@ -121,7 +121,7 @@ export function PasswordChangeForm({ email, mode, onDone, onCancel }: Props) {
       {e.root && <FormError>{e.root.message}</FormError>}
 
       {mode === 'first' ? (
-        <Button type="submit" variant="primary" size="cta" className="mt-2" disabled={busy}>
+        <Button busy={busy} type="submit" variant="primary" size="cta" className="mt-2" disabled={busy}>
           {busy ? '바꾸는 중' : '비밀번호 바꾸기'}
         </Button>
       ) : (
@@ -129,7 +129,7 @@ export function PasswordChangeForm({ email, mode, onDone, onCancel }: Props) {
           <Button type="button" variant="secondary" onClick={onCancel} disabled={busy}>
             취소
           </Button>
-          <Button type="submit" variant="primary" disabled={busy}>
+          <Button busy={busy} type="submit" variant="primary" disabled={busy}>
             {busy ? '바꾸는 중' : '비밀번호 바꾸기'}
           </Button>
         </div>
