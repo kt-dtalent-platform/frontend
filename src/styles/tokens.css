@@ -152,6 +152,7 @@
   --container-page-wide: 1200px;
   --container-page-form: 560px;
   --container-page-list: 1008px;
+  --spacing-detail-side-w: 320px;
   --spacing-viewer-h: max(480px, calc(100dvh - 13rem));
   --spacing-viewer-h-m: 480px;
   --spacing-review-bar-h: 56px;

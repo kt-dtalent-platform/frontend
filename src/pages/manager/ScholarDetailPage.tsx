@@ -38,7 +38,7 @@ export function ScholarDetailPage() {
   const validId = Number.isInteger(id) && id > 0
   usePageTitle(query.data?.name ?? '장학생')
   return (
-    <div className="mx-auto flex w-full max-w-page-form flex-col gap-6">
+    <div className="mx-auto flex w-full max-w-page-list flex-col gap-6">
       <Link to="/manager/scholars" className="inline-flex items-center gap-1 self-start text-label text-ink-3 no-underline hover:text-ink">
         <ChevronLeft size={16} strokeWidth={2} aria-hidden />
         장학생
@@ -87,64 +87,73 @@ function Detail({ s }: { s: ScholarDetail }) {
           {errorText(changeStatus.error)}
         </Banner>
       )}
-      {/* 상태와 기본 정보를 구역으로 나누고 각 구역 머리에 작은 고치기 버튼(32px)을 둔다(11/12).
-          상태는 수료 연도, 중단 사유를 함께 받아야 해서 정보 수정과 따로 바꾼다 */}
-      <section aria-labelledby={`status-${s.id}`} className="flex flex-col gap-3 rounded-lg border border-line bg-surface px-6 py-6 md:px-8">
-        <div className="flex items-center justify-between gap-4">
-          <h2 id={`status-${s.id}`} className="m-0 text-title-2">
-            상태
-          </h2>
-          {!editing && (
-            <Button size="compact" onClick={() => (changeStatus.reset(), setChanging(true))}>
-              상태 바꾸기
-            </Button>
+      {/* 상세 화면(12/7): 넓은 화면은 왼쪽에 기본 정보(보기, 고치기), 오른쪽 좁은 칸에 상태와 로그인.
+          폼만 쓰는 화면(560)보다 넓게 두고, 고치는 칸은 왼쪽 칸 안에서 한 줄에 하나 */}
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_var(--spacing-detail-side-w)] lg:items-start">
+        <div className="flex min-w-0 flex-col gap-6">
+          {editing ? (
+            <EditForm s={s} onDone={(r) => (setEditing(false), done(r))} />
+          ) : (
+            <section aria-labelledby={`info-${s.id}`} className="flex flex-col gap-5 rounded-lg border border-line bg-surface px-6 py-6 md:px-8">
+              <div className="flex items-center justify-between gap-4">
+                <h2 id={`info-${s.id}`} className="m-0 text-title-2">
+                  기본 정보
+                </h2>
+                <Button size="compact" onClick={() => setEditing(true)}>
+                  정보 수정
+                </Button>
+              </div>
+              <dl className="m-0 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+                <Item label="이메일" value={s.email} />
+                <Item label="연락처" value={s.maskedPhone} />
+                <Item label="기수" value={s.cohort.name} />
+                <Item label="학교" value={s.university} />
+                <Item label="전공" value={s.major} />
+                {/* 계좌와 예금주는 한 칸에, 두 칸 폭으로(길어서) */}
+                <Item
+                  wide
+                  label="장학금 받을 계좌"
+                  value={
+                    s.bankAccount &&
+                    [s.bankAccount.bankName, s.bankAccount.accountNumber, s.bankAccount.accountHolder && `(예금주 ${s.bankAccount.accountHolder})`]
+                      .filter(Boolean)
+                      .join(' ')
+                  }
+                />
+              </dl>
+            </section>
           )}
         </div>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <ScholarStatusBadge status={s.status} />
-          {s.status === 'COMPLETED' && s.completedYear && <span className="text-body">{s.completedYear}년 수료</span>}
-          {s.status === 'WITHDRAWN' && <span className="text-body">{withdrawalText(s) ?? '사유 없음'}</span>}
+        <div className="flex min-w-0 flex-col gap-6">
+          {/* 상태와 기본 정보를 구역으로 나누고 각 구역 머리에 작은 고치기 버튼(32px)을 둔다(11/12).
+            상태는 수료 연도, 중단 사유를 함께 받아야 해서 정보 수정과 따로 바꾼다 */}
+          <section aria-labelledby={`status-${s.id}`} className="flex flex-col gap-3 rounded-lg border border-line bg-surface px-6 py-6 md:px-8">
+            <div className="flex items-center justify-between gap-4">
+              <h2 id={`status-${s.id}`} className="m-0 text-title-2">
+                상태
+              </h2>
+              {!editing && (
+                <Button size="compact" onClick={() => (changeStatus.reset(), setChanging(true))}>
+                  상태 바꾸기
+                </Button>
+              )}
+            </div>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <ScholarStatusBadge status={s.status} />
+              {s.status === 'COMPLETED' && s.completedYear && <span className="text-body">{s.completedYear}년 수료</span>}
+              {s.status === 'WITHDRAWN' && <span className="text-body">{withdrawalText(s) ?? '사유 없음'}</span>}
+            </div>
+          </section>
+          <LoginSection id={s.id} name={s.name} account={s.accountStatus} />
         </div>
-      </section>
-      <LoginSection id={s.id} name={s.name} account={s.accountStatus} />
-      {editing ? (
-        <EditForm s={s} onDone={(r) => (setEditing(false), done(r))} />
-      ) : (
-        <section aria-labelledby={`info-${s.id}`} className="flex flex-col gap-5 rounded-lg border border-line bg-surface px-6 py-6 md:px-8">
-          <div className="flex items-center justify-between gap-4">
-            <h2 id={`info-${s.id}`} className="m-0 text-title-2">
-              기본 정보
-            </h2>
-            <Button size="compact" onClick={() => setEditing(true)}>
-              정보 수정
-            </Button>
-          </div>
-          <dl className="m-0 grid gap-y-5">
-            <Item label="이메일" value={s.email} />
-            <Item label="연락처" value={s.maskedPhone} />
-            <Item label="기수" value={s.cohort.name} />
-            <Item label="학교" value={s.university} />
-            <Item label="전공" value={s.major} />
-            {/* 계좌와 예금주는 한 칸에(두 칸이면 2열 격자에서 서로 다른 줄로 갈라진다) */}
-            <Item
-              label="장학금 받을 계좌"
-              value={
-                s.bankAccount &&
-                [s.bankAccount.bankName, s.bankAccount.accountNumber, s.bankAccount.accountHolder && `(예금주 ${s.bankAccount.accountHolder})`]
-                  .filter(Boolean)
-                  .join(' ')
-              }
-            />
-          </dl>
-        </section>
-      )}
+      </div>
     </>
   )
 }
 
-function Item({ label, value }: { label: string; value: string | null }) {
+function Item({ label, value, wide = false }: { label: string; value: string | null; wide?: boolean }) {
   return (
-    <div className="flex flex-col gap-1">
+    <div className={cn('flex flex-col gap-1', wide && 'sm:col-span-2')}>
       <dt className="text-caption text-ink-3">{label}</dt>
       <dd className={cn('m-0 break-all', !value && 'text-ink-3')}>{value || '없음'}</dd>
     </div>
